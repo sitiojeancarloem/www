@@ -1,0 +1,207 @@
+---
+layout: default
+---
+{% comment %}Fonte: https://github.com/sitiojeancarloem/blog | Autor: Jean Carlo EM — https://www.jeancarloem.com | Licença: MPL-2.0 — https://mozilla.org/MPL/2.0/ — código aberto, sem garantia.{% endcomment %}
+{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{% assign jcem_requested_featured_style = page.featured_image_style | default: page.featured_image.style | default: page.header.image_style | default: page.header.featured_style | default: "" | downcase %}
+{% assign jcem_featured_style = page.jcem_cover.style | default: jcem_requested_featured_style %}
+{% if jcem_featured_style == "inline" %}
+  {% assign jcem_featured_style = "content" %}
+{% elsif jcem_featured_style == "full" or jcem_featured_style == "full-width" or jcem_featured_style == "bleed" %}
+  {% assign jcem_featured_style = "wide" %}
+{% endif %}
+{% assign jcem_featured_image_path = "" %}
+{% if page.featured_image.path %}
+  {% assign jcem_featured_image_path = page.featured_image.path %}
+{% elsif page.featured_image.url %}
+  {% assign jcem_featured_image_path = page.featured_image.url %}
+{% elsif page.featured_image.src %}
+  {% assign jcem_featured_image_path = page.featured_image.src %}
+{% elsif page.featured_image.image %}
+  {% assign jcem_featured_image_path = page.featured_image.image %}
+{% elsif page.featured_image %}
+  {% assign jcem_featured_image_path = page.featured_image %}
+{% elsif page.header.image %}
+  {% assign jcem_featured_image_path = page.header.image %}
+{% elsif page.header.overlay_image %}
+  {% assign jcem_featured_image_path = page.header.overlay_image %}
+{% endif %}
+{% assign jcem_custom_featured = false %}
+{% if jcem_featured_image_path != "" %}
+  {% if jcem_featured_style == "wide" or jcem_featured_style == "content" %}
+    {% assign jcem_custom_featured = true %}
+  {% endif %}
+{% endif %}
+{% assign jcem_content_featured = false %}
+{% if jcem_custom_featured and jcem_featured_style == "content" %}
+  {% assign jcem_content_featured = true %}
+{% endif %}
+{% assign jcem_legacy_wide_single_article = false %}
+{% if jcem_custom_featured and jcem_requested_featured_style == "wide" and page.jcem_cover == nil %}
+  {% assign jcem_legacy_wide_composition = page.header.image_wide_mode | default: "single" | downcase %}
+  {% if jcem_legacy_wide_composition == "single" %}
+    {% assign jcem_legacy_wide_single_article = true %}
+    {% assign jcem_content_featured = true %}
+  {% endif %}
+{% endif %}
+{% assign jcem_overlay_header = false %}
+{% if page.header.overlay_color or page.header.overlay_image %}
+  {% assign jcem_overlay_header = true %}
+{% endif %}
+{% if jcem_custom_featured %}
+  {% assign jcem_overlay_header = false %}
+{% endif %}
+{% assign jcem_blockquote_model = site.jcem_quote_semantics.aliases.primary | default: site.jcem_quote_semantics.defaultModel | default: "standard" %}
+{% assign jcem_blockquote_alias = "primary" %}
+{% if page.blockquote_panels != null %}
+  {% if page.blockquote_panels %}
+    {% assign jcem_blockquote_model = "futuristic" %}
+  {% else %}
+    {% assign jcem_blockquote_model = "standard" %}
+  {% endif %}
+  {% assign jcem_blockquote_alias = "" %}
+{% elsif page.jcem.blockquote_panels != null %}
+  {% if page.jcem.blockquote_panels %}
+    {% assign jcem_blockquote_model = "futuristic" %}
+  {% else %}
+    {% assign jcem_blockquote_model = "standard" %}
+  {% endif %}
+  {% assign jcem_blockquote_alias = "" %}
+{% endif %}
+{% assign jcem_blockquote_panels = false %}
+{% if jcem_blockquote_model == "futuristic" %}
+  {% assign jcem_blockquote_panels = true %}
+{% endif %}
+{% assign jcem_is_article = false %}
+{% if page.collection == 'posts' or page.pagespeed_layout == 'article' %}
+  {% assign jcem_is_article = true %}
+{% endif %}
+{% assign jcem_has_structural_cover = false %}
+{% if jcem_custom_featured or page.header.image and jcem_is_article %}
+  {% assign jcem_has_structural_cover = true %}
+{% endif %}
+{% assign jcem_title_cover_overlap = false %}
+{% if jcem_is_article and jcem_has_structural_cover %}
+  {% if page.jcem_cover %}
+    {% if page.jcem_cover.mode == "legacy" or page.jcem_cover.mode == "content" or page.jcem_cover.mode == "wide" %}
+      {% assign jcem_title_cover_overlap = true %}
+    {% endif %}
+  {% else %}
+    {% assign jcem_title_cover_overlap = true %}
+  {% endif %}
+{% endif %}
+
+{% if jcem_custom_featured and jcem_featured_style == "wide" and jcem_legacy_wide_single_article == false %}
+  {% include jcem/post-featured-image.html style="wide" %}
+{% elsif jcem_custom_featured %}
+  {% comment %}A modalidade content é renderizada dentro da zona do artigo.{% endcomment %}
+{% elsif page.header.overlay_color or page.header.overlay_image %}
+  {% include page__hero.html locale=locale %}
+{% elsif page.header.image and jcem_is_article %}
+  {% assign jcem_legacy_image_meta = page.header.image | jcem_asset_metadata %}
+  <div class="jcem-legacy-hero" data-jcem-legacy-hero data-jcem-legacy-hero-mode="full"{% if jcem_legacy_image_meta.width and jcem_legacy_image_meta.height %} data-jcem-image-width="{{ jcem_legacy_image_meta.width }}" data-jcem-image-height="{{ jcem_legacy_image_meta.height }}"{% endif %}>
+    {% include page__hero.html locale=locale %}
+    {% include jcem/cover-hero.html %}
+  </div>
+{% elsif page.header.image %}
+  {% include page__hero.html locale=locale %}
+{% elsif page.header.video.id and page.header.video.provider %}
+  {% include page__hero_video.html %}
+{% endif %}
+
+{% assign breadcrumbs_enabled = site.breadcrumbs %}
+{% if page.breadcrumbs != null %}
+  {% assign breadcrumbs_enabled = page.breadcrumbs %}
+{% endif %}
+{% if page.url != "/" and breadcrumbs_enabled %}
+  {% unless paginator %}
+    {% include breadcrumbs.html locale=locale %}
+  {% endunless %}
+{% endif %}
+
+<div id="main" role="main">
+  {% include sidebar.html locale=locale %}
+
+  <article class="page h-entry{% if jcem_is_article %} jcem-post{% endif %}{% if jcem_has_structural_cover %} jcem-post--with-cover{% endif %}{% if jcem_featured_style != "" %} jcem-featured-style--{{ jcem_featured_style }}{% endif %}{% if jcem_blockquote_panels %} jcem-blockquote-panels{% endif %}" data-jcem-quote-default="{{ jcem_blockquote_model }}"{% if jcem_blockquote_alias != "" %} data-jcem-quote-default-alias="{{ jcem_blockquote_alias }}"{% endif %} data-jcem-quote-alias-primary="{{ site.jcem_quote_semantics.aliases.primary }}" data-jcem-quote-alias-destaque="{{ site.jcem_quote_semantics.aliases.destaque }}"{% if jcem_is_article %} data-print-article data-print-profile="ieee-conference-a4-ieeetran-1.8b" data-print-state="legivel"{% endif %} itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+
+    {% unless jcem_overlay_header %}
+      <header class="jcem-post-header" data-jcem-title-cover-overlap="{{ jcem_title_cover_overlap }}"{% if page.jcem_cover %} data-jcem-post-cover-mode="{{ page.jcem_cover.mode }}"{% endif %}{% if jcem_is_article %} data-print-span="all"{% endif %}>
+        {% if jcem_content_featured %}
+          {% if jcem_legacy_wide_single_article %}
+            {% include jcem/post-featured-image.html style="wide" scope="article" %}
+          {% else %}
+            {% include jcem/post-featured-image.html style="content" %}
+          {% endif %}
+        {% endif %}
+        <div class="jcem-post-header__deck" data-jcem-title-bars>
+          <div class="jcem-post-header__topbar" data-jcem-title-bar="upper">
+            {% include jcem/post-date-flag.html placement="header" %}
+          </div>
+          <div class="jcem-post-header__bottombar" data-jcem-title-bar="lower">
+            {% if page.title -%}
+            <h1 id="page-title" class="page__title p-name" itemprop="headline">
+              <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+            </h1>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="jcem-post-header__meta">
+          {% include jcem/post-read-time.html locale=locale %}
+        </div>
+      </header>
+    {% endunless %}
+
+    <div class="page__inner-wrap">
+
+	  {% if jcem_is_article %}{% include jcem/print-metadata.html %}{% endif %}
+	  {% if jcem_is_article %}{% include jcem/read-aloud.html %}{% endif %}
+
+      <section class="page__content e-content"{% if jcem_is_article %} data-print-body data-jcem-readable-root{% endif %} itemprop="text">
+        {{ content }}
+        {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+      </section>
+
+      {% if jcem_is_article %}{% include jcem/article-authors.html %}{% endif %}
+
+      <footer class="page__meta">
+        {% if site.data.ui-text[locale].meta_label %}
+          <h4 class="page__meta-title">{{ site.data.ui-text[locale].meta_label }}</h4>
+        {% endif %}
+        {% include page__taxonomy.html locale=locale %}
+      </footer>
+
+      {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
+
+      {% include post_pagination.html locale=locale %}
+    </div>
+
+    {% if site.comments.provider and page.comments %}
+      {% if jekyll.environment == 'production' %}
+        {% include comments.html locale=locale %}
+      {% else %}
+        <p>
+          Comments are configured with provider: <strong>{{ site.comments.provider }}</strong>,
+          but are disabled in non-production environments.
+        </p>
+      {% endif %}
+    {% endif %}
+  </article>
+
+  {% if jcem_is_article %}{% include jcem/print-institutional.html %}{% endif %}
+
+  {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
+  {% if page.id and page.related and site.related_posts.size > 0 %}
+    {% include page__related.html locale=locale posts=site.related_posts %}
+  {% comment %}<!-- otherwise show recent posts if no related when `related: true` -->{% endcomment %}
+  {% elsif page.id and page.related %}
+    {% include page__related.html locale=locale posts=site.posts %}
+  {% endif %}
+
+  {% if page.id %}
+    {% include jcem/page-recent.html %}
+  {% endif %}
+</div>

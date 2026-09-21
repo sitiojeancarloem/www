@@ -1,0 +1,11 @@
+{% assign locale = include.locale | default: site.locale %}
+{% assign entries = include.entries | default: site[include.collection] | where_exp: "post", "post.hidden != true" %}
+
+{% if include.sort_by %}{% assign entries = entries | sort: include.sort_by %}{% endif %}
+{% if include.sort_order == 'reverse' %}{% assign entries = entries | reverse %}{% endif %}
+
+{%- for post in entries -%}
+  {% assign jcem_archive_priority = false %}
+  {% if forloop.index == 1 %}{% assign jcem_archive_priority = true %}{% endif %}
+  {% include archive-single.html locale=locale type=include.type priority=jcem_archive_priority %}
+{%- endfor -%}

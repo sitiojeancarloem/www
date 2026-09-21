@@ -1,0 +1,228 @@
+/**
+ * Fonte: https://github.com/sitiojeancarloem/blog
+ * Autor: Jean Carlo EM — https://www.jeancarloem.com
+ * Licença: MPL-2.0 — https://mozilla.org/MPL/2.0/
+ */
+(() => {
+	'use strict';
+
+	const controls = document.querySelector('[data-jcem-read-aloud]');
+	const root = document.querySelector('[data-jcem-readable-root]');
+	if (!(controls instanceof HTMLElement) || !(root instanceof HTMLElement)) return;
+
+	const synth = window.speechSynthesis;
+	const Utterance = window.SpeechSynthesisUtterance;
+	if (!synth || typeof Utterance !== 'function') {
+		controls.hidden = true;
+		return;
+	}
+
+	const play = controls.querySelector('[data-jcem-read-action="play"]');
+	const pause = controls.querySelector('[data-jcem-read-action="pause"]');
+	const pauseIcon = controls.querySelector('[data-jcem-read-pause-icon]');
+	const stop = controls.querySelector('[data-jcem-read-action="stop"]');
+	const referenceMode = controls.querySelector('[data-jcem-read-reference-mode]');
+	const status = controls.querySelector('[data-jcem-read-status]');
+	let units = [];
+	let index = 0;
+	let active = false;
+	let paused = false;
+	let generation = 0;
+
+	const normalize = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+	const languageFor = (element) =>
+		element.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || 'pt-BR';
+
+	const referencesFor = (element) => [...element.querySelectorAll('[data-jcem-reference-full]')].map((link) => ({
+		marker: normalize(link.textContent).replace(/^[\s[\]()]+|[\s[\]()]+$/g, ''),
+		summary: normalize(link.dataset.jcemReferenceSummary),
+		full: normalize(link.dataset.jcemReferenceFull),
+	}));
+
+	const referenceSuffix = (element) => {
+		const references = referencesFor(element);
+		if (!references.length) return '';
+		const mode = referenceMode?.value || 'continuous';
+		if (mode === 'continuous') return `Esta passagem possui ${references.length === 1 ? 'uma referência' : `${references.length} referências`}.`;
+		const values = references.map((reference, referenceIndex) => {
+			const marker = reference.marker || String(referenceIndex + 1);
+			const value = mode === 'full' ? reference.full : reference.summary;
+			return `Referência ${marker}: ${value || 'resumo indisponível; consulte a nota completa'}`;
+		});
+		return `${[...new Set(values)].join('. ')}.`;
+	};
+
+	const textFor = (element) => {
+		const clone = element.cloneNode(true);
+		clone.querySelectorAll('script, style, [aria-hidden="true"]').forEach((node) => node.remove());
+		clone.querySelectorAll('[role="doc-noteref"]').forEach((reference) => reference.remove());
+		clone.querySelectorAll('img[data-jcem-accessible-image="informative"]').forEach((image) => {
+			image.replaceWith(document.createTextNode(` Imagem: ${image.getAttribute('alt')}. `));
+		});
+		return normalize(clone.textContent);
+	};
+
+	const add = (element, text, prefix = '', suffix = '') => {
+		const value = normalize(`${prefix} ${text} ${referenceSuffix(element)} ${suffix}`);
+		if (value) units.push({ text: value, lang: languageFor(element) });
+	};
+
+	const addTable = (table) => {
+		const caption = normalize(table.querySelector(':scope > caption')?.textContent);
+		const columnHeaders = [...table.querySelectorAll(':scope > thead > tr:first-child > th')]
+			.map((cell) => normalize(cell.textContent));
+		add(table, caption, 'Tabela:');
+		table.querySelectorAll(':scope > tbody > tr').forEach((row) => {
+			const cells = [...row.children].filter((cell) => /^(TH|TD)$/.test(cell.tagName));
+			const rowText = cells.map((cell, cellIndex) => {
+				const header = columnHeaders[cellIndex] || (cellIndex === 0 ? 'Linha' : `Coluna ${cellIndex + 1}`);
+				return `${header}: ${normalize(cell.textContent)}`;
+			}).join('. ');
+			add(row, rowText);
+		});
+	};
+
+	const walk = (element) => {
+		if (!(element instanceof HTMLElement) || element.hidden || element.getAttribute('aria-hidden') === 'true') return;
+		if (element.matches('[data-jcem-article-toc]')) {
+			if ((referenceMode?.value || 'continuous') !== 'full') return;
+			add(element, 'Sumário do artigo.');
+			element.querySelectorAll('nav a').forEach((link) => add(link, textFor(link), 'Seção:'));
+			return;
+		}
+		if (element.matches('[data-jcem-chart]')) {
+			const title = normalize(element.querySelector('figcaption strong')?.textContent);
+			const summary = normalize(element.querySelector('.jcem-chart__summary')?.textContent);
+			const conclusion = normalize(element.querySelector('.jcem-chart__conclusion')?.textContent);
+			add(element, `${title}. ${summary} ${conclusion}`, 'Gráfico:');
+			return;
+		}
+		if (element.matches('[role="blockquote"]')) {
+			add(element, textFor(element), 'Início da citação.', 'Fim da citação.');
+			return;
+		}
+		if (element.matches('table:not([role="presentation"])')) {
+			addTable(element);
+			return;
+		}
+		if (element.matches('h1, h2, h3, h4, h5, h6, p, figcaption')) {
+			add(element, textFor(element));
+			return;
+		}
+		if (element.matches('li')) {
+			const clone = element.cloneNode(true);
+			clone.querySelectorAll('ol, ul, table, [role="blockquote"], [data-jcem-chart]').forEach((node) => node.remove());
+			add(element, textFor(clone));
+		}
+		[...element.children].forEach(walk);
+	};
+
+	const buildUnits = () => {
+		units = [];
+		const title = document.querySelector('#page-title');
+		if (title) add(title, textFor(title), 'Título:');
+		[...root.children].forEach(walk);
+	};
+
+	/**
+	 * Sincroniza estado funcional e pistas acessíveis sem introduzir texto visível nos controles.
+	 * @param {string} message Estado anunciado pela região viva.
+	 * @returns {void}
+	 */
+	const setState = (message) => {
+		if (status) status.textContent = message;
+		play.disabled = active;
+		pause.disabled = !active;
+		stop.disabled = !active;
+		pauseIcon?.classList.toggle('fa-play', paused);
+		pauseIcon?.classList.toggle('fa-pause', !paused);
+		pause.setAttribute('aria-label', paused ? 'Continuar leitura' : 'Pausar leitura');
+		pause.setAttribute('title', paused ? 'Continuar leitura' : 'Pausar leitura');
+		pause.setAttribute('aria-pressed', String(paused));
+	};
+
+	const voiceFor = (lang) => {
+		const prefix = lang.toLowerCase().split('-')[0];
+		return synth.getVoices().find((voice) => voice.lang.toLowerCase() === lang.toLowerCase()) ||
+			synth.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(prefix));
+	};
+
+	const finish = () => {
+		active = false;
+		paused = false;
+		index = 0;
+		setState('Leitura concluída.');
+	};
+
+	const speakNext = () => {
+		if (!active) return;
+		if (index >= units.length) {
+			finish();
+			return;
+		}
+		const unit = units[index++];
+		const currentGeneration = generation;
+		const utterance = new Utterance(unit.text);
+		utterance.lang = unit.lang;
+		utterance.voice = voiceFor(unit.lang) || null;
+		utterance.addEventListener('end', () => {
+			if (currentGeneration === generation) speakNext();
+		}, { once: true });
+		utterance.addEventListener('error', () => {
+			if (currentGeneration === generation) finish();
+		}, { once: true });
+		synth.speak(utterance);
+	};
+
+	play.addEventListener('click', () => {
+		generation += 1;
+		synth.cancel();
+		buildUnits();
+		if (!units.length) return;
+		index = 0;
+		active = true;
+		paused = false;
+		setState('Leitura iniciada.');
+		speakNext();
+	});
+
+	pause.addEventListener('click', () => {
+		if (!active) return;
+		if (paused) synth.resume();
+		else synth.pause();
+		paused = !paused;
+		setState(paused ? 'Leitura pausada.' : 'Leitura retomada.');
+	});
+
+	stop.addEventListener('click', () => {
+		generation += 1;
+		synth.cancel();
+		active = false;
+		paused = false;
+		index = 0;
+		setState('Leitura interrompida.');
+	});
+
+	referenceMode?.addEventListener('change', () => {
+		const labels = { continuous: 'contínuo', summary: 'resumido', full: 'completo' };
+		const selected = labels[referenceMode.value] || labels.continuous;
+		const hint = `Modo de referências: ${selected}`;
+		referenceMode.setAttribute('aria-label', hint);
+		referenceMode.setAttribute('title', hint);
+		if (active) {
+			generation += 1;
+			synth.cancel();
+			index = Math.max(0, index - 1);
+			buildUnits();
+			paused = false;
+			setState(`Modo de referências alterado para ${selected}. Leitura retomada.`);
+			speakNext();
+		} else setState(`Modo de referências alterado para ${selected}.`);
+	});
+
+	window.addEventListener('pagehide', () => {
+		generation += 1;
+		synth.cancel();
+	}, { once: true });
+	setState('Leitura pronta.');
+})();

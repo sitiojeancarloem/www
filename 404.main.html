@@ -1,0 +1,1110 @@
+---
+permalink: /404.html
+layout: null
+jcem_context: 404
+---
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, follow" />
+		<meta name="description" content="Página não encontrada no site JeanCarloEM." />
+		<title>... - JeanCarloEM</title>
+		<script>
+			(() => {
+				let urlChecked = false;
+				let pageLoaded = document.readyState !== 'loading';
+				const setProgress = value => {
+					const progress = document.querySelector('.jcem-load-progress');
+					if (!progress) return;
+					const safeValue = Math.max(0, Math.min(100, Math.round(value)));
+					progress.style.setProperty('--jcem-load-progress', safeValue + '%');
+					progress.setAttribute('aria-valuenow', String(safeValue));
+				};
+				const bindSkeletonImage = img => {
+					if (!img || img.dataset.jcemSkeletonBound === 'true') return;
+					const container = img.closest('.jcem-skeleton');
+					// PROTECAO: midia sem contrato de skeleton, como o logo, nao pode ter o pai recortado.
+					if (!container) return;
+					img.dataset.jcemSkeletonBound = 'true';
+					img.classList.add('jcem-skeleton-asset');
+					const sync = () => {
+						container.dataset.jcemSkeletonState = img.complete
+							? (img.naturalWidth > 0 ? 'loaded' : 'error')
+							: 'loading';
+					};
+					sync();
+					img.addEventListener('load', sync, { once: true });
+					img.addEventListener('error', () => {
+						container.dataset.jcemSkeletonState = 'error';
+					}, { once: true });
+				};
+				const reveal = () => {
+					if (!urlChecked || !pageLoaded) return;
+					setProgress(100);
+					document.documentElement.classList.add('jcem-page-loaded');
+				};
+				window.__jcemBindSkeletonImage = bindSkeletonImage;
+				const completeDom = () => {
+					pageLoaded = true;
+					setProgress(82);
+					document.querySelectorAll('img').forEach(bindSkeletonImage);
+					reveal();
+				};
+				if (pageLoaded) completeDom();
+				else document.addEventListener('DOMContentLoaded', completeDom, { once: true });
+				window.__jcem404UrlReady = () => {
+					urlChecked = true;
+					document.documentElement.dataset.jcem404UrlChecked = 'true';
+					reveal();
+				};
+			})();
+		</script>
+
+		<script>
+		(()=>{"use strict";
+		try{
+		const R=[
+			["/nenhum-nivel-de-alcool-faz-bem-a-saude","/p/nenhum-nivel-de-alcool-faz-bem-a-saude"],
+		];
+		const T="404 - Página não encontrada - JeanCarloEm";
+		const D=n=>{try{if(n)document.title=T;window.__jcem404UrlReady&&window.__jcem404UrlReady()}catch(_){}};		
+
+		const N=s=>{
+			try{s=decodeURIComponent(s)}catch(_){}
+			try{s=s.normalize("NFKC")}catch(_){}
+			return (s||"/")
+				.toLowerCase()
+				.replace(/\s+/g,"")
+				.replace(/\/+/g,"/")
+				.replace(/\/(?:index|default|home|main)(?:\.[a-z0-9]+)?$/i,"/")
+				.replace(/\/$/,"")||"/"
+		};
+
+		const F=()=>{
+			try{
+				const raw=location.pathname;
+				const p=N(raw);
+
+				for(let i=0;i<R.length;i++){
+					if(p===N(R[i][0])){
+						let dest=R[i][1].startsWith("/")?R[i][1]:"/"+R[i][1];
+
+						const hadFile=/(?:\/(?:index|default|home|main)(?:\.[a-z0-9]+)?|\/)$/i.test(raw);
+
+						if(hadFile && (location.search||location.hash) && !dest.endsWith("/"))
+							dest+="/";
+
+						const u=new URL(location.href);
+						u.pathname=dest;
+
+						if(u.href!==location.href){
+							location.replace(u.href);
+							return;
+						}
+
+						D(false);
+						return;
+					}
+				}
+				D(true);
+			}catch(_){D(false)}
+		};
+
+		(typeof queueMicrotask==="function"?queueMicrotask:setTimeout)(F,0);
+		}catch(_){try{window.__jcem404UrlReady&&window.__jcem404UrlReady()}catch(__){}}
+		})();
+		</script>
+
+		<meta name="apple-mobile-web-app-title" content="JeanCarloEM" />		
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+		<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" /></noscript>
+		<link rel="icon" type="image/png" href="https://jcem.pro/logo/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="https://jcem.pro/logo/favicon.svg" />
+		<link rel="shortcut icon" href="https://jcem.pro/logo/favicon.ico" />
+		<style>@keyframes carregandoPagina{0%,10%,100%{width:5em;height:5em}65%{width:10em;height:10em}}@keyframes loaderBlock{0%,30%{transform:rotate(0)}55%{background-color:rgba(0,0,70,.9)}100%{transform:rotate(90deg)}}@keyframes loaderBlockInverse{0%,20%{transform:rotate(0)}55%{background-color:rgba(0,0,70,.9)}100%{transform:rotate(-90deg)}}div.carregandoPagina{position:fixed;inset:0;z-index:2147483600;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}.jcem-load-progress{--jcem-load-progress:8%;position:fixed;top:0;right:0;left:0;width:100%;height:.5rem;overflow:hidden;background:rgba(4,10,18,.88);box-shadow:0 .08rem 0 #f4d400,0 .22rem .75rem rgba(0,0,0,.5)}.jcem-load-progress span{display:block;width:var(--jcem-load-progress);height:100%;background:linear-gradient(90deg,#f4d400 0%,#7bc8ff 52%,#fff 100%);box-shadow:0 0 .8rem rgba(123,200,255,.72),0 0 .18rem rgba(255,255,255,.9);transition:width .18s ease}.carregandoPagina__mark{position:fixed;top:50%;left:50%;width:6rem;height:6rem;transform:translate(-50%,-50%) rotate(45deg) translate3d(0,0,0);animation:carregandoPagina 1.2s infinite ease-in-out}html:not(.jcem-page-loaded) body > .carregandoPagina,html:not(.jcem-page-loaded) body > .carregandoPagina *{visibility:visible!important}html.jcem-page-loaded body > .carregandoPagina{visibility:hidden;opacity:0}.carregandoPagina__mark span{position:absolute;display:block;width:2.7rem;height:2.7rem;background-color:#2b92db;animation:loaderBlock 1.2s infinite ease-in-out both}.carregandoPagina__mark span:nth-child(1){top:0;left:0}.carregandoPagina__mark span:nth-child(2){top:0;right:0;animation:loaderBlockInverse 1.2s infinite ease-in-out both}.carregandoPagina__mark span:nth-child(3){bottom:0;left:0;animation:loaderBlockInverse 1.2s infinite ease-in-out both}.carregandoPagina__mark span:nth-child(4){right:0;bottom:0}</style>
+		<noscript data-jcem-fragment="noscript-style">
+			{% include jcem/noscript-style.html %}
+		</noscript>
+		<style>
+			/* Cores: aliases do tema ativo. */
+			body.layout--404 {
+				overflow-x: clip;
+			}
+
+			.layout--404 .main_jcem_wrapper {
+				--jcem-404-featured-height: clamp(14rem, 40vh, 24rem);
+				overflow-x: visible;
+			}
+
+			.jcem-404-featured {
+				width: 100%;
+				height: var(--jcem-404-featured-height);
+				max-width: 100%;
+				margin: 0;
+				overflow: hidden;
+				background: #0d1621; /* Cores: fundo lateral da imagem 404. */
+			}
+
+			.jcem-404-featured .jcem-featured-image__img {
+				position: relative;
+				left: 50%;
+				display: block;
+				width: auto;
+				height: 100%;
+				max-width: none;
+				margin: 0;
+				object-fit: contain;
+				object-position: center;
+				transform: translateX(-50%);
+			}
+
+			.jcem-404 {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				align-items: start;
+				padding: clamp(16px, 2vw, 28px);
+				/* FIX-BUG: o fundo base vem do wrapper para nao reiniciar o gradiente. */
+				background:
+					radial-gradient(circle at 74% 18%, var(--jcem-glitch-a), transparent 16rem),
+					radial-gradient(circle at 20% 24%, rgba(0, 0, 0, 0.16), transparent 18rem);
+				color: var(--tc);
+				font-family: inherit;
+			}
+
+			.jcem-404,
+			.jcem-404 * {
+				box-sizing: border-box;
+			}
+
+			.jcem-404 a::after {
+				display: none !important;
+			}
+
+			.jcem-404__wrap {
+				width: min(100%, 48rem);
+				min-width: 0;
+				max-width: 100%;
+				margin: 0 auto;
+			}
+
+			.jcem-404__hero {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto;
+				align-items: end;
+				gap: clamp(1.25rem, 5vw, 3rem);
+				padding: 1.4rem 0 1rem;
+			}
+
+			.jcem-404__title {
+				max-width: 21rem;
+				margin: 0;
+				color: var(--tc);
+				font-size: 2.25rem;
+				line-height: 1.08;
+				letter-spacing: 0;
+			}
+
+			.jcem-404__lead {
+				max-width: 24rem;
+				margin: 0.75rem 0 0;
+				color: var(--mtc);
+				font-size: 0.88rem;
+				line-height: 1.45;
+			}
+
+			.main_jcem_wrapper .jcem-404__code {
+				position: relative;
+				isolation: isolate;
+				margin: 0;
+				color: color-mix(in srgb, var(--tc) 86%, var(--link));
+				font-size: 6rem;
+				font-weight: 900;
+				line-height: 0.78;
+				letter-spacing: 0;
+				text-shadow: 0 0 0.75rem var(--jcem-glitch-a);
+				animation: jcem-404-pulse 3.6s steps(1, end) infinite;
+			}
+
+			.jcem-404__code::before,
+			.jcem-404__code::after {
+				position: absolute;
+				inset: 0;
+				display: block;
+				content: attr(data-text);
+				overflow: hidden;
+				pointer-events: none;
+			}
+
+			.jcem-404__code::before {
+				z-index: -1;
+				color: var(--link);
+				clip-path: inset(20% 0 64% 0);
+				opacity: 0.36;
+				transform: translateX(-0.018em);
+				animation: jcem-404-slice-a 2.4s infinite steps(2, jump-none);
+			}
+
+			.jcem-404__code::after {
+				z-index: -2;
+				color: var(--jcem-title-color);
+				clip-path: inset(60% 0 24% 0);
+				opacity: 0.26;
+				transform: translateX(0.018em);
+				animation: jcem-404-slice-b 2.1s infinite steps(2, jump-none);
+			}
+
+			.jcem-404__terminal {
+				--jcem-404-terminal-bg: #171d26;
+				--jcem-404-terminal-head: #131923;
+				--jcem-404-terminal-border: #3a4554;
+				--jcem-404-terminal-shadow: rgba(0, 0, 0, 0.36);
+				--jcem-404-terminal-text: #c4cbd6;
+				--jcem-404-terminal-muted: #8c96a4;
+				--jcem-404-terminal-prompt: #f4d35e;
+				--jcem-404-terminal-command: #77c7e4;
+				--jcem-404-terminal-error: #ff4d5a;
+				width: min(100%, 36rem);
+				margin: 0 auto;
+				overflow: hidden;
+				border: 1px solid var(--jcem-404-terminal-border);
+				border-radius: 0.4rem;
+				background: var(--jcem-404-terminal-bg);
+				box-shadow: 0 0.75rem 1.8rem var(--jcem-404-terminal-shadow);
+			}
+
+			.jcem-404__bar {
+				display: grid;
+				grid-template-columns: auto 1fr auto;
+				align-items: center;
+				gap: 0.6rem;
+				min-height: 2rem;
+				padding: 0.25rem 0 0.25rem 0.7rem;
+				border-bottom: 1px solid var(--jcem-404-terminal-border);
+				background: var(--jcem-404-terminal-head);
+				color: var(--jcem-404-terminal-muted);
+				font-family: Monaco, Consolas, "Lucida Console", monospace;
+				font-size: 0.68rem;
+			}
+
+			.jcem-404__app-mark {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 1rem;
+				height: 1rem;
+				border-radius: 0.18rem;
+				background: color-mix(in srgb, var(--jcem-404-terminal-command) 18%, transparent);
+				color: var(--jcem-404-terminal-command);
+				font-size: 0.56rem;
+				font-weight: 800;
+			}
+
+			.jcem-404__bar-title {
+				justify-self: start;
+				text-align: left;
+			}
+
+			.jcem-404__window-controls {
+				display: inline-grid;
+				grid-template-columns: repeat(3, 2rem);
+				align-self: stretch;
+				min-height: 1.5rem;
+			}
+
+			/* Cores: controles discretos do terminal Windows. */
+			.jcem-404__window-controls span {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--jcem-404-terminal-muted);
+				font-size: 0.72rem;
+				line-height: 1;
+			}
+
+			.jcem-404__window-controls span:last-child {
+				color: #f27b86;
+			}
+
+			.main_jcem_wrapper .jcem-404__screen {
+				--jcem-terminal-shift: 0px;
+				--jcem-terminal-mask-bg: var(--jcem-404-terminal-bg);
+				position: relative;
+				height: calc((1.18em * 8) + 0.72rem);
+				max-height: none;
+				margin: 0;
+				padding: 0;
+				overflow: hidden !important;
+				background: var(--jcem-404-terminal-bg) !important;
+				color: var(--jcem-404-terminal-text);
+				font: 0.72rem/1.18 Monaco, Consolas, "Lucida Console", monospace;
+				overflow-wrap: anywhere;
+				scrollbar-width: none;
+				white-space: normal;
+			}
+
+			.main_jcem_wrapper .jcem-404__screen::-webkit-scrollbar {
+				display: none;
+			}
+
+			.jcem-404__screen-track {
+				display: block;
+				background-color: var(--jcem-terminal-mask-bg) !important;
+				transform: translate3d(0, calc(var(--jcem-terminal-shift) * -1), 0);
+				transition: transform 75ms ease-out;
+			}
+
+			.jcem-404__screen-track.is-resetting {
+				transition: none;
+			}
+
+			.jcem-404__screen-seq,
+			.jcem-404__line {
+				display: block;
+			}
+
+			.jcem-404__screen-seq {
+				padding: 0.45rem 0.85rem 0.7rem;
+				background-color: var(--jcem-terminal-mask-bg) !important;
+			}
+
+			.jcem-404__line {
+				position: relative;
+				margin: 0;
+				line-height: 1.18;
+				overflow: hidden;
+				white-space: nowrap;
+			}
+
+			.jcem-404__line.is-preparing ~ .jcem-404__line,
+			.jcem-404__line.is-typing ~ .jcem-404__line {
+				visibility: hidden;
+			}
+
+			.jcem-404__line.is-preparing::before,
+			.jcem-404__line.is-typing::before {
+				position: absolute;
+				top: 0;
+				right: -0.35rem;
+				bottom: 0;
+				display: block;
+				background: var(--jcem-terminal-mask-bg);
+				content: "";
+				pointer-events: none;
+				z-index: 1;
+			}
+
+			.jcem-404__line.is-preparing::before {
+				left: 0;
+				transition: none;
+			}
+
+			.jcem-404__line.is-typing::before {
+				left: var(--jcem-terminal-type-width, 0px);
+				transition: left var(--jcem-terminal-type-duration, 105ms) linear;
+			}
+
+			.jcem-404__line.is-preparing::after,
+			.jcem-404__line.is-typing::after {
+				position: absolute;
+				top: 0.08em;
+				bottom: 0.08em;
+				z-index: 2;
+				display: block;
+				width: 0.58em;
+				background: var(--jcem-404-terminal-command);
+				box-shadow: 0 0 0.45rem color-mix(in srgb, var(--jcem-404-terminal-command) 48%, transparent);
+				content: "";
+				pointer-events: none;
+				animation: jcem-404-cursor-blink 0.72s steps(1, end) infinite;
+			}
+
+			.jcem-404__line.is-preparing::after {
+				left: 0;
+				transition: none;
+			}
+
+			.jcem-404__line.is-typing::after {
+				left: var(--jcem-terminal-type-width, 0px);
+				transition: left var(--jcem-terminal-type-duration, 105ms) linear;
+			}
+
+			.jcem-404__line--final {
+				margin-top: 0.08rem;
+				padding: 0.12rem 0.25rem;
+				border-left: 2px solid var(--jcem-404-terminal-error);
+				background: var(--jcem-404-terminal-bg);
+				color: var(--jcem-404-terminal-error);
+				text-shadow: 0 0 0.45rem color-mix(in srgb, var(--jcem-404-terminal-error) 58%, transparent);
+			}
+
+			.jcem-404__prompt {
+				color: var(--jcem-404-terminal-prompt);
+			}
+
+			.jcem-404__cmd {
+				color: var(--jcem-404-terminal-command);
+			}
+
+			.jcem-404__err {
+				color: var(--jcem-404-terminal-error);
+			}
+
+			.jcem-404__actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.8rem 1.2rem;
+				margin-top: clamp(0.9rem, 2.6vw, 1.35rem);
+				padding-top: 0.75rem;
+				border-top: 1px solid color-mix(in srgb, var(--bc) 72%, transparent);
+			}
+
+			.jcem-404__status {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem 0.9rem;
+				margin: 0;
+				padding: 0;
+				color: var(--mtc);
+				font-size: 0.74rem;
+				line-height: 1.35;
+				list-style: none;
+			}
+
+			.jcem-404__status strong {
+				color: var(--tc);
+				font-weight: 700;
+			}
+
+			.jcem-404__home {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				color: var(--link);
+				font-size: 0.82rem;
+				font-weight: 700;
+				white-space: nowrap;
+			}
+
+			.jcem-404__home:hover,
+			.jcem-404__home:focus-visible {
+				color: var(--link-h);
+			}
+
+			.jcem-404__recent {
+				margin-top: clamp(1.5rem, 4vw, 2.6rem);
+			}
+
+			.jcem-404__recent[hidden] {
+				display: none;
+			}
+
+			.jcem-404__recent-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(1rem, 2.4vw, 1.6rem);
+				margin-top: clamp(2.25rem, 4vw, 2.75rem);
+			}
+
+			.jcem-404__recent-grid > .grid__item {
+				width: auto;
+				margin: 0;
+			}
+
+			@keyframes jcem-404-pulse {
+				0%,
+				88%,
+				100% {
+					transform: translateX(0);
+				}
+
+				90% {
+					transform: translateX(-0.006em);
+				}
+
+				92% {
+					transform: translateX(0.006em);
+				}
+			}
+
+			@keyframes jcem-404-slice-a {
+				0%,
+				100% {
+					clip-path: inset(18% 0 62% 0);
+					transform: translateX(-0.018em);
+				}
+
+				50% {
+					clip-path: inset(42% 0 44% 0);
+					transform: translateX(0.014em);
+				}
+			}
+
+			@keyframes jcem-404-slice-b {
+				0%,
+				100% {
+					clip-path: inset(58% 0 20% 0);
+					transform: translateX(0.018em);
+				}
+
+				50% {
+					clip-path: inset(30% 0 58% 0);
+					transform: translateX(-0.014em);
+				}
+			}
+
+			@keyframes jcem-404-cursor-blink {
+				0%,
+				49% {
+					opacity: 1;
+				}
+
+				50%,
+				100% {
+					opacity: 0;
+				}
+			}
+
+			@media (max-width: 48em) {
+				.jcem-404__hero {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 0.9rem;
+					padding-top: clamp(1.5rem, 7vw, 2.4rem);
+				}
+
+				.jcem-404__code {
+					justify-self: start;
+				}
+
+				.jcem-404__terminal {
+					width: 100%;
+				}
+
+				.jcem-404__actions {
+					display: grid;
+				}
+
+				.jcem-404__recent-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+
+			@media (max-width: 30em) {
+				.jcem-404 {
+					padding: 0.85rem;
+				}
+
+				.jcem-404__screen {
+					height: calc((1.18em * 8) + 1.15rem);
+				}
+
+				.jcem-404__recent-grid {
+					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.jcem-404__code,
+				.jcem-404__code::before,
+				.jcem-404__code::after {
+					animation: none;
+				}
+			}
+		</style>
+	</head>
+	<body class="layout--404">
+		<div id="carregandoPagina" class="carregandoPagina" aria-hidden="true">
+			<div class="jcem-load-progress" role="progressbar" aria-label="Carregamento da página" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><span></span></div>
+			<div class="carregandoPagina__mark"><span></span><span></span><span></span><span></span></div>
+		</div>
+		<noscript data-jcem-fragment="noscript-content">
+			{% include jcem/noscript-content.html %}
+		</noscript>
+		<input class="radio jcem-theme-radio" type="radio" name="jcem-theme" id="jcem-theme-light" value="light" aria-label="Tema claro" />
+		<input class="radio jcem-theme-radio" type="radio" name="jcem-theme" id="jcem-theme-dark" value="dark" aria-label="Tema escuro" checked />
+		<script>
+			(() => {
+				const allowedThemes = new Set(['light', 'dark']);
+				const applyTheme = (theme) => {
+					if (!allowedThemes.has(theme)) return;
+					const radio = document.getElementById(`jcem-theme-${theme}`);
+					if (radio) radio.checked = true;
+				};
+				const detectSourceDefaultTheme = async () => {
+					try {
+						const response = await fetch('/?jcem-theme-default=1', { credentials: 'omit' });
+						if (!response.ok) return '';
+						const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+						const checked = doc.querySelector('input[name="jcem-theme"][checked]');
+						return checked && allowedThemes.has(checked.value) ? checked.value : '';
+					} catch (_error) {
+						return '';
+					}
+				};
+				detectSourceDefaultTheme().then((sourceTheme) => {
+					if (sourceTheme) applyTheme(sourceTheme);
+				});
+			})();
+		</script>
+		<div class="main_jcem_wrapper">
+			{% include footer/after_footer.html %}
+			{% include masthead.html reduced=true %}
+
+			<figure class="jcem-featured-image jcem-featured-image--wide jcem-404-featured jcem-skeleton" data-jcem-skeleton-state="loading" aria-label="Imagem destacada da página 404">
+				<img class="jcem-featured-image__img jcem-skeleton-asset" src="/assets/images/responsive/pagina-404/pagina-404-480w.webp" srcset="/assets/images/responsive/pagina-404/pagina-404-320w.webp 320w, /assets/images/responsive/pagina-404/pagina-404-480w.webp 480w, /assets/images/responsive/pagina-404/pagina-404-640w.webp 640w, /assets/images/responsive/pagina-404/pagina-404-800w.webp 800w, /assets/images/responsive/pagina-404/pagina-404-960w.webp 960w, /assets/images/responsive/pagina-404/pagina-404-1200w.webp 1200w, /assets/images/responsive/pagina-404/pagina-404-1280w.webp 1280w, /assets/images/responsive/pagina-404/pagina-404-1804w.webp 1804w" sizes="100vw" width="1804" height="700" alt="Página 404 JeanCarloEM" loading="lazy" decoding="async" fetchpriority="low" />
+			</figure>
+
+			<main class="jcem-404">
+				<div class="jcem-404__wrap">
+				<section class="jcem-404__hero" aria-labelledby="jcem-404-title">
+					<div>
+						<h1 class="jcem-404__title" id="jcem-404-title">Ops! Algo saiu da rota.</h1>
+						<p class="jcem-404__lead">The requested path ended outside the published map.</p>
+					</div>
+					<p class="jcem-404__code" data-text="404" aria-label="Erro 404">404</p>
+				</section>
+
+				<section class="jcem-404__terminal" aria-label="Terminal JeanCarloEM">
+					<div class="jcem-404__bar" aria-hidden="true">
+						<span class="jcem-404__app-mark">&gt;_</span>
+						<span class="jcem-404__bar-title">~/JeanCarloEM</span>
+						<span class="jcem-404__window-controls"><span>&minus;</span><span>&#9633;</span><span>&times;</span></span>
+					</div>
+					<pre class="jcem-404__screen" tabindex="0"><code class="jcem-404__screen-track"><span class="jcem-404__screen-seq"><span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">env | grep REQUEST_SLUG</span></span>
+<span class="jcem-404__line">REQUEST_SLUG=pagina</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">node ./diagnostico-404.mjs</span></span>
+<span class="jcem-404__line">const env = process.env;</span>
+<span class="jcem-404__line">const pagina = env.REQUEST_SLUG;</span>
+<span class="jcem-404__line">const rota = "/p/" + pagina;</span>
+<span class="jcem-404__line">const arquivoMd = pagina + ".md";</span>
+<span class="jcem-404__line">const arquivoHtml = pagina + ".html";</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mysql --execute "SELECT id FROM posts WHERE slug = '${pagina}' LIMIT 1"</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MySQL ER_NO_SUCH_TABLE:</span> table blog.posts not found</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mysqladmin ping --host=127.0.0.1 --user=reader</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MySQL ETIMEDOUT:</span> server did not answer</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mongo --eval "db.posts.findOne({ slug: pagina })"</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MongoServerSelectionError:</span> no primary available</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fetch("http://localhost:8787/.netlify/functions/resolve?slug=" + pagina)</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ECONNREFUSED:</span> serverless API localhost offline</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fs.access("./_posts/" + arquivoMd)</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ENOENT:</span> ./_posts/pagina.md</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fs.access("./_site" + rota + "/index." + arquivoHtml.split(".").pop())</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ENOENT:</span> ./_site/p/pagina/index.html</span>
+<span class="jcem-404__line">HTTP/1.1 <span class="jcem-404__err">404 Not Found</span></span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">throw new Error("página não encontrada")</span></span>
+<span class="jcem-404__line jcem-404__line--final">Error: página não encontrada</span>
+</span><span class="jcem-404__screen-seq" aria-hidden="true"><span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">env | grep REQUEST_SLUG</span></span>
+<span class="jcem-404__line">REQUEST_SLUG=pagina</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">node ./diagnostico-404.mjs</span></span>
+<span class="jcem-404__line">const env = process.env;</span>
+<span class="jcem-404__line">const pagina = env.REQUEST_SLUG;</span>
+<span class="jcem-404__line">const rota = "/p/" + pagina;</span>
+<span class="jcem-404__line">const arquivoMd = pagina + ".md";</span>
+<span class="jcem-404__line">const arquivoHtml = pagina + ".html";</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mysql --execute "SELECT id FROM posts WHERE slug = '${pagina}' LIMIT 1"</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MySQL ER_NO_SUCH_TABLE:</span> table blog.posts not found</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mysqladmin ping --host=127.0.0.1 --user=reader</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MySQL ETIMEDOUT:</span> server did not answer</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">mongo --eval "db.posts.findOne({ slug: pagina })"</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">MongoServerSelectionError:</span> no primary available</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fetch("http://localhost:8787/.netlify/functions/resolve?slug=" + pagina)</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ECONNREFUSED:</span> serverless API localhost offline</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fs.access("./_posts/" + arquivoMd)</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ENOENT:</span> ./_posts/pagina.md</span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">fs.access("./_site" + rota + "/index." + arquivoHtml.split(".").pop())</span></span>
+<span class="jcem-404__line"><span class="jcem-404__err">ENOENT:</span> ./_site/p/pagina/index.html</span>
+<span class="jcem-404__line">HTTP/1.1 <span class="jcem-404__err">404 Not Found</span></span>
+<span class="jcem-404__line"><span class="jcem-404__prompt">&gt;</span> <span class="jcem-404__cmd">throw new Error("página não encontrada")</span></span>
+<span class="jcem-404__line jcem-404__line--final">Error: página não encontrada</span>
+</span></code></pre>
+				</section>
+				<script>
+					(() => {
+						const screen = document.querySelector('.jcem-404__screen');
+						const track = document.querySelector('.jcem-404__screen-track');
+						const firstSequence = document.querySelector('.jcem-404__screen-seq:not([aria-hidden])');
+
+						if (!screen || !track || !firstSequence) return;
+
+						const screenBg = window.getComputedStyle(screen).backgroundColor;
+						if (screenBg) screen.style.setProperty('--jcem-terminal-mask-bg', screenBg);
+
+						const lineSelector = '.jcem-404__line';
+						const pauseMs = 25;
+						const prepareMs = 34;
+						const transitionMs = 75;
+						const typeMs = 105;
+						let steps = [];
+						let resetShift = 0;
+						let stepIndex = 0;
+						let timer = 0;
+						let resizeTimer = 0;
+						let lastTypedLine = '';
+						let activeLine = null;
+						let maskedLines = [];
+						let pendingLines = [];
+
+						const clearTyping = () => {
+							const lines = new Set(maskedLines);
+							if (activeLine) lines.add(activeLine);
+							lines.forEach((line) => {
+								line.classList.remove('is-preparing', 'is-typing');
+								line.style.removeProperty('--jcem-terminal-type-width');
+								line.style.removeProperty('--jcem-terminal-type-duration');
+							});
+							pendingLines.forEach((line) => line.style.removeProperty('visibility'));
+							maskedLines = [];
+							pendingLines = [];
+							activeLine = null;
+						};
+						const maskFollowingLines = (lines) => {
+							const pending = new Set();
+							lines.forEach((line) => {
+								let sibling = line?.nextElementSibling;
+								while (sibling) {
+									if (sibling.matches?.(lineSelector)) pending.add(sibling);
+									sibling = sibling.nextElementSibling;
+								}
+							});
+							pendingLines = Array.from(pending);
+							pendingLines.forEach((line) => line.style.setProperty('visibility', 'hidden'));
+						};
+						const lineKey = (line) =>
+							line ? `${Math.round(line.offsetTop)}:${(line.textContent || '').trim()}` : '';
+						const setShift = (value, smooth = true) => {
+							track.classList.toggle('is-resetting', !smooth);
+							screen.style.setProperty('--jcem-terminal-shift', `${Math.max(0, value)}px`);
+						};
+						const measureLineContentWidth = (line) => {
+							const range = document.createRange();
+							range.selectNodeContents(line);
+							const rect = range.getBoundingClientRect();
+							const lineRect = line.getBoundingClientRect();
+							if (typeof range.detach === 'function') range.detach();
+
+							return Math.max(
+								12,
+								Math.min(Math.ceil(rect.right - lineRect.left) + 2, line.clientWidth)
+							);
+						};
+						const readSteps = () => {
+							const lines = Array.from(track.querySelectorAll(lineSelector));
+							const firstLines = Array.from(firstSequence.querySelectorAll(lineSelector));
+							const base = firstSequence.offsetTop;
+							const offsets = firstLines.map((line) => Math.max(0, line.offsetTop - base));
+							const screenRect = screen.getBoundingClientRect();
+							const metrics = lines.map((line) => {
+								const rect = line.getBoundingClientRect();
+								return {
+									line,
+									top: rect.top - screenRect.top,
+									bottom: rect.bottom - screenRect.top
+								};
+							});
+							const nextSteps = [];
+
+							offsets.forEach((shift) => {
+								const target = metrics.reduce((current, metric) => {
+									if (!(metric.line.textContent || '').trim()) return current;
+									if (
+										metric.top - shift >= 1 &&
+										metric.bottom - shift <= screen.clientHeight - 1
+									) {
+										return metric.line;
+									}
+
+									return current;
+								}, null);
+								const key = lineKey(target);
+								const text = (target?.textContent || '').trim();
+								if (!target || !key || !text || nextSteps[nextSteps.length - 1]?.text === text) return;
+
+								nextSteps.push({
+									shift,
+									line: target,
+									key,
+									text,
+									maskLines: lines.filter(
+										(line) => (line.textContent || '').trim() === text
+									),
+									width: measureLineContentWidth(target)
+								});
+							});
+
+							steps = nextSteps;
+							resetShift = firstSequence.offsetHeight;
+							stepIndex = Math.min(stepIndex, Math.max(0, steps.length - 1));
+							track.style.transitionDuration = `${transitionMs}ms`;
+							screen.dataset.jcemTerminalRuntime = 'precomputed';
+							screen.dataset.jcemTerminalStepCount = String(steps.length);
+						};
+						const prepareStep = (step) => {
+							clearTyping();
+							if (!step) return false;
+
+							activeLine = step.line;
+							maskedLines = step.maskLines;
+							maskedLines.forEach((line) => {
+								line.style.setProperty('--jcem-terminal-type-duration', `${typeMs}ms`);
+								line.style.setProperty('--jcem-terminal-type-width', '0px');
+								line.classList.add('is-preparing');
+							});
+							maskFollowingLines(maskedLines);
+							screen.dataset.jcemTerminalPreparedLine = step.key;
+							screen.dataset.jcemTerminalPhase = 'preparing';
+							void track.offsetHeight;
+							return true;
+						};
+						const typeStep = () => {
+							const step = steps[stepIndex];
+							if (!step || step.text === lastTypedLine) {
+								clearTyping();
+								timer = window.setTimeout(advance, pauseMs);
+								return;
+							}
+							if (activeLine !== step.line && !prepareStep(step)) return;
+
+							lastTypedLine = step.text;
+							screen.dataset.jcemTerminalActiveLine = step.key;
+							screen.dataset.jcemTerminalPhase = 'typing';
+							screen.dataset.jcemTerminalTyping = 'css-transition';
+							screen.dataset.jcemTerminalTick = String(
+								Number(screen.dataset.jcemTerminalTick || '0') + 1
+							);
+							maskedLines.forEach((line) => {
+								if (line === activeLine) return;
+								line.classList.remove('is-preparing');
+								line.style.removeProperty('--jcem-terminal-type-width');
+								line.style.removeProperty('--jcem-terminal-type-duration');
+							});
+							maskedLines = [activeLine];
+							activeLine.classList.remove('is-preparing');
+							activeLine.classList.add('is-typing');
+							void activeLine.offsetWidth;
+							activeLine.style.setProperty('--jcem-terminal-type-width', `${step.width}px`);
+							window.clearTimeout(timer);
+							timer = window.setTimeout(advance, typeMs + pauseMs);
+						};
+						function advance() {
+							if (document.hidden || steps.length < 2) return;
+
+							if (stepIndex >= steps.length - 1) {
+								if (!prepareStep(steps[0])) return;
+								timer = window.setTimeout(() => {
+									screen.dataset.jcemTerminalPhase = 'scrolling';
+									setShift(resetShift + steps[0].shift, true);
+									timer = window.setTimeout(() => {
+										stepIndex = 0;
+										setShift(steps[0].shift, false);
+										void track.offsetHeight;
+										typeStep();
+									}, transitionMs + 10);
+								}, prepareMs);
+								return;
+							}
+
+							stepIndex += 1;
+							if (!prepareStep(steps[stepIndex])) return;
+							timer = window.setTimeout(() => {
+								screen.dataset.jcemTerminalPhase = 'scrolling';
+								setShift(steps[stepIndex].shift, true);
+								timer = window.setTimeout(typeStep, transitionMs + 10);
+							}, prepareMs);
+						}
+						const start = () => {
+							window.clearTimeout(timer);
+							clearTyping();
+							stepIndex = 0;
+							lastTypedLine = '';
+							setShift(0, false);
+							void track.offsetHeight;
+							readSteps();
+							if (!steps.length) return;
+							setShift(steps[0].shift, false);
+							void track.offsetHeight;
+							screen.dataset.jcemTerminalMotion = 'line-step';
+							if (!prepareStep(steps[0])) return;
+							timer = window.setTimeout(typeStep, prepareMs);
+						};
+						const handleResize = () => {
+							window.clearTimeout(resizeTimer);
+							resizeTimer = window.setTimeout(start, 150);
+						};
+						const handleVisibility = () => {
+							window.clearTimeout(timer);
+							if (document.hidden) {
+								clearTyping();
+								screen.dataset.jcemTerminalPhase = 'paused';
+								return;
+							}
+
+							start();
+						};
+
+						window.addEventListener('resize', handleResize, { passive: true });
+						document.addEventListener('visibilitychange', handleVisibility, { passive: true });
+						start();
+					})();
+				</script>
+
+					<div class="jcem-404__actions">
+						<ul class="jcem-404__status" aria-label="Mensagem 404 em idiomas distintos">
+							<li><strong>PT-BR</strong> Página não encontrada</li>
+							<li><strong>ES</strong> Página no encontrada</li>
+							<li><strong>EN</strong> Page not found</li>
+							<li><strong>中文</strong> 页面未找到</li>
+						</ul>
+						<a class="jcem-404__home" href="/">Ir para a página inicial <span aria-hidden="true">-&gt;</span></a>
+					</div>
+					<section class="jcem-404__recent" aria-labelledby="jcem-404-recent-title" hidden>
+						<h2 id="jcem-404-recent-title" class="archive__subtitle">Publicações recentes</h2>
+						<div class="entries-grid jcem-404__recent-grid"></div>
+					</section>
+				</div>
+			</main>
+			{% include jcem/footer-shell.html %}
+
+			<script>
+				(() => {
+					const section = document.querySelector('.jcem-404__recent');
+					const grid = section && section.querySelector('.jcem-404__recent-grid');
+					if (!section || !grid) return;
+
+					const months = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+					const element = (tag, className, text) => {
+						const node = document.createElement(tag);
+						if (className) node.className = className;
+						if (typeof text === 'string') node.textContent = text;
+						return node;
+					};
+					const safeUrl = (value) => {
+						try {
+							const url = new URL(String(value || ''), location.origin);
+							return /^(https?:)$/.test(url.protocol) ? url.href : '';
+						} catch (_error) {
+							return '';
+						}
+					};
+					const createDateFlag = (post) => {
+						const flag = element('div', 'jcem-date-flag jcem-date-flag--archive');
+						const time = element('time');
+						const monthIndex = Math.max(0, Math.min(11, Number(post.month) - 1));
+						time.dateTime = String(post.date || '');
+						time.setAttribute('aria-label', `Publicado em ${post.day}/${post.month}/${post.year}`);
+						time.append(
+							element('span', 'jcem-date-flag__year', String(post.year || '')),
+							element('span', 'jcem-date-flag__month', months[monthIndex]),
+							element('span', 'jcem-date-flag__day', String(post.day || ''))
+						);
+						flag.append(time);
+						return flag;
+					};
+					const createCard = (post) => {
+						const href = safeUrl(post.url);
+						if (!href || !post.title) return null;
+						const image = safeUrl(post.image);
+						const style = ['wide', 'content'].includes(post.image_style) ? post.image_style : '';
+						const item = element('div', 'grid__item');
+						const article = element('article', `archive__item${image ? ' archive__item--has-image' : ''}${style ? ` archive__item--${style}` : ''}`);
+						article.setAttribute('itemscope', '');
+						article.setAttribute('itemtype', 'https://schema.org/CreativeWork');
+						const link = element('a', 'archive__item-link u-url');
+						link.href = href;
+						link.rel = 'permalink';
+						const header = element('header', 'archive__item-header');
+						if (image) {
+							const figure = element('figure', 'archive__item-teaser jcem-skeleton');
+							figure.dataset.jcemSkeletonState = 'loading';
+							if (post.image_aspect_ratio) {
+								figure.dataset.jcemAssetAspectRatio = String(post.image_aspect_ratio);
+								figure.style.setProperty('--jcem-asset-aspect-ratio', String(post.image_aspect_ratio));
+							}
+							const img = element('img', 'archive__item-image u-photo jcem-skeleton-asset');
+							const variants = Array.isArray(post.image_variants)
+								? post.image_variants
+									.map((variant) => ({ ...variant, path: safeUrl(variant.path) }))
+									.filter((variant) => variant.path && Number(variant.width) > 0)
+									.sort((left, right) => Number(left.width) - Number(right.width))
+								: [];
+							img.src = variants[0]?.path || image;
+							if (variants.length) {
+								img.srcset = variants.map((variant) => `${variant.path} ${variant.width}w`).join(', ');
+								img.sizes = post.image_sizes || '(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 50vw, 33vw';
+							}
+							img.alt = String(post.image_alt || post.title);
+							img.loading = 'lazy';
+							img.decoding = 'async';
+							if (post.image_width && post.image_height) {
+								img.width = Number(post.image_width);
+								img.height = Number(post.image_height);
+							}
+							figure.append(img);
+							if (window.__jcemBindSkeletonImage) window.__jcemBindSkeletonImage(img);
+							header.append(figure);
+						}
+						header.append(createDateFlag(post));
+						const title = element('h2', 'archive__item-title no_toc p-name', String(post.title));
+						title.setAttribute('itemprop', 'headline');
+						header.append(title);
+						const body = element('div', 'archive__item-body');
+						const meta = element('p', 'page__meta');
+						const date = new Date(post.date);
+						const dateText = Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(date);
+						const minutes = Math.max(1, Math.ceil(Number(post.words || 0) / 200));
+						meta.textContent = `${dateText}${dateText ? ' · ' : ''}${minutes} minuto(s) de leitura`;
+						body.append(meta);
+						if (post.excerpt) {
+							const excerpt = element('p', 'archive__item-excerpt p-summary', String(post.excerpt));
+							excerpt.setAttribute('itemprop', 'description');
+							body.append(excerpt);
+						}
+						link.append(header, body);
+						article.append(link);
+						item.append(article);
+						return item;
+					};
+					const loadRecentPosts = async () => {
+						const controller = typeof AbortController === 'function' ? new AbortController() : null;
+						const timeout = controller ? window.setTimeout(() => controller.abort(), 15000) : 0;
+						try {
+							const response = await fetch('/recent-posts.json', {
+								credentials: 'omit',
+								headers: { Accept: 'application/json' },
+								signal: controller ? controller.signal : undefined
+							});
+							if (!response.ok) return;
+							const payload = await response.json();
+							if (!Array.isArray(payload)) return;
+							const fragment = document.createDocumentFragment();
+							payload.slice(0, 6).forEach((post) => {
+								if (!post || typeof post !== 'object') return;
+								const card = createCard(post);
+								if (card) fragment.append(card);
+							});
+							if (!fragment.childElementCount) return;
+							grid.replaceChildren(fragment);
+							section.hidden = false;
+						} catch (_error) {
+							// PROTECAO: falha do feed nao interfere na pagina 404.
+						} finally {
+							if (timeout) window.clearTimeout(timeout);
+						}
+					};
+					const schedule = () => {
+						const run = () => loadRecentPosts();
+						window.setTimeout(() => {
+							if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1800 });
+							else window.setTimeout(run, 80);
+						}, 5000);
+					};
+					window.addEventListener('load', schedule, { once: true });
+					if (document.readyState === 'complete') schedule();
+				})();
+			</script>
+		</div>
+	</body>
+</html>

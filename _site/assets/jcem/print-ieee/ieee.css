@@ -1,0 +1,324 @@
+/*! Fonte: https://github.com/sitiojeancarloem/blog | Autor: Jean Carlo EM — https://www.jeancarloem.com | Licença: MPL-2.0 — https://mozilla.org/MPL/2.0/ — código aberto, sem garantia. */
+
+@page {
+	size: A4;
+	margin: 19.05mm 14.3225mm 25mm;
+}
+
+@media print {
+	html,
+	body {
+		background: #fff !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]),
+	:is(#print-isolation-specificity-guard, [data-print-article]) *,
+	:is(#print-isolation-specificity-guard, [data-print-article]) *::before,
+	:is(#print-isolation-specificity-guard, [data-print-article]) *::after {
+		/* PROTECAO: a impressão parte da cascata do navegador, não da apresentação web. */
+		all: revert !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) {
+		display: block !important;
+		box-sizing: border-box;
+		width: 181.355mm !important;
+		max-width: 181.355mm !important;
+		margin: 0 auto !important;
+		padding: 0 !important;
+		color: #000 !important;
+		background: #fff !important;
+		font-family: "Noto Sans", Arial, sans-serif !important;
+		font-size: 9pt !important;
+		line-height: 10.8pt !important;
+		box-shadow: none !important;
+		filter: none !important;
+		column-count: 2 !important;
+		column-gap: 4.2175mm !important;
+		/* FIX-BUG: cada fragmento paginado equilibra suas duas colunas sem folha inicial vazia. */
+		column-fill: balance !important;
+		orphans: 2 !important;
+		widows: 2 !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) * {
+		box-sizing: border-box !important;
+		color: inherit !important;
+		font-family: "Noto Sans", Arial, sans-serif !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:where(code, pre, kbd, samp, code *, pre *) {
+		font-family: ui-monospace, "Cascadia Mono", Consolas, monospace !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-body] {
+		/* PROTECAO: o contêiner editorial não cria uma segunda região multicoluna. */
+		display: contents !important;
+		column-count: auto !important;
+		column-gap: normal !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-only] {
+		display: block !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-span="all"] {
+		column-span: all !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) p {
+		display: block !important;
+		margin: 0 0 6pt !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		font-size: 9pt !important;
+		font-style: normal !important;
+		line-height: 10.8pt !important;
+		text-align: start !important;
+		text-indent: 0 !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-body]
+		:where(p, li) {
+		text-align: justify !important;
+		hyphens: auto !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-body]
+		:where(pre, code, kbd, samp, figcaption) {
+		text-align: start !important;
+		hyphens: manual !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(h1, h2, h3, h4, h5, h6, figure, table) {
+		break-inside: avoid !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(h1, h2, h3, h4, h5, h6) {
+		padding: 0 !important;
+		border: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		color: #000 !important;
+		font-style: normal !important;
+		text-decoration: none !important;
+		text-shadow: none !important;
+		text-transform: none !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) h1 {
+		margin: 0 0 9pt !important;
+		font-size: 18pt !important;
+		line-height: 21pt !important;
+		text-align: center !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) h1 a {
+		text-decoration: none !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) h2 {
+		margin: 9pt 0 4pt !important;
+		font-size: 10pt !important;
+		line-height: 12pt !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(h3, h4, h5, h6) {
+		margin: 7pt 0 3pt !important;
+		font-size: 9pt !important;
+		line-height: 10.8pt !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(img, svg, canvas, table) {
+		max-width: 100% !important;
+		filter: none !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) a {
+		color: inherit !important;
+		text-decoration: underline !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article]) a::after {
+		content: none !important;
+		display: none !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-link-note] {
+		display: inline !important;
+		font-size: 6.5pt !important;
+		line-height: 1 !important;
+		vertical-align: super !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-link-references] {
+		display: block !important;
+		column-span: all !important;
+		margin-top: 5mm !important;
+		padding-top: 2mm !important;
+		border-top: 0.25pt solid #777 !important;
+		font-size: 7pt !important;
+		line-height: 8.4pt !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(blockquote, [role="blockquote"]) {
+		display: block !important;
+		margin: 6pt 0 !important;
+		padding: 0 0 0 6pt !important;
+		border: 0 !important;
+		border-inline-start: 0.5pt solid #777 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		font-style: normal !important;
+		transform: none !important;
+		break-inside: auto !important;
+		page-break-inside: auto !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(.jcem-panel__table, .jcem-panel__table tbody, .jcem-panel__content-row, .jcem-panel__body) {
+		display: contents !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(.jcem-panel__table colgroup, .jcem-panel__table col, .jcem-panel__edge) {
+		display: none !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-quote-reference {
+		display: block !important;
+		margin: 4pt 0 0 !important;
+		font-size: 7pt !important;
+		font-style: normal !important;
+		line-height: 8.4pt !important;
+		text-align: right !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-inline-quote {
+		font-style: italic !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-jcem-subquote] {
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		font-style: italic !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-jcem-subquote].jcem-subquote--nested {
+		padding: 0 1.5pt 0 2pt !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: rgba(0, 0, 0, 0.07) !important;
+		box-shadow: none !important;
+		font-style: italic !important;
+		text-decoration: underline dotted 0.4pt !important;
+		text-underline-offset: 1pt !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(blockquote, [role="blockquote"])
+		:is(p, span, em) {
+		border-left: 0 !important;
+		border-inline-start: 0 !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-metadata] {
+		display: block !important;
+		column-span: all !important;
+		margin: 0 0 3mm !important;
+		padding: 0 0 2mm !important;
+		border: 0 !important;
+		border-bottom: 0.25pt solid #777 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		font-size: 7pt !important;
+		line-height: 8.4pt !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-authors] {
+		display: flex !important;
+		align-items: flex-start !important;
+		justify-content: center !important;
+		gap: 5mm !important;
+		margin: 0 0 2mm !important;
+		text-align: center !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-print-author,
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-publication] {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: center !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		[data-print-publication] {
+		margin: 0 0 2mm !important;
+		text-align: center !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-print-summary {
+		display: grid !important;
+		grid-template-columns: auto minmax(0, 1fr) !important;
+		align-items: baseline !important;
+		gap: 0 0.7mm !important;
+		margin: 0 0 1.5mm !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-print-summary h2 {
+		margin: 0 !important;
+		font-size: 8pt !important;
+		line-height: 9.6pt !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-print-summary h2::after {
+		content: "—" !important;
+		margin-inline-start: 0.5mm !important;
+	}
+
+	:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-print-summary p {
+		margin: 0 !important;
+		font-size: 8pt !important;
+		line-height: 9.6pt !important;
+		text-align: justify !important;
+	}
+
+	body:has([data-print-article]) [data-print-institutional] {
+		display: none !important;
+	}
+}

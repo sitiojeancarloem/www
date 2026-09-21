@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "branch": "gh-pages",
+  "source_kind": "working_tree",
+  "source_sha": "",
+  "source_label": "working-tree",
+  "previous_publish_sha": "0000000000000000000000000000000000000000",
+  "previous_source_sha": "",
+  "created_at": "2026-09-21T21:51:24Z",
+  "post_files": {
+    "_posts/2014-04-16-devaneios.md": "5594f3f42d5b3d86750185d068680d6d9749620a9758df815384ecef0e643b73",
+    "_posts/2020-04-26-tradicao-vs-biblia-tradicao-ou-biblia.md": "d3a178fb089a4f6d6c7252395ef8746800e38ba996c9ae39db1e36fa3abaf1f8",
+    "_posts/2020-05-22-sola-scriptura.md": "f35ce8cff493b8fd0fbcb323aaf3b36644bacd5f0b6417b85b4788cbd5471696",
+    "_posts/2020-07-05-nove-motivos-para-guardar-o-sabado.md": "5d26ed58d6a51a2a1ee95f39505af0d23c494bc8f240842613e70e21e7a926f5",
+    "_posts/2020-07-12-5-verdades-de-genesis-27.md": "f7bfeac203e0e7f7e83e56ef0348faf0cdb1fede1b3d7705b2faba2fc67f3647",
+    "_posts/2020-08-16-como-identificar-falacias.md": "47a76727d89d8da69dd71a592c95b2736c87d796e76b8c90408923e701e69b51",
+    "_posts/2020-08-29-salvacao-importa-ser-perfeito.md": "040fde99380d056b578fccea8f63d6b98b369b6fb9819a44631bf491ddab6a72",
+    "_posts/2021-02-07-nenhum-nivel-de-alcool-faz-bem-a-saude.md": "753e6f9c047a65ac3090e687a5dc3cc7589be7bb49b99847482190e858449529",
+    "_posts/2026-08-11-bate-papo-eventos-finais-a-heranca-dos-santos.md": "3814f6785ad704506f9ec973ef4ac9588b9b2bbce6a155fa292a0a03fb42fc07",
+    "_posts/2026-08-11-bate-papo-eventos-finais-rumo-ao-lar-viagem-dos-remidos-coroas-e-recompensa-celestial.md": "3fb326a5e1ecd582441d7c98b56c2d28891d91338f1c7f7629c7bfed8f9912c2"
+  },
+  "changed_post_files": [
+    "_posts/2014-04-16-devaneios.md",
+    "_posts/2020-04-26-tradicao-vs-biblia-tradicao-ou-biblia.md",
+    "_posts/2020-05-22-sola-scriptura.md",
+    "_posts/2020-07-05-nove-motivos-para-guardar-o-sabado.md",
+    "_posts/2020-07-12-5-verdades-de-genesis-27.md",
+    "_posts/2020-08-16-como-identificar-falacias.md",
+    "_posts/2020-08-29-salvacao-importa-ser-perfeito.md",
+    "_posts/2021-02-07-nenhum-nivel-de-alcool-faz-bem-a-saude.md",
+    "_posts/2026-08-11-bate-papo-eventos-finais-a-heranca-dos-santos.md",
+    "_posts/2026-08-11-bate-papo-eventos-finais-rumo-ao-lar-viagem-dos-remidos-coroas-e-recompensa-celestial.md"
+  ]
+}

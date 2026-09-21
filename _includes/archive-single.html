@@ -1,0 +1,60 @@
+{% assign locale = include.locale | default: site.locale %}
+{% assign archive_title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+{% assign archive_url = post.link | default: post.url | relative_url %}
+{% assign archive_featured_style = post.archive_image_style | default: post.featured_image.archive_style | default: post.header.archive_image_style | default: post.header.archive_style | default: "" | downcase %}
+{% if archive_featured_style == "inline" %}
+  {% assign archive_featured_style = "content" %}
+{% elsif archive_featured_style == "full" or archive_featured_style == "full-width" or archive_featured_style == "bleed" %}
+  {% assign archive_featured_style = "wide" %}
+{% endif %}
+{% assign archive_image_path = "" %}
+{% if post.featured_image.path %}
+  {% assign archive_image_path = post.featured_image.path %}
+{% elsif post.featured_image.url %}
+  {% assign archive_image_path = post.featured_image.url %}
+{% elsif post.featured_image.src %}
+  {% assign archive_image_path = post.featured_image.src %}
+{% elsif post.featured_image.image %}
+  {% assign archive_image_path = post.featured_image.image %}
+{% elsif post.featured_image %}
+  {% assign archive_image_path = post.featured_image %}
+{% elsif post.header.image %}
+  {% assign archive_image_path = post.header.image %}
+{% elsif post.header.overlay_image %}
+  {% assign archive_image_path = post.header.overlay_image %}
+{% elsif post.header.teaser %}
+  {% assign archive_image_path = post.header.teaser %}
+{% elsif site.teaser %}
+  {% assign archive_image_path = site.teaser %}
+{% endif %}
+{% assign archive_image_alt = post.featured_image.alt | default: post.header.image_description | default: post.title | markdownify | strip_html | strip_newlines | escape_once %}
+{% assign archive_image_meta = archive_image_path | jcem_asset_metadata %}
+{% assign archive_image_variant = archive_image_meta.variants | first %}
+{% assign archive_image_src = archive_image_variant.path | default: archive_image_path %}
+{% capture archive_image_srcset %}{% for variant in archive_image_meta.variants %}{{ variant.path | relative_url }} {{ variant.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+{% assign archive_excerpt = post.excerpt | default: post.content %}
+{% assign archive_excerpt_text = archive_excerpt | markdownify | strip_html | normalize_whitespace %}
+{% if archive_excerpt_text == "" %}
+  {% assign archive_excerpt_text = post.description | default: post.content | markdownify | strip_html | normalize_whitespace %}
+{% endif %}
+{% assign archive_image_priority = include.priority | default: false %}
+
+<div class="{{ include.type | default: 'list' }}__item">
+  <article class="archive__item{% if archive_image_path != "" %} archive__item--has-image{% endif %}{% if archive_featured_style != "" %} archive__item--{{ archive_featured_style }}{% endif %}" itemscope itemtype="https://schema.org/CreativeWork"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>
+    <a class="archive__item-link u-url" href="{{ archive_url }}"{% unless post.link %} rel="permalink"{% endunless %}>
+      <header class="archive__item-header">
+        {% if archive_image_path != "" %}
+          <figure class="archive__item-teaser jcem-skeleton" data-jcem-skeleton-state="loading"{% if archive_image_meta.aspect_ratio_css %} data-jcem-asset-aspect-ratio="{{ archive_image_meta.aspect_ratio_css }}" style="--jcem-asset-aspect-ratio: {{ archive_image_meta.aspect_ratio_css }}"{% endif %}>
+            <img class="archive__item-image u-photo jcem-skeleton-asset" src="{{ archive_image_src | relative_url }}" alt="{{ archive_image_alt }}" loading="{% if archive_image_priority %}eager{% else %}lazy{% endif %}" decoding="async"{% if archive_image_priority %} fetchpriority="high"{% endif %}{% if archive_image_meta.variants and archive_image_meta.variants.size > 0 %} srcset="{{ archive_image_srcset | strip }}" sizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 50vw, 33vw"{% endif %}{% if archive_image_meta.width and archive_image_meta.height %} width="{{ archive_image_meta.width }}" height="{{ archive_image_meta.height }}"{% endif %}>
+          </figure>
+        {% endif %}
+        {% include jcem/post-date-flag.html post=post placement="archive" %}
+        <h2 class="archive__item-title no_toc p-name" itemprop="headline">{{ archive_title }}</h2>
+      </header>
+      <div class="archive__item-body">
+        {% include jcem/post-read-time.html locale=locale post=post %}
+        {% if archive_excerpt_text != "" %}<p class="archive__item-excerpt p-summary" itemprop="description">{{ archive_excerpt_text | truncate: 160 }}</p>{% endif %}
+      </div>
+    </a>
+  </article>
+</div>

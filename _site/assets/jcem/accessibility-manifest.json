@@ -1,0 +1,394 @@
+{
+  "schema": "jcem-accessibility/v1",
+  "generated_by": "jcem_zz_accessible_reading.rb",
+  "chartjs_effective_version": "4.5.1",
+  "pages": [
+    {
+      "url": "/_fixtures/blockquote-models/",
+      "sha256": "2a10ff7436770bd3be12f662865295ab024a4cc1c8307c665c0cc7f27a475da2",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 2,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/content/",
+      "sha256": "adc84f8667a795988eacfc99a6256d066cd0b6cbb6ae4257c7c056b35b8a53d1",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/full-window/",
+      "sha256": "c1f05f2c1cdc1fb4c296f715fcc9170a2467b9737aac3f3a5998018497a842ec",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/inner-full-window/",
+      "sha256": "082a2b17f99c459d8efd5d2323a5e5eaa184379d1db88e2f70e5735c119a358e",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/inner-window-height/",
+      "sha256": "f95cf18bae265b794e7bbdd4c06c297b4c7d8a3fef7d3d9295549b56870bacfb",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/inner-window-width/",
+      "sha256": "f57d75730ef71ac88afe1473d248a588838b242499bffba804c6ca40f45501eb",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/legacy/",
+      "sha256": "fb7487095d093d1f9246074021d35b63583f2dfa41705d1132ac942b781a0a71",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/wide-single/",
+      "sha256": "a46e63e13809c112ab4e9e9431d6a57bbbfafcf445a204a89d16aadc56b393e8",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/wide-triptych/",
+      "sha256": "3318ad537b6494806ab095df446e75a909366a6212e3677b32b20a7067966805",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/window-height/",
+      "sha256": "6743496deef1fd96cfa1ae61695df5150bc0311789c212c10b9f98e86e0707df",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/covers/window-width/",
+      "sha256": "94811fc98e189d95eb393142ca9988a2dd3aa0f27c755a335724bac16be79bba",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/pagespeed/article-basic/",
+      "sha256": "ddee63fbf091c7fb66d6008e4336431e8ae4379dfa386b39c829eebfa9a66fea",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/pagespeed/article-panel/",
+      "sha256": "163023f9f2c018a6e51f31267ac64ff41153e978e0d6c284b613a324f437cdb3",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 0,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/_fixtures/tts-accessibility/",
+      "sha256": "35484dba1fc0c099d67c2b651d3440a932693705d6055874a49034cd0b298e3a",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 1,
+        "references": 1,
+        "toc": 1,
+        "tables": 2,
+        "images": 1,
+        "language_changes": 2,
+        "charts": 1
+      },
+      "assets": [
+        "/assets/jcem/js/chart-adapter.js",
+        "/assets/jcem/lib/chartjs/chart.umd.min.js"
+      ]
+    },
+    {
+      "url": "/p/5-verdades-de-genesis-27/",
+      "sha256": "071335149775b1b014c3355438235dcfc992a1963c3e53bafc12b5068fbe4373",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 21,
+        "toc": 1,
+        "tables": 2,
+        "images": 0,
+        "language_changes": 37,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/bate-papo/eventos-finais/a-heranca-dos-santos/",
+      "sha256": "d5fbcd7a80e93c1541235b85d35e9e796be3ba1aecff9d56ab3b4ce66179d13d",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 32,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/bate-papo/eventos-finais/rumo-ao-lar-viagem-dos-remidos-coroas-e-recompensa-celestial/",
+      "sha256": "d520f8e839856ee058160da8fb83adf7196997f32e525947996ed284149f89ac",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 39,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/como-identificar-falacias/",
+      "sha256": "b418eb57f4f73804c810c6117444f170f541300b7f9902df9d5018aeba88d041",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 0,
+        "toc": 1,
+        "tables": 6,
+        "images": 5,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/devaneios/",
+      "sha256": "913097ca21294911e2c7e52794ca6c87035224ab617e4757b405b20a5fa4d6c0",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 57,
+        "toc": 1,
+        "tables": 0,
+        "images": 5,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/nenhum-nivel-de-alcool-faz-bem-a-saude/",
+      "sha256": "0469a7ecd31948cb1cd6fa70ecd5f8209b167e3c1ce9d6452beed90405fdbf57",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 28,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/nove-motivos-para-guardar-o-sabado/",
+      "sha256": "ed46b16e46aa74ea0d54b7a3bd3ac38cc2b5cd9c38e10b399782d9280d37d2ae",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 52,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/salvacao-importa-ser-perfeito/",
+      "sha256": "b75a8dd96c1d30e43cc682af9dc2bdbd39b7e5232d4453fe9d26110822a38e55",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 95,
+        "toc": 1,
+        "tables": 4,
+        "images": 1,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/sola-scriptura/",
+      "sha256": "4df9fbe370f582482c2a41f84da0ec80167d1ad96afd53e3c9f1d98801cee803",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 80,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    },
+    {
+      "url": "/p/tradicao-vs-biblia-tradicao-ou-biblia/",
+      "sha256": "30b513ec681d5ce37032a3fb24fcfbdc336c0211e2d0b8e19f7d240985dd2cce",
+      "language": "pt-BR",
+      "capabilities": {
+        "block_quotes": 0,
+        "inline_quotes": 0,
+        "references": 20,
+        "toc": 1,
+        "tables": 0,
+        "images": 0,
+        "language_changes": 0,
+        "charts": 0
+      },
+      "assets": []
+    }
+  ]
+}

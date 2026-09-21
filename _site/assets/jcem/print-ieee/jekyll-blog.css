@@ -1,0 +1,106 @@
+/*! Fonte: https://github.com/sitiojeancarloem/blog | Autor: Jean Carlo EM — https://www.jeancarloem.com | Licença: MPL-2.0 — https://mozilla.org/MPL/2.0/ — código aberto, sem garantia. */
+
+@media print {
+	body:has([data-print-article]) > :not(.main_jcem_wrapper, [data-print-institutional]),
+	body:has([data-print-article]) .masthead,
+	body:has([data-print-article]) .sidebar,
+	body:has([data-print-article]) .page__footer,
+	body:has([data-print-article]) .page__meta,
+	body:has([data-print-article]) .page__share,
+	body:has([data-print-article]) .pagination,
+	body:has([data-print-article]) .toc,
+	body:has([data-print-article]) .jcem-article-toc,
+	body:has([data-print-article]) .jcem-featured-image,
+	body:has([data-print-article]) .jcem-legacy-hero,
+	body:has([data-print-article]) .jcem-cover,
+	body:has([data-print-article]) .jcem-post-date-flag,
+	body:has([data-print-article]) .jcem-post-read-time,
+	body:has([data-print-article]) .jcem-recent-posts,
+	body:has([data-print-article]) #disqus_thread {
+		display: none !important;
+	}
+
+	body:has([data-print-article]) .main_jcem_wrapper,
+	body:has([data-print-article]) .initial-content,
+	body:has([data-print-article]) #main,
+	body:has([data-print-article]) .page__inner-wrap {
+		box-sizing: border-box;
+		width: auto !important;
+		max-width: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		background: #fff !important;
+		box-shadow: none !important;
+	}
+
+	body:has([data-print-article]) .page__inner-wrap::before,
+	body:has([data-print-article]) .page__inner-wrap::after {
+		/* PROTECAO: molduras auxiliares da tela não integram o artigo impresso. */
+		display: none !important;
+		content: none !important;
+	}
+
+	body:has([data-print-article])
+		:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(
+			.page__meta,
+			.page__share,
+			.pagination,
+			.toc,
+			.jcem-article-toc,
+			.sidebar__right:has(.toc),
+			.header-link,
+			.jcem-date-flag,
+			.jcem-post-date-flag,
+			.jcem-post-read-time
+		) {
+		display: none !important;
+	}
+
+	body:has([data-print-article])
+		:is(#print-isolation-specificity-guard, [data-print-article])
+		.jcem-quote__icon {
+		/* PROTECAO: iconização tipada pertence à tela; o conteúdo usa o blockquote IEEE. */
+		display: none !important;
+	}
+
+	body:has([data-print-article])
+		:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(blockquote, [data-jcem-blockquote], [role="blockquote"])::before,
+	body:has([data-print-article])
+		:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(blockquote, [data-jcem-blockquote], [role="blockquote"])::after {
+		/* PROTECAO: adornos de todos os templates web não atravessam o perfil IEEE. */
+		display: none !important;
+		content: none !important;
+	}
+
+	body:has([data-print-article])
+		:is(#print-isolation-specificity-guard, [data-print-article])
+		:is(
+			details.jcem-collapsible--references,
+			details.jcem-collapsible--bibliography
+		)
+		> summary {
+		/* PROTECAO: o conteúdo abre para impressão, mas seu controle web não é reproduzido. */
+		display: none !important;
+	}
+
+	body:has([data-print-article]) [data-print-article] .jcem-post-header,
+	body:has([data-print-article]) [data-print-article] [data-print-metadata] {
+		column-span: all !important;
+		break-inside: avoid !important;
+	}
+
+	body:has([data-print-article]) [data-print-article] .jcem-article-authors {
+		/* PROTECAO: a ficha visual web não duplica nem desloca a autoria acadêmica impressa. */
+		display: none !important;
+	}
+
+	body:has([data-print-article]) [data-print-article] .page__content {
+		width: auto !important;
+		max-width: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+}

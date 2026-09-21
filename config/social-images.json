@@ -1,0 +1,60 @@
+{
+	"schema": 2,
+	"wide": { "width": 1200, "height": 630 },
+	"square": { "width": 400, "height": 400 },
+	"jpegQuality": 88,
+	"pngCompressionLevel": 9,
+	"peripheralBlur": 18,
+	"assets": [
+		{
+			"id": "devaneios-grande",
+			"canonical": "/assets/images/posts/devaneios/devaneios-grande.png",
+			"source": "assets/images/posts/devaneios/devaneios-grande.png"
+		},
+		{
+			"id": "a-heranca-dos-santos",
+			"canonical": "/assets/images/posts/eventos-finais/a-heranca-dos-santos.png",
+			"source": "assets/images/posts/eventos-finais/a-heranca-dos-santos.png"
+		},
+		{
+			"id": "rumo-ao-lar-viagem-dos-remidos",
+			"canonical": "/assets/images/posts/eventos-finais/rumo-ao-lar-viagem-dos-remidos.png",
+			"source": "assets/images/posts/eventos-finais/rumo-ao-lar-viagem-dos-remidos.png"
+		},
+		{
+			"id": "tradicao-vs-biblia",
+			"canonical": "/assets/images/posts/recuperados/tradicao-vs-biblia.png",
+			"source": "assets/images/posts/recuperados/tradicao-vs-biblia.png"
+		},
+		{
+			"id": "sola-scriptura",
+			"canonical": "/assets/images/posts/recuperados/sola-scriptura-farol.png",
+			"source": "assets/images/posts/recuperados/sola-scriptura-farol.png"
+		},
+		{
+			"id": "nove-motivos-sabado",
+			"canonical": "/assets/images/posts/recuperados/nove-motivos-para-guardar-o-sabado.png",
+			"source": "assets/images/posts/recuperados/nove-motivos-para-guardar-o-sabado.png"
+		},
+		{
+			"id": "cinco-verdades-genesis",
+			"canonical": "/assets/images/posts/recuperados/cinco-verdades-de-genesis-2-7.png",
+			"source": "assets/images/posts/recuperados/cinco-verdades-de-genesis-2-7.png"
+		},
+		{
+			"id": "como-identificar-falacias",
+			"canonical": "/assets/images/posts/recuperados/como-identificar-falacias.png",
+			"source": "assets/images/posts/recuperados/como-identificar-falacias.png"
+		},
+		{
+			"id": "salvacao-importa-ser-perfeito",
+			"canonical": "/assets/images/posts/recuperados/salvacao-importa-ser-perfeito.png",
+			"source": "assets/images/posts/recuperados/salvacao-importa-ser-perfeito.png"
+		},
+		{
+			"id": "nenhum-alcool",
+			"canonical": "/assets/images/posts/recuperados/nenhum-nivel-de-alcool-faz-bem-a-saude.jpg",
+			"source": "assets/images/posts/recuperados/nenhum-nivel-de-alcool-faz-bem-a-saude.jpg"
+		}
+	]
+}

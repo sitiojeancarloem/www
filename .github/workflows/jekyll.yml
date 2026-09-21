@@ -1,0 +1,417 @@
+name: Customizado Jekyll
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  CI_TOTAL_TIMEOUT_SECONDS: 900
+  PUBLISH_BRANCH: gh-pages
+  CONTROL_FILE: publicar
+
+on:
+  push:
+    branches:
+      - main
+      - gh-pages
+
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Commit opcional a publicar'
+        required: false
+        type: string
+      publication_ref:
+        description: 'Branch temporário já preparado para publicação'
+        required: false
+        type: string
+      run_pagespeed:
+        description: 'Executar auditoria PageSpeed quando houver necessidade estrita'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  actions: write
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      should_publish: ${{ steps.context.outputs.should_publish }}
+      should_build_cache: ${{ steps.context.outputs.should_build_cache }}
+      branch: ${{ steps.context.outputs.branch }}
+      checkout_ref: ${{ steps.context.outputs.checkout_ref }}
+      before: ${{ steps.context.outputs.before }}
+      head: ${{ steps.context.outputs.head }}
+      source_sha: ${{ steps.context.outputs.source_sha }}
+      source_label: ${{ steps.context.outputs.source_label }}
+      changed_posts_file: ${{ steps.context.outputs.changed_posts_file }}
+      cleanup_control_file: ${{ steps.context.outputs.cleanup_control_file }}
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve publication context
+        id: context
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          emit_publication_context() {
+            publication_ref="$1"
+            if [ "$publication_ref" != "$PUBLISH_BRANCH" ]; then
+              echo "::error::publication_ref invalido: $publication_ref"
+              exit 1
+            fi
+            git fetch origin "refs/heads/${publication_ref}:refs/remotes/origin/${publication_ref}"
+            publication_head="$(git rev-parse "refs/remotes/origin/${publication_ref}")"
+            publication_state="$(git show "refs/remotes/origin/${publication_ref}:.jcem-publication.json" 2>/dev/null || printf '{}')"
+            previous_publish_sha="$(printf '%s' "$publication_state" | jq -r '.previous_publish_sha // "0000000000000000000000000000000000000000"')"
+            source_sha="$(printf '%s' "$publication_state" | jq -r '.source_sha // ""')"
+            source_label="$(printf '%s' "$publication_state" | jq -r '.source_label // "published-branch"')"
+
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "should_build_cache=true" >> "$GITHUB_OUTPUT"
+            echo "branch=$publication_ref" >> "$GITHUB_OUTPUT"
+            echo "checkout_ref=$publication_ref" >> "$GITHUB_OUTPUT"
+            echo "before=$previous_publish_sha" >> "$GITHUB_OUTPUT"
+            echo "head=$publication_head" >> "$GITHUB_OUTPUT"
+            echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+            echo "source_label=$source_label" >> "$GITHUB_OUTPUT"
+            echo "changed_posts_file=.jcem-published-posts.txt" >> "$GITHUB_OUTPUT"
+            echo "cleanup_control_file=false" >> "$GITHUB_OUTPUT"
+          }
+
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/$PUBLISH_BRANCH" ]; then
+            payload="$(jq -cn --arg ref "main" --arg publication_ref "$PUBLISH_BRANCH" '{ref:$ref,inputs:{publication_ref:$publication_ref}}')"
+            curl --fail --silent --show-error \
+              -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/jekyll.yml/dispatches" \
+              --data "$payload"
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "should_build_cache=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.publication_ref }}" ]; then
+            emit_publication_context "${{ inputs.publication_ref }}"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ ! -f "$CONTROL_FILE" ]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "should_build_cache=true" >> "$GITHUB_OUTPUT"
+            echo "branch=main" >> "$GITHUB_OUTPUT"
+            echo "checkout_ref=main" >> "$GITHUB_OUTPUT"
+            echo "before=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
+            echo "head=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+            echo "source_sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+            echo "source_label=main-cache" >> "$GITHUB_OUTPUT"
+            echo "changed_posts_file=" >> "$GITHUB_OUTPUT"
+            echo "cleanup_control_file=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git fetch --all --prune
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            source_commit="${{ inputs.commit }}"
+            if [ -z "$source_commit" ]; then
+              source_commit="${{ github.sha }}"
+            fi
+            cleanup_control_file=false
+          else
+            source_commit="$(tr -d '\r' < "$CONTROL_FILE" | sed -n '/[^[:space:]]/ {s/^[[:space:]]*//;s/[[:space:]]*$//;p;q;}')"
+            if [ -z "$source_commit" ]; then
+              echo "::error::Arquivo $CONTROL_FILE sem hash de commit."
+              exit 1
+            fi
+            cleanup_control_file=true
+          fi
+
+          ruby scripts/publish.rb --commit "$source_commit" --branch "$PUBLISH_BRANCH"
+          echo "should_build_cache=true" >> "$GITHUB_OUTPUT"
+          echo "cleanup_control_file=$cleanup_control_file" >> "$GITHUB_OUTPUT"
+
+  jekyll:
+    if: needs.prepare.outputs.should_publish == 'true' || needs.prepare.outputs.should_build_cache == 'true'
+    runs-on: ubuntu-latest
+    needs: prepare
+    timeout-minutes: 15
+    outputs:
+      has_posts: ${{ steps.posts.outputs.has_posts }}
+      post_count: ${{ steps.posts.outputs.post_count }}
+      posts_json: ${{ steps.posts.outputs.posts_json }}
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.checkout_ref }}
+          fetch-depth: 0
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.7'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Cache Ruby dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor/bundle
+          key: ruby-${{ runner.os }}-3.4.7-${{ hashFiles('Gemfile.lock') }}
+          restore-keys: |
+            ruby-${{ runner.os }}-3.4.7-
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install Ruby dependencies
+        run: |
+          ruby scripts/ci_timed_step.rb "Install Ruby dependencies" 120 -- bash -lc '
+            gem install bundler -v 4.0.10
+            bundle config set path vendor/bundle
+            bundle install --jobs 4 --retry 3
+          '
+
+      - name: Install Node dependencies
+        run: ruby scripts/ci_timed_step.rb "Install Node dependencies" 240 -- npm ci
+
+      - name: Install Playwright browser
+        continue-on-error: true
+        run: ruby scripts/ci_timed_step.rb "Install Playwright browser" 180 -- npx playwright install chromium --with-deps
+
+      - name: Check committed _site cohesion
+        id: committed_site
+        env:
+          HEAD: ${{ needs.prepare.outputs.head }}
+        run: ruby scripts/ci_timed_step.rb "Check committed _site cohesion" 30 -- ruby scripts/jekyll_build_scope.rb local
+
+      - name: Remove non-cohesive checkout render
+        if: steps.committed_site.outputs.trusted != 'true'
+        run: ruby scripts/ci_timed_step.rb "Remove non-cohesive checkout render" 30 -- rm -rf _site .jekyll-cache .jekyll-metadata .sass-cache
+
+      - name: Restore Jekyll render cache
+        id: render_cache
+        if: steps.committed_site.outputs.trusted != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            _site
+            .jekyll-cache
+            .jekyll-metadata
+            .sass-cache
+          key: jekyll-render-${{ runner.os }}-${{ needs.prepare.outputs.branch }}-${{ needs.prepare.outputs.head }}
+          restore-keys: |
+            jekyll-render-${{ runner.os }}-${{ needs.prepare.outputs.branch }}-
+
+      - name: Detect build scope
+        id: build_scope
+        env:
+          BEFORE: ${{ needs.prepare.outputs.before }}
+          HEAD: ${{ needs.prepare.outputs.head }}
+        run: ruby scripts/ci_timed_step.rb "Detect build scope" 30 -- ruby scripts/jekyll_build_scope.rb detect
+
+      - name: Resolve _site cohesion
+        id: cohesion
+        env:
+          TENTATIVE_MODE: ${{ steps.build_scope.outputs.mode }}
+          TENTATIVE_REASON: ${{ steps.build_scope.outputs.reason }}
+          BEFORE: ${{ needs.prepare.outputs.before }}
+          HEAD: ${{ needs.prepare.outputs.head }}
+        run: ruby scripts/ci_timed_step.rb "Resolve _site cohesion" 30 -- ruby scripts/jekyll_build_scope.rb resolve
+
+      - name: Detect published posts
+        id: posts
+        if: needs.prepare.outputs.should_publish == 'true'
+        run: |
+          if [ -f "${{ needs.prepare.outputs.changed_posts_file }}" ]; then
+            ruby scripts/ci_timed_step.rb "Detect published posts" 45 -- ruby scripts/collect_published_posts.rb \
+                --files-file "${{ needs.prepare.outputs.changed_posts_file }}" \
+                --site-url "${{ steps.pages.outputs.base_url }}" \
+                --out published-posts.json
+          else
+            ruby scripts/ci_timed_step.rb "Detect published posts" 45 -- ruby scripts/collect_published_posts.rb \
+                --diff-base "${{ needs.prepare.outputs.before }}" \
+                --diff-head "${{ needs.prepare.outputs.head }}" \
+                --site-url "${{ steps.pages.outputs.base_url }}" \
+                --out published-posts.json
+          fi
+
+      - name: Build Jekyll site
+        if: steps.cohesion.outputs.mode != 'trusted_site'
+        run: |
+          ruby scripts/ci_timed_step.rb "Build Jekyll site" 240 -- bash -lc '
+            npm run images:social
+            npm run build:ts
+            if [ "${{ steps.cohesion.outputs.mode }}" = "incremental" ]; then
+              bundle exec jekyll build --incremental --trace --baseurl=
+            else
+              rm -rf _site .jekyll-cache .jekyll-metadata .sass-cache
+              bundle exec jekyll build --trace --baseurl=
+            fi
+          '
+        env:
+          JEKYLL_ENV: production
+
+      - name: Write _site cohesion manifest
+        if: steps.cohesion.outputs.mode != 'trusted_site'
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.head }}
+          BUILD_MODE: ${{ steps.cohesion.outputs.mode }}
+          BUILD_REASON: ${{ steps.cohesion.outputs.reason }}
+        run: ruby scripts/ci_timed_step.rb "Write _site cohesion manifest" 45 -- ruby scripts/jekyll_build_manifest.rb write
+
+      - name: Validate light and dark visuals
+        env:
+          VISUAL_VALIDATION_STRICT: 'true'
+        run: ruby scripts/ci_timed_step.rb "Validate light and dark visuals" 420 -- npm run validate:visual
+
+      - name: Verify root deployment paths
+        run: ruby scripts/ci_timed_step.rb "Verify root deployment paths" 30 -- ruby scripts/verify_root_deployment.rb
+
+      - name: Upload build artifact
+        if: needs.prepare.outputs.should_publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Upload visual validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-validation
+          path: visual-artifacts
+          if-no-files-found: ignore
+
+  deploy:
+    if: needs.prepare.outputs.should_publish == 'true'
+    runs-on: ubuntu-latest
+    needs:
+      - prepare
+      - jekyll
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Validate published posts
+        if: needs.jekyll.outputs.has_posts == 'true'
+        env:
+          POSTS_JSON: ${{ needs.jekyll.outputs.posts_json }}
+        run: |
+          printf '%s' "$POSTS_JSON" > published-posts.json
+          jq -r '.[].url' published-posts.json | while IFS= read -r url; do
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 10 "$url" > /dev/null
+          done
+
+      - name: Start external distribution
+        if: needs.jekyll.outputs.has_posts == 'true'
+        uses: actions/github-script@v8
+        env:
+          POSTS_JSON: ${{ needs.jekyll.outputs.posts_json }}
+        with:
+          script: |
+            const posts = JSON.parse(process.env.POSTS_JSON || '[]');
+            await github.rest.repos.createDispatchEvent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              event_type: 'post_published',
+              client_payload: {
+                source_workflow: context.workflow,
+                source_run_id: String(context.runId),
+                posts
+              }
+            });
+
+  pagespeed:
+    if: needs.deploy.result == 'success' && inputs.run_pagespeed == true
+    runs-on: ubuntu-latest
+    needs:
+      - prepare
+      - deploy
+    timeout-minutes: 10
+    steps:
+      - name: Checkout codigo publicado
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate PageSpeed published sample
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: npm run pagespeed -- --force --target=article-tts-accessibility
+
+  cleanup:
+    if: needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    needs:
+      - prepare
+      - deploy
+    steps:
+      - name: Delete publication branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init cleanup
+          cd cleanup
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin --delete "$PUBLISH_BRANCH" || true
+
+      - name: Checkout main for control cleanup
+        if: needs.prepare.outputs.cleanup_control_file == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Remove publication control file
+        if: needs.prepare.outputs.cleanup_control_file == 'true'
+        run: |
+          set -euo pipefail
+          if [ ! -f "$CONTROL_FILE" ]; then
+            exit 0
+          fi
+          rm -f "$CONTROL_FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$CONTROL_FILE"
+          git commit -m "Remove pedido de publicacao"
+          git push

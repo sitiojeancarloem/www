@@ -1,0 +1,381 @@
+{
+	"schema": 2,
+	"parameters": {
+		"wide": {
+			"width": 1200,
+			"height": 630
+		},
+		"square": {
+			"width": 400,
+			"height": 400
+		},
+		"jpegQuality": 88,
+		"pngCompressionLevel": 9,
+		"peripheralBlur": 18,
+		"composition": "blurred-periphery-with-contained-original",
+		"foregroundBackground": "transparent",
+		"foregroundFeatherPercent": 3
+	},
+	"assets": {
+		"/assets/images/posts/devaneios/devaneios-grande.png": {
+			"wide": {
+				"source": "assets/images/posts/devaneios/devaneios-grande.png",
+				"sourceSha256": "cd7641c16c67db0e40a726d4851aad431cf68c6db122623bb820b25621394933",
+				"sourceBytes": 593815,
+				"sourceMtimeUtc": "2026-06-14T01:12:44.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/devaneios-grande-og-wide.jpg",
+				"targetSha256": "5bce473f38a23c3fa3523b4d7e4cf13580cc52bea85c4d95464a9db645125e4b",
+				"targetBytes": 42716,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:22.875Z"
+			},
+			"square": {
+				"source": "assets/images/posts/devaneios/devaneios-grande.png",
+				"sourceSha256": "cd7641c16c67db0e40a726d4851aad431cf68c6db122623bb820b25621394933",
+				"sourceBytes": 593815,
+				"sourceMtimeUtc": "2026-06-14T01:12:44.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/devaneios-grande-og-square.jpg",
+				"targetSha256": "bd2750c6df97041dbb34b998389f74d6ae865e02f09c072ca787349c85d1fad9",
+				"targetBytes": 10556,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:23.376Z"
+			}
+		},
+		"/assets/images/posts/eventos-finais/a-heranca-dos-santos.png": {
+			"wide": {
+				"source": "assets/images/posts/eventos-finais/a-heranca-dos-santos.png",
+				"sourceSha256": "ab6af2485d2242a079e4da9fa80c3ef5d07d37f3bfb05550cc4820692cdf3561",
+				"sourceBytes": 2118235,
+				"sourceMtimeUtc": "2026-08-27T01:22:56.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/a-heranca-dos-santos-og-wide.jpg",
+				"targetSha256": "0f8a8bc7451fa71d95ac160bba7b9be1197cba79d9fd4b5bad4693f1a9149d2c",
+				"targetBytes": 148965,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:25.138Z"
+			},
+			"square": {
+				"source": "assets/images/posts/eventos-finais/a-heranca-dos-santos.png",
+				"sourceSha256": "ab6af2485d2242a079e4da9fa80c3ef5d07d37f3bfb05550cc4820692cdf3561",
+				"sourceBytes": 2118235,
+				"sourceMtimeUtc": "2026-08-27T01:22:56.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/a-heranca-dos-santos-og-square.jpg",
+				"targetSha256": "f4846728c4b3a735e2d490b9bba25fc38b0678afdc0a8c6350e01d6ff98344b5",
+				"targetBytes": 27192,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:25.595Z"
+			}
+		},
+		"/assets/images/posts/eventos-finais/rumo-ao-lar-viagem-dos-remidos.png": {
+			"wide": {
+				"source": "assets/images/posts/eventos-finais/rumo-ao-lar-viagem-dos-remidos.png",
+				"sourceSha256": "67a033fc560a384a4d664cc061a0a67a5e3a2ad697673126374eda977494dc30",
+				"sourceBytes": 2226308,
+				"sourceMtimeUtc": "2026-08-27T01:31:16.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/rumo-ao-lar-viagem-dos-remidos-og-wide.jpg",
+				"targetSha256": "da97b2a067fbeeecdf97605d06ff70198233deddc837877eeb36ded2d837395f",
+				"targetBytes": 170160,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:27.162Z"
+			},
+			"square": {
+				"source": "assets/images/posts/eventos-finais/rumo-ao-lar-viagem-dos-remidos.png",
+				"sourceSha256": "67a033fc560a384a4d664cc061a0a67a5e3a2ad697673126374eda977494dc30",
+				"sourceBytes": 2226308,
+				"sourceMtimeUtc": "2026-08-27T01:31:16.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/rumo-ao-lar-viagem-dos-remidos-og-square.jpg",
+				"targetSha256": "ae27ecc33a33a36045fbcc4eb1ef0e6d257544eba511a5d61521858c2eeef6ed",
+				"targetBytes": 31297,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:27.622Z"
+			}
+		},
+		"/assets/images/posts/recuperados/tradicao-vs-biblia.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/tradicao-vs-biblia.png",
+				"sourceSha256": "9e529c1661c96d98da540ecfd57855b0d7dcb419637771fe62de80b594d2ac12",
+				"sourceBytes": 439922,
+				"sourceMtimeUtc": "2026-06-28T01:31:42.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/tradicao-vs-biblia-og-wide.jpg",
+				"targetSha256": "77034959bc07af9623c32b66731545037ade7695982636dd4f5554765adf5e6f",
+				"targetBytes": 214012,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:28.620Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/tradicao-vs-biblia.png",
+				"sourceSha256": "9e529c1661c96d98da540ecfd57855b0d7dcb419637771fe62de80b594d2ac12",
+				"sourceBytes": 439922,
+				"sourceMtimeUtc": "2026-06-28T01:31:42.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/tradicao-vs-biblia-og-square.jpg",
+				"targetSha256": "409c3b30889e6addaac60802b85cabf51b130f15eb6ff4811aa806da67b1d7e4",
+				"targetBytes": 36377,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:28.969Z"
+			}
+		},
+		"/assets/images/posts/recuperados/sola-scriptura-farol.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/sola-scriptura-farol.png",
+				"sourceSha256": "bd7ddaef26ebba60af30199839cc6f5915c70e5d527942ee596d6065fcb1f7f0",
+				"sourceBytes": 297703,
+				"sourceMtimeUtc": "2026-06-28T01:35:14.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/sola-scriptura-og-wide.jpg",
+				"targetSha256": "a64bfb5d5d1111fea27ad26c2b78fc7b61e6dfbe4c01461131a7eb05f634471a",
+				"targetBytes": 122771,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:29.751Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/sola-scriptura-farol.png",
+				"sourceSha256": "bd7ddaef26ebba60af30199839cc6f5915c70e5d527942ee596d6065fcb1f7f0",
+				"sourceBytes": 297703,
+				"sourceMtimeUtc": "2026-06-28T01:35:14.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/sola-scriptura-og-square.jpg",
+				"targetSha256": "a1daafdd050162b194472f5ca719c9f585e3b233beab0ae28861d52eaba13378",
+				"targetBytes": 22016,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:30.089Z"
+			}
+		},
+		"/assets/images/posts/recuperados/nove-motivos-para-guardar-o-sabado.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/nove-motivos-para-guardar-o-sabado.png",
+				"sourceSha256": "3b4283c3866badb1b7f9a0bcc0129fe7db39606e80e27743d5c6114b76a79b23",
+				"sourceBytes": 373626,
+				"sourceMtimeUtc": "2026-06-28T01:36:00.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/nove-motivos-sabado-og-wide.jpg",
+				"targetSha256": "8b7c51fef5f49b702997889c8a009934a887f3ff9d58cb02d97424d6617c21e7",
+				"targetBytes": 129478,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:31.137Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/nove-motivos-para-guardar-o-sabado.png",
+				"sourceSha256": "3b4283c3866badb1b7f9a0bcc0129fe7db39606e80e27743d5c6114b76a79b23",
+				"sourceBytes": 373626,
+				"sourceMtimeUtc": "2026-06-28T01:36:00.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/nove-motivos-sabado-og-square.jpg",
+				"targetSha256": "fb2c68efb2999c3f84a6f87b5cabaa062f4c696bd4526307ebc4c34bd479c3db",
+				"targetBytes": 29115,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:31.478Z"
+			}
+		},
+		"/assets/images/posts/recuperados/cinco-verdades-de-genesis-2-7.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/cinco-verdades-de-genesis-2-7.png",
+				"sourceSha256": "ef8417e7fc8419e338aa956d5a0cc294f0e1fc1ac50902db80b9f3380eed9695",
+				"sourceBytes": 1665985,
+				"sourceMtimeUtc": "2026-06-28T01:36:00.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cinco-verdades-genesis-og-wide.jpg",
+				"targetSha256": "1bae7d05f8f56e9b1ead42898d7620528e5e271f9faf40e431b556dc65a2990b",
+				"targetBytes": 62071,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:33.641Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/cinco-verdades-de-genesis-2-7.png",
+				"sourceSha256": "ef8417e7fc8419e338aa956d5a0cc294f0e1fc1ac50902db80b9f3380eed9695",
+				"sourceBytes": 1665985,
+				"sourceMtimeUtc": "2026-06-28T01:36:00.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cinco-verdades-genesis-og-square.jpg",
+				"targetSha256": "892d8e2bbb00a39f662ae8b8a20115712f553cbea321c089f36cfab4cac89521",
+				"targetBytes": 18102,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:34.223Z"
+			}
+		},
+		"/assets/images/posts/recuperados/como-identificar-falacias.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/como-identificar-falacias.png",
+				"sourceSha256": "c702494dc3c80dec443b9e4dcaec80764d222a562bd079949598fa89bb594a93",
+				"sourceBytes": 330361,
+				"sourceMtimeUtc": "2026-06-28T01:40:02.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/como-identificar-falacias-og-wide.jpg",
+				"targetSha256": "03f816d19b2166cff3c957eacb00a7d1af9844d6c78693f93876d6d02a639b20",
+				"targetBytes": 112842,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:35.535Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/como-identificar-falacias.png",
+				"sourceSha256": "c702494dc3c80dec443b9e4dcaec80764d222a562bd079949598fa89bb594a93",
+				"sourceBytes": 330361,
+				"sourceMtimeUtc": "2026-06-28T01:40:02.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/como-identificar-falacias-og-square.jpg",
+				"targetSha256": "7c9344c5bc822d59633a0f3a42a6398fdd9edf82d3c5c01e6bb5a02e23f3ad5a",
+				"targetBytes": 28618,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:35.904Z"
+			}
+		},
+		"/assets/images/posts/recuperados/salvacao-importa-ser-perfeito.png": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/salvacao-importa-ser-perfeito.png",
+				"sourceSha256": "8b108e05c3368adb57e8f71633c1f5726acb683e25cfd6794cb7bc40272d2286",
+				"sourceBytes": 576492,
+				"sourceMtimeUtc": "2026-06-28T02:19:22.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/salvacao-importa-ser-perfeito-og-wide.jpg",
+				"targetSha256": "ffb4113d795100113e00adb6858519c640994c79d429a8d484f93c73efe3426d",
+				"targetBytes": 80364,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:37.307Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/salvacao-importa-ser-perfeito.png",
+				"sourceSha256": "8b108e05c3368adb57e8f71633c1f5726acb683e25cfd6794cb7bc40272d2286",
+				"sourceBytes": 576492,
+				"sourceMtimeUtc": "2026-06-28T02:19:22.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/salvacao-importa-ser-perfeito-og-square.jpg",
+				"targetSha256": "7548d34b6193f1eefd0cc46a8827355d5324b4e1b0f34f4d48914ba0b34f9f58",
+				"targetBytes": 17801,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:37.714Z"
+			}
+		},
+		"/assets/images/posts/recuperados/nenhum-nivel-de-alcool-faz-bem-a-saude.jpg": {
+			"wide": {
+				"source": "assets/images/posts/recuperados/nenhum-nivel-de-alcool-faz-bem-a-saude.jpg",
+				"sourceSha256": "4a83e6bb211791963d897f4c1f8562407542b35f9fa8f46430ee654981dc896f",
+				"sourceBytes": 130801,
+				"sourceMtimeUtc": "2026-06-28T02:21:20.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/nenhum-alcool-og-wide.jpg",
+				"targetSha256": "54ae684973c63b12ac0210e0f5a21c32a44c916bcd504291093fe02875cb8428",
+				"targetBytes": 110570,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-08-28T01:19:38.741Z"
+			},
+			"square": {
+				"source": "assets/images/posts/recuperados/nenhum-nivel-de-alcool-faz-bem-a-saude.jpg",
+				"sourceSha256": "4a83e6bb211791963d897f4c1f8562407542b35f9fa8f46430ee654981dc896f",
+				"sourceBytes": 130801,
+				"sourceMtimeUtc": "2026-06-28T02:21:20.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/nenhum-alcool-og-square.jpg",
+				"targetSha256": "591fdbe0a83d3cec0d82acf3b4d936357c93179cffddf82e485dde7f2db8e66a",
+				"targetBytes": 25335,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-08-28T01:19:39.017Z"
+			}
+		},
+		"/assets/images/fixtures/covers/triptych-central.svg": {
+			"wide": {
+				"source": "assets/images/fixtures/covers/triptych-central.svg",
+				"sourceSha256": "bdd01b758ff479fbefb53a53c6fdea890735dc7d0229b3ef3cdfb65bd270797a",
+				"sourceBytes": 567,
+				"sourceMtimeUtc": "2026-08-30T03:36:28.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cover-triptych-central-6bb3ecf5-og-wide.png",
+				"targetSha256": "27a77abf4baa68262b4d01052e4f628921d1ea43399d5dd336083a54e7e3fa6c",
+				"targetBytes": 12210,
+				"mediaType": "image/png",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-09-03T12:40:11.313Z"
+			},
+			"square": {
+				"source": "assets/images/fixtures/covers/triptych-central.svg",
+				"sourceSha256": "bdd01b758ff479fbefb53a53c6fdea890735dc7d0229b3ef3cdfb65bd270797a",
+				"sourceBytes": 567,
+				"sourceMtimeUtc": "2026-08-30T03:36:28.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cover-triptych-central-6bb3ecf5-og-square.jpg",
+				"targetSha256": "5969d53fd511b09ef8c03fc2a9f570464896327a0a816fd3e87cb84d6b1abdc1",
+				"targetBytes": 4635,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-09-03T12:40:11.478Z"
+			}
+		},
+		"/assets/images/fixtures/covers/triptych-right.svg": {
+			"wide": {
+				"source": "assets/images/fixtures/covers/triptych-right.svg",
+				"sourceSha256": "980f74339d92200b85fc71549d0dbeb75d1237262e2ba82d52e812f5269ee719",
+				"sourceBytes": 243,
+				"sourceMtimeUtc": "2026-08-30T03:36:38.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cover-triptych-right-1e6ed036-og-wide.jpg",
+				"targetSha256": "0ec5d88057f054ef601eb03b1f94c61b1694b5b057709436f4cd1f83313d8f88",
+				"targetBytes": 2576,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-09-03T12:40:11.905Z"
+			},
+			"square": {
+				"source": "assets/images/fixtures/covers/triptych-right.svg",
+				"sourceSha256": "980f74339d92200b85fc71549d0dbeb75d1237262e2ba82d52e812f5269ee719",
+				"sourceBytes": 243,
+				"sourceMtimeUtc": "2026-08-30T03:36:38.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/cover-triptych-right-1e6ed036-og-square.jpg",
+				"targetSha256": "0e27e3aa5f1e741cbf8d6a3f8249ce215a5c0547c70e6520d2d0875b16632c1b",
+				"targetBytes": 795,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-09-03T12:40:12.043Z"
+			}
+		}
+	}
+}

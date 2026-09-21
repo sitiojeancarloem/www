@@ -1,0 +1,20 @@
+---
+---
+<!doctype html><!--Minimal Mistake with Jekyll-->
+{% comment %}
+  Layout de compressao agressiva via Liquid. 
+  Isso remove todos os espacos em branco gerados pelo template.
+{% endcomment %}
+{% comment %} 
+  Layout condicional que aplica filtros de compressao apenas em producao (GitHub Actions) 
+{% endcomment %}
+{% if jekyll.environment == "production" %}
+{%- capture html -%}
+{% include main_page.html %}
+{%- endcapture -%}
+{% comment %}FIX-BUG: preserva espacos entre tags e atributos no HTML final.{% endcomment %}
+{{- html -}}
+
+{% else %}
+{% include main_page.html %}
+{% endif %}

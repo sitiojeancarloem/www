@@ -1,0 +1,35 @@
+{
+	"name": "@jcem/print-ieee",
+	"version": "0.1.0",
+	"description": "Biblioteca agnóstica de preparação progressiva para impressão editorial em perfil IEEE versionado.",
+	"type": "module",
+	"homepage": "https://www.jeancarloem.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/sitiojeancarloem/www.git",
+		"directory": "src/jcem-print-ieee"
+	},
+	"author": {
+		"name": "JeanCarloEM",
+		"url": "https://www.jeancarloem.com"
+	},
+	"main": "dist/index.js",
+	"exports": {
+		".": "./dist/index.js",
+		"./styles/ieee.css": "./dist/ieee.css",
+		"./profiles/*": "./dist/profiles/*"
+	},
+	"files": [
+		"dist",
+		"reports",
+		"LICENSE",
+		"README.md"
+	],
+	"license": "MPL-2.0",
+	"sideEffects": [
+		"./dist/ieee.css"
+	],
+	"engines": {
+		"node": ">=20"
+	}
+}

@@ -1,0 +1,195 @@
+<meta name="apple-mobile-web-app-title" content="JeanCarloEM" />
+
+<link
+	rel="icon"
+	type="image/png"
+	href="https://jcem.pro/logo/favicon-96x96.png"
+	sizes="96x96"
+/>
+
+<link
+	type="image/svg+xml"
+	href="https://jcem.pro/logo/favicon.svg"
+	rel="icon"
+/>
+
+<link rel="shortcut icon" href="https://jcem.pro/logo/favicon.ico" />
+
+<link
+	rel="apple-touch-icon"
+	sizes="180x180"
+	href="https://jcem.pro/logo/apple-touch-icon.png"
+/>
+<link rel="manifest" href="https://jcem.pro/logo/site.webmanifest" />
+{% if page.pagespeed_fixture %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+
+{% assign jcem_lcp_image = page.jcem_lcp_image %}
+{% if page.layout == 'home' %}
+	{% assign jcem_lcp_post = site.posts | first %}
+	{% assign jcem_lcp_image = jcem_lcp_post.header.image | default: jcem_lcp_post.image %}
+{% endif %}
+{% if jcem_lcp_image %}
+	{% assign jcem_lcp_meta = jcem_lcp_image | jcem_asset_metadata %}
+	{% if page.layout == 'home' or page.layout == 'categories' or page.layout == 'tags' %}
+		{% assign jcem_lcp_variant = jcem_lcp_meta.variants | first %}
+		{% assign jcem_lcp_src = jcem_lcp_variant.path | default: jcem_lcp_image %}
+		{% capture jcem_lcp_srcset %}{% for variant in jcem_lcp_meta.variants %}{{ variant.path | relative_url }} {{ variant.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+<link rel="preload" as="image" href="{{ jcem_lcp_src | relative_url }}"{% if jcem_lcp_meta.variants and jcem_lcp_meta.variants.size > 0 %} imagesrcset="{{ jcem_lcp_srcset | strip }}" imagesizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 64rem) 50vw, 33vw"{% endif %} fetchpriority="high" />
+	{% else %}
+<link rel="preload" as="image" href="{{ jcem_lcp_image | relative_url }}" fetchpriority="high" />
+	{% endif %}
+{% endif %}
+
+<style>
+	@keyframes carregandoPagina {
+		0%,
+		10%,
+		100% {
+			width: 5em;
+			height: 5em;
+		}
+		65% {
+			width: 10em;
+			height: 10em;
+		}
+	}
+
+	@keyframes loaderBlock {
+		0%,
+		30% {
+			transform: rotate(0);
+		}
+		55% {
+			background-color: rgba(0, 0, 70, 0.9);
+		}
+		100% {
+			transform: rotate(90deg);
+		}
+	}
+
+	@keyframes loaderBlockInverse {
+		0%,
+		20% {
+			transform: rotate(0);
+		}
+		55% {
+			background-color: rgba(0, 0, 70, 0.9);
+		}
+		100% {
+			transform: rotate(-90deg);
+		}
+	}
+
+	body > .carregandoPagina {
+		position: fixed;
+		inset: 0;
+		z-index: 2147483600;
+		pointer-events: none;
+		transition:
+			opacity 0.22s ease,
+			visibility 0.22s ease;
+	}
+
+	body > .carregandoPagina .jcem-load-progress {
+		--jcem-load-progress: 8%;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 0.5rem;
+		overflow: hidden;
+		background: rgba(4, 10, 18, 0.88);
+		box-shadow:
+			0 0.08rem 0 #f4d400,
+			0 0.22rem 0.75rem rgba(0, 0, 0, 0.5);
+	}
+
+	body > .carregandoPagina .jcem-load-progress > span {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: block;
+		width: var(--jcem-load-progress);
+		height: 100%;
+		background: linear-gradient(90deg, #f4d400 0%, #7bc8ff 52%, #ffffff 100%);
+		box-shadow:
+			0 0 0.8rem rgba(123, 200, 255, 0.72),
+			0 0 0.18rem rgba(255, 255, 255, 0.9);
+		transition: width 0.18s ease;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		width: 6rem;
+		height: 6rem;
+		transform: translate(-50%, -50%) rotate(45deg) translate3d(0, 0, 0);
+		animation: carregandoPagina 1.2s infinite ease-in-out;
+	}
+
+	html:not(.jcem-page-loaded) body > .carregandoPagina,
+	html:not(.jcem-page-loaded) body > .carregandoPagina * {
+		visibility: visible !important;
+	}
+
+	html.jcem-page-loaded body > .carregandoPagina {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark span {
+		position: absolute;
+		display: block;
+		width: 2.7rem;
+		height: 2.7rem;
+		background-color: #2b92db;
+		animation: loaderBlock 1.2s infinite ease-in-out both;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark span:nth-child(1) {
+		top: 0;
+		left: 0;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark span:nth-child(2) {
+		top: 0;
+		right: 0;
+		animation: loaderBlockInverse 1.2s infinite ease-in-out both;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark span:nth-child(3) {
+		bottom: 0;
+		left: 0;
+		animation: loaderBlockInverse 1.2s infinite ease-in-out both;
+	}
+
+	body > .carregandoPagina .carregandoPagina__mark span:nth-child(4) {
+		right: 0;
+		bottom: 0;
+	}
+</style>
+
+<noscript data-jcem-fragment="noscript-style">
+	{% include jcem/noscript-style.html %}
+</noscript>
+
+{% if page.jcem_math %}
+<link
+	rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css"
+	integrity="sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB"
+	crossorigin="anonymous"
+	referrerpolicy="no-referrer"
+>
+<link rel="stylesheet" href="{{ '/assets/jcem/css/math.css' | relative_url }}">
+{% endif %}
+
+{% if page.collection == 'posts' or page.pagespeed_layout == 'article' %}
+<meta name="jcem-print-stylesheet" content="{{ '/assets/jcem/print-ieee/ieee.css' | relative_url }}">
+<meta name="jcem-print-stylesheet" content="{{ '/assets/jcem/print-ieee/jekyll-blog.css' | relative_url }}">
+{% endif %}
+
+<script src="{{ '/assets/jcem/js/site.js' | relative_url }}" type="module"></script>
+<script src="{{ '/assets/jcem/consent-manager/silktide.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/jcem/consent-manager/start.js' | relative_url }}" defer></script>
