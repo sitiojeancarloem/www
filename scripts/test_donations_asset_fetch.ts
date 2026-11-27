@@ -1,0 +1,47 @@
+// JeanCarloEM — MPL-2.0. Transporte offline; expectativas: catálogo local e contrato FT-110.
+// Node24+; Node22.21 local com --experimental-strip-types. Sem argumentos, rede ou escrita.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const originalFetch=globalThis.fetch;
+let forbidden=0,passed=0;
+globalThis.fetch=()=>{forbidden++;throw Error('NETWORK_FORBIDDEN');};
+const watchdog=setTimeout(()=>{console.error('OFFLINE_PROBE_HUNG');process.exit(1);},10000);
+const never=()=>new Promise(()=>{});
+async function finite(p){let timer;try{return await Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('CALL_EXCEEDED_1000MS')),1000);})]);}finally{clearTimeout(timer);}}
+const failure=(result,reason)=>{assert.deepEqual(result,{ok:false,reason});passed++;};
+try{
+ const {fetchDonationAssetResponse:fetchAsset}=await import(pathToFileURL(path.join(root,'assets/jcem/js/donations-asset-fetch.js')));
+ const asset=JSON.parse(fs.readFileSync(path.join(root,'_data/donations.json'),'utf8')).assets[0];
+ const canonical=new Uint8Array(fs.readFileSync(path.join(root,asset.path.slice(1))));
+ const options={maxBytes:canonical.byteLength,timeoutMs:40};
+ const call=(fetcher,opts=options,id='primary',input=asset)=>finite(fetchAsset(input,id,opts,fetcher));
+ let signal,calls=0;
+ const result=await call(async(url,init)=>{calls++;assert.equal(url,asset.source);assert.equal(init.method,'GET');assert.equal(init.redirect,'error');assert.equal(init.credentials,'omit');assert.equal(init.referrerPolicy,'no-referrer');signal=init.signal;return new Response(canonical,{headers:{'content-type':'image/png'}});});
+ assert.equal(result.ok,true);assert.equal(result.response.status,200);assert.equal(result.response.contentType,'image/png');assert.deepEqual(result.response.body,canonical);assert.notEqual(result.response.body,canonical);assert.equal(signal.aborted,true);assert.equal(calls,1);passed++;
+ const noFetch=()=>{throw Error('UNEXPECTED_INJECTED_FETCH');};
+ failure(await call(noFetch,options,'unknown'),'source');
+ await assert.rejects(call(noFetch,options,'primary',{...asset,sha256:'invalid'}));passed++;
+ failure(await call(noFetch,{...options,maxBytes:0}),'invalid_options');
+ failure(await call(async()=>{throw Error('offline');}),'network');
+ failure(await call(async(_,init)=>{signal=init.signal;return never();}),'timeout');assert.equal(signal.aborted,true);
+ let cancel=0,release=0,reads=0;
+ const reader={read:()=>{reads++;return never();},cancel:()=>{cancel++;return never();},releaseLock:()=>{release++;}};
+ const response={status:200,headers:new Headers({'content-type':'image/png'}),body:{getReader:()=>reader,cancel:()=>{cancel++;return never();}}};
+ failure(await call(async()=>response),'timeout');assert.equal(reads,1);assert.ok(cancel>0);assert.equal(release,1);
+ reader.read=async()=>({done:false,value:new Uint8Array(options.maxBytes+1)});
+ failure(await call(async()=>response),'size');
+ let forbiddenRead=0;
+ const unread={getReader:()=>{forbiddenRead++;throw Error('HTTP_BODY_MUST_NOT_BE_READ');},cancel:()=>{cancel++;return never();}};
+ const rejected=await call(async()=>({status:404,headers:new Headers({'content-type':'text/plain'}),body:unread}));
+ assert.equal(rejected.ok,true);assert.equal(rejected.response.status,404);assert.equal(rejected.response.contentType,'text/plain');assert.equal(rejected.response.body.byteLength,0);assert.equal(forbiddenRead,0);passed++;
+ let deliver,lateCancel=0;
+ failure(await call(()=>new Promise(resolve=>{deliver=resolve;})),'timeout');
+ deliver({status:200,headers:new Headers(),body:{getReader:()=>{forbiddenRead++;throw Error('LATE_BODY_READ');},cancel:()=>{lateCancel++;return never();}}});
+ await new Promise(setImmediate);assert.equal(lateCancel,1);assert.equal(forbiddenRead,0);passed++;
+ failure(await call(async()=>({status:200,headers:new Headers(),body:{getReader:()=>{throw Error('reader unavailable');},cancel:async()=>{}}})),'network');
+ assert.equal(forbidden,0);
+ console.log('DONATION_ASSET_FETCH_PERMANENT_REGRESSION_OK cases='+passed+' network=0 extended_coverage=pending');
+}finally{clearTimeout(watchdog);globalThis.fetch=originalFetch;}
