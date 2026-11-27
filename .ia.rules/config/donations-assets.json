@@ -1,0 +1,8 @@
+{
+  "schema": "donation-assets-maintenance/v1",
+  "maxBytes": 1048576,
+  "maxReportBytes": 16384,
+  "maxManifestBytes": 524288,
+  "timeoutMs": 10000,
+  "processTimeoutMs": 15000
+}

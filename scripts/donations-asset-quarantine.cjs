@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { Buffer } = require('node:buffer');
 const { createHash } = require('node:crypto');
+const { donationAssetMaintenanceSettings: settings } = require('./donations-assets-settings.cjs');
 const { resolveRepositoryBoundary, assertRepositoryTarget } = require('../.ia.rules/core/runtime/scripts/repository-boundary.js');
 function guardPath(boundary, candidate) {
     return assertRepositoryTarget(boundary, candidate);
@@ -57,7 +58,7 @@ function writeDonationAssetQuarantine(root, attemptId, body, report) {
         throw new Error('report inválido');
     const reportJson = JSON.stringify(report) + '\n';
     const reportBytes = Buffer.byteLength(reportJson, 'utf8');
-    if (reportBytes > 16384) {
+    if (reportBytes > settings.maxReportBytes) {
         throw new Error('report JSON excede limite de tamanho');
     }
     report = JSON.parse(reportJson);
@@ -65,7 +66,7 @@ function writeDonationAssetQuarantine(root, attemptId, body, report) {
         throw new Error('report inválido');
     }
     if (report.outcome === 'verified') {
-        if (!(body instanceof Uint8Array) || body.byteLength === 0 || body.byteLength > 1048576 || report.byteLength !== body.byteLength || typeof report.sha256 !== 'string' || report.sha256.length !== 64 || !/^[a-f0-9]{64}$/.test(report.sha256) || createHash('sha256').update(body).digest('hex') !== report.sha256 || typeof report.contentType !== 'string' || report.contentType.length === 0 || report.reason !== null) {
+        if (!(body instanceof Uint8Array) || body.byteLength === 0 || body.byteLength > settings.maxBytes || report.byteLength !== body.byteLength || typeof report.sha256 !== 'string' || report.sha256.length !== 64 || !/^[a-f0-9]{64}$/.test(report.sha256) || createHash('sha256').update(body).digest('hex') !== report.sha256 || typeof report.contentType !== 'string' || report.contentType.length === 0 || report.reason !== null) {
             throw new Error('corpo ou report inválidos para verified');
         }
         const guardedBytes = guardPath(boundary, bytesPath);
