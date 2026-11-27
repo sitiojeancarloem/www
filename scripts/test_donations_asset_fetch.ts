@@ -27,14 +27,15 @@ try{
  failure(await call(noFetch,{...options,maxBytes:0}),'invalid_options');
  failure(await call(async()=>{throw Error('offline');}),'network');
  failure(await call(async(_,init)=>{signal=init.signal;return never();}),'timeout');assert.equal(signal.aborted,true);
- let cancel=0,release=0,reads=0;
- const reader={read:()=>{reads++;return never();},cancel:()=>{cancel++;return never();},releaseLock:()=>{release++;}};
+ let cancel=0,release=0,reads=0,rejectPendingRead;
+ const reader={read:()=>{reads++;return new Promise((_,reject)=>{rejectPendingRead=reject;});},cancel:()=>{cancel++;return never();},releaseLock:()=>{release++;}};
  const response={status:200,headers:new Headers({'content-type':'image/png'}),body:{getReader:()=>reader,cancel:()=>{cancel++;return never();}}};
  failure(await call(async()=>response),'timeout');assert.equal(reads,1);assert.ok(cancel>0);assert.equal(release,1);
+ assert.equal(typeof rejectPendingRead,'function');rejectPendingRead(Error('late-read-rejection'));await new Promise(setImmediate);passed++;
  reader.read=async()=>({done:false,value:new Uint8Array(options.maxBytes+1)});
  failure(await call(async()=>response),'size');
  let forbiddenRead=0;
- const unread={getReader:()=>{forbiddenRead++;throw Error('HTTP_BODY_MUST_NOT_BE_READ');},cancel:()=>{cancel++;return never();}};
+ const unread={getReader:()=>{forbiddenRead++;throw Error('HTTP_BODY_MUST_NOT_BE_READ');},cancel:()=>{cancel++;throw Error('sync-cancel');}};
  const rejected=await call(async()=>({status:404,headers:new Headers({'content-type':'text/plain'}),body:unread}));
  assert.equal(rejected.ok,true);assert.equal(rejected.response.status,404);assert.equal(rejected.response.contentType,'text/plain');assert.equal(rejected.response.body.byteLength,0);assert.equal(forbiddenRead,0);passed++;
  let deliver,lateCancel=0;
@@ -91,6 +92,61 @@ try{
   passed++;
 }
 
+// (4) maxBytes3 retorna size sem response parcial
+{
+  const buffer=new Uint8Array([1,2]);let reads=0;
+  const reader={
+    read:()=>Promise.resolve({done:false,value:++reads===1?buffer:new Uint8Array([3,4])}),
+    cancel:()=>Promise.resolve(),
+    releaseLock:()=>{}
+  };
+  const response={status:200,headers:new Headers({'content-type':'image/png'}),body:{getReader:()=>reader,cancel:()=>Promise.resolve()}};
+  const result=await call(async()=>response,{maxBytes:3,timeoutMs:40});
+  failure(result,'size');
+  assert.equal(reads,2);
+}
+
+// (5) SVG do catálogo local: bytes do path canônico, fetch injetado em primary e jsdelivr
+{
+  const svgAsset=JSON.parse(fs.readFileSync(path.join(root,'_data/donations.json'),'utf8')).assets.find(a=>a.path.endsWith('.svg'));
+  assert.ok(svgAsset);
+  {
+    let primaryUrl,cdnSeen;
+    const canonical=new Uint8Array(fs.readFileSync(path.join(root,svgAsset.path.slice(1))));
+    const primaryResult=await call(async(url,init)=>{primaryUrl=url;return new Response(canonical,{headers:{'content-type':'image/svg+xml'}});},{maxBytes:canonical.byteLength,timeoutMs:40},'primary',svgAsset);
+    assert.equal(primaryResult.ok,true);
+    assert.equal(primaryResult.response.status,200);
+    assert.equal(primaryResult.response.contentType,'image/svg+xml');
+    assert.deepEqual(primaryResult.response.body,canonical);
+    assert.notEqual(primaryResult.response.body,canonical);assert.equal(primaryUrl,svgAsset.source);
+    passed++;
+    const segments=new URL(svgAsset.source).pathname.slice(1).split('/');
+    const cdnUrl='https://cdn.jsdelivr.net/gh/'+segments[0]+'/'+segments[1]+'@'+segments[2]+'/'+segments.slice(3).join('/');
+    const cdnResult=await call(async(url,init)=>{cdnSeen=url;return new Response(canonical,{headers:{'content-type':'image/svg+xml'}});},{maxBytes:canonical.byteLength,timeoutMs:40},'jsdelivr',svgAsset);
+    assert.equal(cdnResult.ok,true);
+    assert.equal(cdnResult.response.status,200);
+    assert.equal(cdnResult.response.contentType,'image/svg+xml');
+    assert.deepEqual(cdnResult.response.body,canonical);
+    assert.notEqual(cdnResult.response.body,canonical);assert.equal(cdnSeen,cdnUrl);
+    passed++;
+  }
+}
+// (6) cleanup cancel/releaseLock que lançam ou retornam Promise rejeitada não mascara HTTP404 nem sucesso
+{
+  const cancelReject=async()=>{throw Error('cancel rejected');};
+  const releaseReject=()=>{throw Error('release rejected');};
+  const readerReject={
+    read:()=>Promise.resolve({done:true}),
+    cancel:cancelReject,
+    releaseLock:releaseReject
+  };
+  const responseReject={status:200,headers:new Headers({'content-type':'image/png'}),body:{getReader:()=>readerReject,cancel:cancelReject}};
+  const result=await call(async()=>responseReject);
+  assert.equal(result.ok,true);
+  assert.equal(result.response.status,200);
+  passed++;
+}
+
  assert.equal(forbidden,0);
- console.log('DONATION_ASSET_FETCH_PERMANENT_REGRESSION_OK cases='+passed+' network=0 extended_coverage=pending');
+ console.log('DONATION_ASSET_FETCH_PERMANENT_REGRESSION_OK cases='+passed+' network=0 transport_coverage=complete');
 }finally{clearTimeout(watchdog);globalThis.fetch=originalFetch;}
