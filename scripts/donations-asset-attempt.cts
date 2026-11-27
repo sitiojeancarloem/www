@@ -19,29 +19,36 @@ type DonationAssetQuarantineReport = import('./donations-asset-quarantine.cjs').
 
 const { donationAssetMaintenanceSettings: settings } = require('./donations-assets-settings.cjs');
 
-function readDonationAssetManifest(boundary: { root: string; agents: string }): unknown {
-  const manifestPath = assertRepositoryTarget(boundary, path.join(boundary.root, '_data', 'donations.json'));
+export function readBoundedDonationAssetFile(root: string, filename: string, maxBytes: number): Uint8Array {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0 || maxBytes > settings.maxBytes) throw new RangeError('limite de leitura inválido');
+  if (typeof filename !== 'string' || !filename || filename.length > 4096) throw new TypeError('arquivo inválido');
+  const boundary = resolveRepositoryBoundary(root);
+  const manifestPath = assertRepositoryTarget(boundary, filename);
   const fd = fs.openSync(manifestPath, 'r');
   try {
     const stat = fs.fstatSync(fd);
-    if (!stat.isFile()) throw new Error('manifesto não é arquivo regular');
-    if (stat.size > settings.maxManifestBytes) throw new Error('manifesto excede limite de tamanho');
-    const buf = Buffer.alloc(settings.maxManifestBytes + 1);
+    if (!stat.isFile()) throw new Error('arquivo não é arquivo regular');
+    if (stat.size > maxBytes) throw new Error('arquivo excede limite de tamanho');
+    const buf = Buffer.alloc(maxBytes + 1);
     let offset = 0;
     while (true) {
-      const toRead = settings.maxManifestBytes + 1 - offset;
-      if (toRead <= 0) throw new Error('tamanho do manifesto excede Buffer alocado');
+      const toRead = maxBytes + 1 - offset;
+      if (toRead <= 0) throw new Error('tamanho do arquivo excede Buffer alocado');
       const readBytes = fs.readSync(fd, buf, offset, toRead, offset);
       if (readBytes === 0) break;
       offset += readBytes;
-      if (offset > settings.maxManifestBytes) throw new Error('manifesto excede limite');
+      if (offset > maxBytes) throw new Error('arquivo excede limite');
     }
-    if (offset > settings.maxManifestBytes) throw new Error('tamanho do manifesto excede limite');
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(buf.subarray(0, offset));
-    return JSON.parse(text);
+    if (offset > maxBytes) throw new Error('tamanho do arquivo excede limite');
+    return buf.subarray(0, offset);
   } finally {
     fs.closeSync(fd);
   }
+}
+
+function readDonationAssetManifest(boundary: { root: string; agents: string }): unknown {
+  const bytes = readBoundedDonationAssetFile(boundary.root, path.join('_data', 'donations.json'), settings.maxManifestBytes);
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
 }
 
 export async function stageDonationAssetAttempt(

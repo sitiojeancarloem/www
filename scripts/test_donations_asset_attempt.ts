@@ -6,7 +6,7 @@ import {randomBytes} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url)),require=createRequire(import.meta.url),manifest=path.join(root,'_data/donations.json');
-const {stageDonationAssetAttempt:stage}=require(path.join(root,'scripts/donations-asset-attempt.cjs'));
+const {stageDonationAssetAttempt:stage,readBoundedDonationAssetFile:readBounded}=require(path.join(root,'scripts/donations-asset-attempt.cjs'));
 const {reserveDonationAssetQuarantine:reserve}=require(path.join(root,'scripts/donations-asset-quarantine.cjs'));
 const {donationAssetMaintenanceSettings:settings}=require(path.join(root,'scripts/donations-assets-settings.cjs'));
 const assets=JSON.parse(fs.readFileSync(manifest,'utf8')).assets,png=assets.find(a=>a.path.endsWith('.png')),svg=assets.find(a=>a.path.endsWith('.svg'));
@@ -31,5 +31,16 @@ try{
  for(const kind of ['missing','source','asset-type','attempt-type','root']){const{id,q}=next();await assert.rejects(()=>stage(kind==='root'?path.join(root,'scripts'):root,kind==='missing'?'missing-fixture':kind==='asset-type'?123:png.id,kind==='source'?'unknown':'primary',kind==='attempt-type'?'A'.repeat(32):id,noFetch));assert.equal(unexpected,0);assert.deepEqual(fs.readdirSync(q.directory),[]);cases++;}
  await manifestMock('stale',()=>success(png));cases++;
  for(const mode of ['growth','utf8','json','catalog']){const{id,q}=next();await manifestMock(mode,async()=>{await assert.rejects(()=>stage(root,png.id,'primary',id,noFetch),mode==='growth'?/excede|limite/:undefined);});assert.equal(unexpected,0);assert.deepEqual(fs.readdirSync(q.directory),[]);cases++;}
- assert.equal(network,0);assert.equal(cases,14);console.log('DONATION_ASSET_ATTEMPT_HANDSHAKE_AND_BOUNDED_READER_OK cases='+cases+' network=0');
+ const {resolveRepositoryBoundary,assertRepositoryTarget}=require(path.join(root,'.ia.rules/core/runtime/scripts/repository-boundary.js')),readerBoundary=resolveRepositoryBoundary(root);
+ const fixtureDir=assertRepositoryTarget(readerBoundary,path.join(root,'.ia.rules/cache/FT-110/U9A/reader-fixtures',randomBytes(16).toString('hex')));fs.mkdirSync(fixtureDir,{recursive:true});
+ const fixturePath=assertRepositoryTarget(readerBoundary,path.join(fixtureDir,'sample.bin')),expected=new Uint8Array([1,2,3,4]);fs.writeFileSync(fixturePath,expected,{flag:'wx'});
+ const first=readBounded(root,fixturePath,4);assert.deepEqual(new Uint8Array(first),expected);first[0]^=255;assert.deepEqual(new Uint8Array(fs.readFileSync(fixturePath)),expected);cases++;
+ const second=readBounded(root,path.relative(root,fixturePath),4);assert.deepEqual(new Uint8Array(second),expected);assert.notEqual(first,second);assert.equal(first[0],254);second[0]=222;assert.equal(first[0],254);cases++;
+ assert.throws(()=>readBounded(root,fixturePath,3));cases++;
+ for(const limit of [0,-1,0.5,NaN,Infinity,settings.maxBytes+1]){assert.throws(()=>readBounded(root,fixturePath,limit));cases++;}
+ assert.throws(()=>readBounded(root,path.join(root,'..','outside-reader-fixture'),4));cases++;
+ assert.throws(()=>readBounded(root,fixtureDir,4));cases++;
+ assert.throws(()=>readBounded(root,'',4));cases++;
+
+ assert.equal(network,0);assert.equal(cases,26);console.log('DONATION_ASSET_ATTEMPT_HANDSHAKE_AND_BOUNDED_READER_OK cases='+cases+' network=0');
 }finally{clearTimeout(watchdog);globalThis.fetch=previousFetch;}
