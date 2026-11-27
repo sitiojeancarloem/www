@@ -42,6 +42,55 @@ try{
  deliver({status:200,headers:new Headers(),body:{getReader:()=>{forbiddenRead++;throw Error('LATE_BODY_READ');},cancel:()=>{lateCancel++;return never();}}});
  await new Promise(setImmediate);assert.equal(lateCancel,1);assert.equal(forbiddenRead,0);passed++;
  failure(await call(async()=>({status:200,headers:new Headers(),body:{getReader:()=>{throw Error('reader unavailable');},cancel:async()=>{}}})),'network');
+// (1) maxBytes e timeoutMs inválidos: [0,-1,0.5,NaN,Infinity,2147483648] → invalid_options, fetch injetado nunca chamado
+{
+  let injectedCalls=0;
+  const invalidOptions=[0,-1,0.5,NaN,Infinity,2147483648];
+  for(const opt of invalidOptions){
+    const result=await call(async()=>{injectedCalls++;return never();},{maxBytes:opt,timeoutMs:40});
+    failure(result,'invalid_options');
+  }
+  for(const opt of invalidOptions){
+    const result=await call(async()=>{injectedCalls++;return never();},{maxBytes:100,timeoutMs:opt});
+    failure(result,'invalid_options');
+  }
+  assert.equal(injectedCalls,0);
+}
+// (2) body null: ok true, status 200, MIME exato, body Uint8Array vazio
+{
+  const nullBodyResponse=await call(async()=>new Response(null,{status:200,headers:new Headers({'content-type':'image/png'})}));
+  assert.equal(nullBodyResponse.ok,true);
+  assert.equal(nullBodyResponse.response.status,200);
+  assert.equal(nullBodyResponse.response.contentType,'image/png');
+  assert.ok(nullBodyResponse.response.body instanceof Uint8Array);
+  assert.equal(nullBodyResponse.response.body.byteLength,0);
+  passed++;
+}
+// (3) chunks de buffer reutilizado: reader produz [1,2], depois sobrescreve para [3,4], done; maxBytes4 aceita [1,2,3,4] nova, sem mutação de options/asset
+{
+  let buffer=new Uint8Array([1,2]);
+  let reads=0;
+  const reader={
+    read:()=>{
+      reads++;
+      if(reads===1) return Promise.resolve({done:false,value:buffer});
+      buffer[0]=3; buffer[1]=4;
+      if(reads===2) return Promise.resolve({done:false,value:buffer});
+      return Promise.resolve({done:true});
+    },
+    cancel:()=>Promise.resolve(),
+    releaseLock:()=>{}
+  };
+  const response={status:200,headers:new Headers({'content-type':'image/png'}),body:{getReader:()=>reader,cancel:()=>Promise.resolve()}};
+  const result=await call(async()=>response,{maxBytes:4,timeoutMs:40});
+  assert.equal(result.ok,true);
+  assert.notEqual(result.response.body,buffer);
+  assert.equal(result.response.status,200);
+  assert.equal(result.response.contentType,'image/png');
+  assert.deepEqual(result.response.body,new Uint8Array([1,2,3,4]));
+  passed++;
+}
+
  assert.equal(forbidden,0);
  console.log('DONATION_ASSET_FETCH_PERMANENT_REGRESSION_OK cases='+passed+' network=0 extended_coverage=pending');
 }finally{clearTimeout(watchdog);globalThis.fetch=originalFetch;}
