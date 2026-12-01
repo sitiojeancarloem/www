@@ -9,3 +9,10 @@ export function assertDonationManifestUnchanged(root: string, expectedSha256: st
   const manifestSha256: string = createHash('sha256').update(bytes).digest('hex');
   if (manifestSha256 !== expectedSha256) throw new Error('O manifesto de doações mudou durante a tentativa.');
 }
+
+export function parseDonationAttemptReport(bytes: Uint8Array): unknown {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > settings.maxReportBytes) {
+    throw new RangeError('Relatório de doação fora do limite de bytes.');
+  }
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+}
