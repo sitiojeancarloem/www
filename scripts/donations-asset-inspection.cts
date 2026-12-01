@@ -18,7 +18,7 @@ export function parseDonationAttemptReport(bytes: Uint8Array): unknown {
   return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
 }
 
-export function readDonationAttemptReport(root: string, attemptId: string): unknown {
+function readAttemptFile(root: string, attemptId: string, filename: 'result.json' | 'candidate.bin'): Uint8Array | null {
   if (typeof attemptId !== 'string' || attemptId.length !== 32 || /[^0-9a-f]/.test(attemptId)) {
     throw new Error('Identificador da tentativa inválido.');
   }
@@ -30,18 +30,36 @@ export function readDonationAttemptReport(root: string, attemptId: string): unkn
   if (!path.isAbsolute(root) || path.relative(boundary.root, fs.realpathSync(path.join(__dirname, '..'))) !== '') {
     throw new Error('Raiz da tentativa divergente.');
   }
-  const relative = path.join('.ia.rules', 'cache', 'donations-assets', attemptId, 'result.json');
-  const report = assertRepositoryTarget(boundary, relative);
-  if (path.relative(report, fs.realpathSync(report)) !== '') throw new Error('Relatório redirecionado.');
-  const before = fs.lstatSync(report, { bigint: true });
-  if (!before.isFile() || before.nlink !== 1n) throw new Error('Relatório não é um arquivo regular exclusivo.');
+  const relative = path.join('.ia.rules', 'cache', 'donations-assets', attemptId, filename);
+  const target = assertRepositoryTarget(boundary, relative);
+  const directory = path.dirname(target);
+  if (path.relative(directory, fs.realpathSync(directory)) !== '' || !fs.lstatSync(directory).isDirectory()) {
+    throw new Error('Reserva de doação inválida.');
+  }
 
-  const bytes = readBoundedDonationAssetFile(boundary.root, relative, settings.maxReportBytes);
-  const after = fs.lstatSync(report, { bigint: true });
-  if (path.relative(report, fs.realpathSync(report)) !== '' || !after.isFile() || after.nlink !== 1n ||
+  const before = fs.lstatSync(target, { bigint: true, throwIfNoEntry: false });
+  if (before === undefined && filename === 'candidate.bin') return null;
+  if (!before || !before.isFile() || before.nlink !== 1n || path.relative(target, fs.realpathSync(target)) !== '') {
+    throw new Error('Arquivo da reserva ausente, inválido ou redirecionado.');
+  }
+
+  const maxBytes = filename === 'result.json' ? settings.maxReportBytes : settings.maxBytes;
+  const bytes = readBoundedDonationAssetFile(boundary.root, relative, maxBytes);
+  const after = fs.lstatSync(target, { bigint: true });
+  if (path.relative(target, fs.realpathSync(target)) !== '' || !after.isFile() || after.nlink !== 1n ||
       before.dev !== after.dev || before.ino !== after.ino || before.size !== after.size ||
       before.mtimeNs !== after.mtimeNs || before.ctimeNs !== after.ctimeNs) {
-    throw new Error('Relatório mudou durante a leitura.');
+    throw new Error('Arquivo da reserva mudou durante a leitura.');
   }
+  return bytes;
+}
+
+export function readDonationAttemptReport(root: string, attemptId: string): unknown {
+  const bytes = readAttemptFile(root, attemptId, 'result.json');
+  if (bytes === null) throw new Error('Relatório da tentativa ausente.');
   return parseDonationAttemptReport(bytes);
+}
+
+export function readDonationAttemptCandidate(root: string, attemptId: string): Uint8Array | null {
+  return readAttemptFile(root, attemptId, 'candidate.bin');
 }
