@@ -166,19 +166,19 @@ for (const [extension, sourceId, mode] of [
 
 for (const entry of ['arquivo', 'link pendente'] as const) {
   test('estado preexistente: ' + entry, async context => {
+    const prepared = await prepareDonationAssetProcess(root, validId, 'primary');
     if (entry === 'link pendente' && process.platform === 'win32') {
       const { execFileSync } = require('node:child_process');
       const shell = path.join(process.env.SystemRoot!, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
       const format = execFileSync(shell, [
         '-NoProfile', '-NonInteractive', '-Command',
         '[IO.DriveInfo]::new([IO.Path]::GetPathRoot([Environment]::CurrentDirectory)).DriveFormat',
-      ], { cwd: quarantineRoot, encoding: 'utf8', windowsHide: true, timeout: 15000 }).trim();
+      ], { cwd: prepared.quarantine.directory, encoding: 'utf8', windowsHide: true, timeout: 15000 }).trim();
       if (format.toLowerCase() === 'exfat') {
         context.skip('O volume exFAT da quarentena não suporta junções do Windows');
         return;
       }
     }
-    const prepared = await prepareDonationAssetProcess(root, validId, 'primary');
     const boundary = resolveRepositoryBoundary(root);
     const directory = prepared.quarantine.directory;
     const state = assertRepositoryTarget(boundary, path.join(directory, 'process.json'));
