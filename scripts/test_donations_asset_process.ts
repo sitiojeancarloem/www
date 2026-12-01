@@ -163,3 +163,71 @@ for (const [extension, sourceId, mode] of [
     }
   });
 }
+
+for (const entry of ['arquivo', 'link pendente'] as const) {
+  test('estado preexistente: ' + entry, async context => {
+    if (entry === 'link pendente' && process.platform === 'win32') {
+      const { execFileSync } = require('node:child_process');
+      const shell = path.join(process.env.SystemRoot!, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+      const format = execFileSync(shell, [
+        '-NoProfile', '-NonInteractive', '-Command',
+        '[IO.DriveInfo]::new([IO.Path]::GetPathRoot([Environment]::CurrentDirectory)).DriveFormat',
+      ], { cwd: quarantineRoot, encoding: 'utf8', windowsHide: true, timeout: 15000 }).trim();
+      if (format.toLowerCase() === 'exfat') {
+        context.skip('O volume exFAT da quarentena não suporta junções do Windows');
+        return;
+      }
+    }
+    const prepared = await prepareDonationAssetProcess(root, validId, 'primary');
+    const boundary = resolveRepositoryBoundary(root);
+    const directory = prepared.quarantine.directory;
+    const state = assertRepositoryTarget(boundary, path.join(directory, 'process.json'));
+    const missing = assertRepositoryTarget(boundary, path.join(directory, 'destino-ausente'));
+    const marker = Buffer.from('estado anterior\n');
+    if (entry === 'arquivo') {
+      fs.writeFileSync(state, marker, { flag: 'wx' });
+    } else {
+      fs.mkdirSync(missing);
+      fs.symlinkSync(missing, state, process.platform === 'win32' ? 'junction' : 'dir');
+      assert.equal(path.relative(fs.realpathSync(missing), fs.realpathSync(state)), '');
+      assert.deepEqual(fs.readdirSync(missing), []);
+      fs.rmdirSync(missing);
+      assert.ok(fs.lstatSync(state).isSymbolicLink());
+      assert.equal(fs.existsSync(missing), false);
+    }
+    const spawn = context.mock.method(require('node:child_process'), 'spawn', () => {
+      throw new Error('Tentativa inesperada de iniciar a CLI');
+    });
+    await assert.rejects(() => prepared.run(), /estado de processo já existe/);
+    await assert.rejects(() => prepared.run(), /uma vez/);
+    assert.equal(spawn.mock.callCount(), 0);
+    if (entry === 'arquivo') {
+      assert.deepEqual(fs.readFileSync(state), marker);
+    } else {
+      assert.ok(fs.lstatSync(state).isSymbolicLink());
+      assert.equal(fs.realpathSync(directory), directory);
+      assert.equal(path.resolve(fs.readlinkSync(state)).toLowerCase(), path.resolve(missing).toLowerCase());
+      assert.equal(fs.existsSync(missing), false);
+    }
+    assert.deepEqual(fs.readdirSync(directory), ['process.json']);
+  });
+}
+
+test('estado preexistente: existsSync falso com entrada presente em lstat', async context => {
+  const prepared = await prepareDonationAssetProcess(root, validId, 'primary');
+  const boundary = resolveRepositoryBoundary(root);
+  const state = assertRepositoryTarget(boundary, path.join(prepared.quarantine.directory, 'process.json'));
+  const marker = Buffer.from('sentinela da guarda');
+  fs.writeFileSync(state, marker, { flag: 'wx' });
+  const exists = fs.existsSync;
+  context.mock.method(fs, 'existsSync', (file: fs.PathLike) => file === state ? false : exists(file));
+  assert.equal(fs.existsSync(state), false);
+  assert.ok(fs.lstatSync(state).isFile());
+  const spawn = context.mock.method(require('node:child_process'), 'spawn', () => {
+    throw new Error('Tentativa inesperada de iniciar a CLI');
+  });
+  await assert.rejects(() => prepared.run(), /estado de processo já existe/);
+  await assert.rejects(() => prepared.run(), /uma vez/);
+  assert.equal(spawn.mock.callCount(), 0);
+  assert.deepEqual(fs.readFileSync(state), marker);
+});
