@@ -14,3 +14,7 @@ Critérios transversais: fonte completa preservada; requisitos não são validad
 Catálogo literal derivado: .ia.rules/cache/FT-116/uber-init-20261116/requirements-literal.json. Rascunho AB1 recusado por tamanho está preservado no mesmo cache, accepted_as_success=false; não prova atendimento integral. Não gerar outro resumo equivalente.
 
 Este registro inicial não implementa norma nem código e não constitui aprovação humana fictícia da fase seguinte. Preservar Equalizer e cabeçalho; usar syncCanonicalProjections após triagem autoral do TODO. Nenhuma publicação, push, merge, staging ou commit nesta unidade; supervisor revisa e versiona o registro em commit exclusivo.
+
+## Trace-U5B — checkpoint de rastreabilidade
+
+Cláusula14 vinculada à Skill pelo commit503bd78088; mapa em af20846576. Restam24 cláusulas sem mapa. U5/Q8S2 e U5A/Q8S3 rejeitados por evidência circular/troca de cláusulas. Orientação local17/18/19/23 recebeu delta explícito, preservando a base; validador oficial aprovado, aceite do delta e vínculo causal ainda pendentes. Retomada em [trace-retomada.md](trace-retomada.md). Gate global não executado; FT117 e norma Uber continuam pendentes.

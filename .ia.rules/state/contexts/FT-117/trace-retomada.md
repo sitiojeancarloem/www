@@ -1,0 +1,11 @@
+# FT-117 — checkpoint de rastreabilidade
+
+Data: 2026-12-03. Fonte: RCFs/bate-papo.md; contexto mestre: master.md. Escopo atual: regras17/18/19/23 de preservação, autoria e distinção de origem.
+
+Cláusula14: orientação local commit503bd780880f3e255b6c1ded0883e55944786aba, vínculo causal af208465760baa62f692423246ab71ed6cf974b4. Jobs af47ce31 e2202fee0 revisados/Q8S10. Restam24 cláusulas de bate-papo não mapeadas;56 pendências globais antigas foram preservadas.
+
+U5/c7676869 recebeuQ8S2: citou requisitos como prova dos próprios requisitos. U5A/d22047ac recebeuQ8S3: trocou cláusulas e ignorou parágrafos relevantes. Nenhuma conclusão desses retornos foi aceita. Leituras/catálogos foram reaproveitados; não repetir exploração.
+
+U5B aplica delta exato na Skill local para as cláusulas17/18/19/23, preservando texto anterior, núcleo gerenciado, RCF, mapa e índice. Validador oficial quick_validate.py aprovado com PyYAML isolado em tmp/FT-117/trace-U4D/python-deps. Delta funcional ainda exige revisão proporcional do supervisor, commit isolado e vínculo causal oficial posterior; sem mapa novo nesta unidade.
+
+Próximo passo: revisar/registrar Q8S U5B; versionar somente delta desta unidade sem absorver alterações herdadas. Depois vincular17/18/19/23 ao commit se a cobertura integral for aceita. O contador24 permanece até esse vínculo. Gate global e continuação normativa Uber pendentes; não inferir autorização das FTs118–120, aceite humano ou árvore Git limpa. Estado terminal anterior: dev ahead20, com alterações herdadas. Compactação nativa indisponível; checkpoint não a substitui.
