@@ -37,6 +37,10 @@ Quando a fala ou transcrição cortar, entrecortar, corromper ou omitir parte do
 
 Use integralmente o contrato `RCF-JCEM-FOOTNOTES-001` de `RCFs/referencias-e-footnotes.md`; não crie numeração manual nem sistema paralelo para referências. Antes da entrega, confronte títulos, subtítulos, atribuições, blockquotes, subcitações, intervenções editoriais e a separação entre original e complemento com os contratos comuns aplicáveis. Não introduza ornamentação por preferência estética.
 
+## Namespace na síntese conversacional
+
+Aplique `RCFs/namespaces-editoriais.md` e a configuração central `content_namespaces`, sem criar permalink ou regra privada por artigo. Quando uma única obra-base principal iniciar ou estruturar inequivocamente o estudo, declare um único subnamespace normalizado dessa obra em `content_subnamespaces`; obra apenas citada, quantidade de referências e tema incidental não criam subnamespace concorrente. Ao concluir a transformação para Markdown, renomeie arquivo e diretório conforme namespace, subnamespace e título efetivo, usando a representação física portável da configuração; nome temporário não prevalece sobre esse contrato.
+
 ## Rigor acessível
 
 Prefira a formulação mais simples que mantenha exatamente força, nuance e precisão. Reduza período excessivo, subordinação acumulada, múltipla negação, abstração encadeada e referência ambígua apenas quando não houver perda material.
