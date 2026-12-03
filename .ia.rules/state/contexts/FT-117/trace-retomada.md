@@ -29,3 +29,9 @@ Orientação31/32 aceita pelo supervisor/Q8S10 no jobb59a6faa; commit funcional 
 ## Trace-U9C — três vínculos de namespace registrados
 
 Configuração36 comprovada pela coleta5890acd1/Q8S10 e consumo pelo plugin; commit causal ce055c5282a115b7b1c6172c6de22d8581961eac. Orientação37/38 aceita no job1e5c3e19/Q8S10, commit funcional 40a1eabc5cc684ba0cac18b48f5ebff27d1b8bb9. APIs oficiais registraram os vínculos em mapas isolados por commit e merge preservador. Restam6 cláusulas sem mapa; pendências globais antigas preservadas. Revisão U9C/commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
+
+## Trace-U10C — gate bloqueado e efeitos parciais preservados
+
+Job67b548ca: prepare/merge/verify aprovados, seis validações42–47 registradas pending, sem aceite fictício. Q8S10 após revisão de recibos íntegros; commit parcial7e486997d452422bbe8bf180ef10867620c08231. Bate-papo:0 cláusulas sem mapa e9 pendências materiais;62 pendências globais, incluindo56 antigas preservadas. O gate agent:rcf falhou em RCFs/citacoes.md:53; checkpoint de sucesso não executado. Levantamento determinístico posterior identificou27 lacunas em citacoes(1),operacao-da-ia(18),referencias-e-footnotes(8), preservado em cache/FT-117/trace-U10C/gap-plan.json. Nenhum gate global aprovado.
+
+Próximo: conferir causalidade da cláusula de thematic-rail; reconciliar os outros dois grupos por unidades delimitadas. Não repetir prepare/merge de bate-papo. A futura leitura do gate deve aceitar envelope JSONL e exigir payload code=RCF_OK; saída0 não comprova aceite semântico. Depois retomar norma Uber pela fonte preservada. FT116/117 e validações materiais permanecem abertas.

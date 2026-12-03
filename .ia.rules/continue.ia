@@ -287,7 +287,7 @@ objetivo=Consolidar requisitos completos, inspecionar fontes e estabelecer RCF v
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=
-pendencias=Concluir rastreabilidade de bate-papo (12/13/14/17–23/25–32/36–38 reconciliadas;6 cláusulas ainda sem mapa) e validar gate global; revisar minuta literal824–851 e incorporar852–972/evidências. Respostas humanas capturadas:50%do orçamento,mínimoR$50,WhatsAppprovisório/configJSON; definitivo depois. Sem conclusão normativa ou autorização fictícia de código.
+pendencias=Concluir rastreabilidade de bate-papo (12/13/14/17–23/25–32/36–38 reconciliadas;0 cláusulas sem mapa;9 pendências materiais de bate-papo) e reconciliar27 lacunas nos demais RCFs e validar gate global; revisar minuta literal824–851 e incorporar852–972/evidências. Respostas humanas capturadas:50%do orçamento,mínimoR$50,WhatsAppprovisório/configJSON; definitivo depois. Sem conclusão normativa ou autorização fictícia de código.
 
 FT-118|nome=Dados e arquivos da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=registrada_bloqueada_por_dependencia|autorizacao=pendente_pos_norma|criado_em=2026-11-16T18:32:22.235Z
 objetivo=Implementar dados reais, arquivos/modelos e integrações reutilizáveis de pagamento conforme norma concluída.
