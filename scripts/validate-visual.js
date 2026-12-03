@@ -693,8 +693,7 @@ const validatePage = async (page, url, theme, viewportName) => {
 				return rect.width > 1 && rect.height > 1 && style.display !== 'none' && style.visibility !== 'hidden';
 			});
 
-		const readStyle = (selector) => {
-			const element = document.querySelector(selector);
+		const readStyle = (selector, element = document.querySelector(selector)) => {
 			if (!element) return null;
 
 			const effectiveBackgroundColor = (node) => {
@@ -1499,6 +1498,9 @@ const validatePage = async (page, url, theme, viewportName) => {
 				readStyle('.jcem-panel, .archive__item, .jcem-sobre'),
 				readStyle('.jcem-mapa'),
 				readStyle('.page__share .btn'),
+				...Array.from(document.querySelectorAll('.pagination li > a:not(.disabled):not([aria-disabled="true"]), .pagination li > span.current')).map(element =>
+					readStyle('.pagination li > ' + element.tagName.toLowerCase(), element),
+				),
 			].filter(Boolean),
 		};
 	}, expectedPanelImage);
@@ -1944,7 +1946,8 @@ const validatePage = async (page, url, theme, viewportName) => {
 
 		if (style.selector !== '.jcem-theme-toggle') {
 			const ratio = contrastRatio(style.color, style.backgroundColor);
-			if (ratio < 3) {
+			const minimumContrast = style.selector.startsWith('.pagination li > ') ? 4.5 : 3;
+			if (ratio < minimumContrast) {
 				fail(`Contraste baixo em ${url} ${theme} ${viewportName}: ${style.selector} -> ${style.contrastTarget} (${ratio.toFixed(2)}; ${style.color} sobre ${style.backgroundColor}; texto=${JSON.stringify(style.contrastText)}; href=${JSON.stringify(style.contrastHref)})`);
 			}
 		}

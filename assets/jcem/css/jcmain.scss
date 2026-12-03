@@ -185,9 +185,30 @@ article {
 	text-align: center;
 }
 
-.pagination li > span.current {
-	background: var(--pri);
-	color: #ffffff;
+.pagination li > a {
+	color: var(--tc);
+	background-color: var(--fbg);
+	border-color: var(--bc);
+
+	&:hover {
+		color: var(--tc);
+		background-color: var(--fbg);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--tc);
+		outline-offset: 2px;
+	}
+}
+
+.pagination li > span.current,
+.pagination li > a.current,
+.pagination li > a.current.disabled {
+	background: var(--tc);
+	color: var(--fbg);
+	border-color: var(--tc);
 }
 
 .pagination li:first-child > span.disabled {
