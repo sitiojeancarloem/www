@@ -21,6 +21,8 @@ Antes de editar, classifique a entrada:
 
 Na síntese conversacional, não imite uma voz autoral inexistente nem reproduza ruído da transcrição. Preserve autoria intelectual, atribuições, divergências, hesitações, condicionais, mudanças de posição, referências e proporção das ideias.
 
+Organize a síntese conversacional por temas e argumentos, sem produzir transcrição, ata ou reconstrução cronológica. Preserve a ordem cronológica dos fatos quando material à compreensão, conforme `RCFs/bate-papo.md`.
+
 No texto autoral, preserve vocabulário, sintaxe, pontuação, cadência, intensidade, oralidade, formalidade, construção idiomática, intenção e personalidade. Clareza é obtida dentro dessa voz, não por homogeneização.
 
 ## Rigor acessível
