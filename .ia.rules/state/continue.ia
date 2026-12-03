@@ -246,12 +246,14 @@ verificacoes=Fixtures reais2baseurls/paridade/paginação/idempotência/colisõe
 pendencias=Aceite humano externo. Logo/fontes externos bloqueados no teste isolado; NoJS preserva aviso genérico, sem agradecimento. Workflow e cadeia global nasFT110/111; sem publish/push nem mutação remota PayPal.
 historico=.ia.rules/state/history/FT-109.ia|sha256=ff36a563b255249f63f66274220a8779f0966ea7ecd4137c35999c5338a59223
 
-FT-110|nome=Automação de assets de doação|escopo=tecnico|status=registrada|autorizacao=humana
+FT-110|nome=Automação de assets de doação|escopo=tecnico|status=em_andamento|autorizacao=humana
 objetivo=Implementar workflow mensal único para validar ícones oficiais, MIME, integridade, identidade e fallback.
 origem=.ia.rules/state/requests/FT-106/prompt.md
-contexto=.ia.rules/state/contexts/FT-106/master.md
+contexto=.ia.rules/state/contexts/FT-110/retomada.md
 dependencias=FT-107
-pendencias=Dependência107 tecnicamente concluída; aguarda sua unidade delimitada de automação.
+resultado=CLI, fallback finito, inspeção, publicação local e workflow mensal read-only implementados.
+verificacoes=Catálogo de8assets com filhos reais offline; check:documentation e check aprovados; build:prod isolado aprovado; cabeçalhos preservados por build:ts.
+pendencias=Incorporação ao ramo padrão e execução remota do workflow. Push automático de reparos aguarda autorização específica.
 
 FT-111|nome=Integração e validação da experiência de doações|escopo=tecnico|status=registrada_bloqueada_por_dependencia|autorizacao=humana
 objetivo=Validar JSON→UI, QR, payloads, temas, responsividade, teclado, retorno PayPal, assets, workflow e build.

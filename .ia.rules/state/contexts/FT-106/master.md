@@ -285,3 +285,7 @@ Handoff P4D: job3e3880c5-cc42-4337-82e9-f46d424b6693 RUNNING/R8Vv1, mesma conver
 3e3880c5 recebido uma vez/COMPLETED determinístico: cinco exit0. Result.json confirma4casos320/1366×dark/light,20cópias por teclado com gravador browser,20PNGs e20rasters decodificados ao JSON, zero pageerrors. Gateoficialdesktop strict e TSraiz/print passaram; capturasQRmobileescuro/desktopclaro e composição desktopclara examinadas. Q8S10 registrado/revisão1. Gitdeterminístico ahead31/sujidadeherdada, sem alteraçãofuncional pelo teste ou commitWorker. FT108 concluída tecnicamente pela APIoficialconclude; histórico/índices gerados, aceitehumano pendente. TODOraiz continua⏳,poisfrenteinclui109–111. FT109 inicia somentelevantamento; FT110 dependência107 desobstruída/registrada. Matrizglobal/prechain/buildprod/retorno/workflow seguem109–111,semalegarpublicação. Docs/README/capturareal atualizados. PróximoFT109 inventário mínimo da home e especialização do hero; semduplicação da home nem nova arte antes de contrato/skill.
 
 FT109: fechamento técnico registrado pelo state-manager oficial; evidências, limites e próximos passos em ../FT-109/fechamento.md.
+
+## FT-110 — implementação local validada
+
+CLI, inspeção, fallback e publicação local implementados. Workflow mensal/manual com permissão de leitura e recibos. Check e build produtivo isolado aprovados. Integração e execução remotas pendentes. Persistência automática de reparos por push aguarda autorização específica. Retomada e evidências em [FT-110](../FT-110/retomada.md).
