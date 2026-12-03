@@ -25,3 +25,7 @@ Orientação25–30 aceita pelo supervisor/Q8S10 no job6301c7b8; commit funciona
 ## Trace-U8B — dois vínculos registrados
 
 Orientação31/32 aceita pelo supervisor/Q8S10 no jobb59a6faa; commit funcional dd21428697dcee9203a26cf5733a495bd8f7a06c. APIs oficiais registraram os dois vínculos com mapa isolado e merge preservador. Restam9 cláusulas sem mapa; pendências antigas preservadas. Revisão U8B e commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
+
+## Trace-U9C — três vínculos de namespace registrados
+
+Configuração36 comprovada pela coleta5890acd1/Q8S10 e consumo pelo plugin; commit causal ce055c5282a115b7b1c6172c6de22d8581961eac. Orientação37/38 aceita no job1e5c3e19/Q8S10, commit funcional 40a1eabc5cc684ba0cac18b48f5ebff27d1b8bb9. APIs oficiais registraram os vínculos em mapas isolados por commit e merge preservador. Restam6 cláusulas sem mapa; pendências globais antigas preservadas. Revisão U9C/commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.

@@ -8283,6 +8283,45 @@
       "sentenceSha256": "5dbefcf06821468bab006ed9486a6742a9923782cc943af357b4bd743010d86d",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "_config.yml"
+      ],
+      "commit": "ce055c5282a115b7b1c6172c6de22d8581961eac",
+      "ft": "FT-117",
+      "id": "a32d7ccbde12609f56b375df",
+      "line": 36,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "04906b1800e16c5a37b1a88e6615f3c06c4dd597fed63e37ff06584819b6e47a",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md"
+      ],
+      "commit": "40a1eabc5cc684ba0cac18b48f5ebff27d1b8bb9",
+      "ft": "FT-117",
+      "id": "01144a9fdd09cd1d872de5eb",
+      "line": 37,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "06fd36968cb16d9d5a7ea185fbc2b86b7ff739931c9c8f2902fa36f457db0aaf",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md"
+      ],
+      "commit": "40a1eabc5cc684ba0cac18b48f5ebff27d1b8bb9",
+      "ft": "FT-117",
+      "id": "de7f389ef29d1f7f3086965d",
+      "line": 38,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "882b07fa3ddf13db25dc9b11d4fd0d12400a45d73f19bbbc0c395450f7b54977",
+      "state": "synchronized",
+      "syncCommit": ""
     }
   ]
 }

@@ -33,9 +33,9 @@ Dependências: [Namespaces editoriais](./namespaces-editoriais.md), [Citações]
 
 ## Namespace e roteamento
 
-- Aplicam-se integralmente os [Namespaces editoriais](./namespaces-editoriais.md). A configuração vigente DEVE declarar `bate-papo:` como topo lógico, `Bate-papo:` como prefixo de título e `bate-papo-` como prefixo físico portável.
-- Quando uma única obra-base principal iniciar ou estruturar inequivocamente o estudo, o conteúdo DEVE declarar um único subnamespace normalizado dessa obra. Obra apenas citada, quantidade de referências ou tema incidental NÃO DEVEM criar subnamespace concorrente.
-- Ao concluir transformação para Markdown, arquivo e diretório DEVEM ser renomeados conforme namespace, subnamespace e título efetivo; nome temporário não prevalece sobre o contrato físico.
+- Aplicam-se integralmente os [Namespaces editoriais](./namespaces-editoriais.md). A configuração vigente DEVE declarar `bate-papo:` como topo lógico, `Bate-papo:` como prefixo de título e `bate-papo-` como prefixo físico portável. [1961eac]
+- Quando uma única obra-base principal iniciar ou estruturar inequivocamente o estudo, o conteúdo DEVE declarar um único subnamespace normalizado dessa obra. Obra apenas citada, quantidade de referências ou tema incidental NÃO DEVEM criar subnamespace concorrente. [d1b8bb9]
+- Ao concluir transformação para Markdown, arquivo e diretório DEVEM ser renomeados conforme namespace, subnamespace e título efetivo; nome temporário não prevalece sobre o contrato físico. [d1b8bb9]
 
 ## Validação
 
