@@ -306,3 +306,24 @@ console.log('DONATIONS_DOCUMENTED_APIS_EXAMPLE_OK');
 
 - FT-108: página `/doe` implementada e tecnicamente validada; aceite humano pendente.
 - FT-110: workflow mensal de verificação de assets.
+
+## Manutenção mensal dos assets
+
+A FT-110 fornece o [workflow mensal](../.github/workflows/donations-assets.yml) e o [CLI de manutenção](../scripts/donations-assets-maintenance-cli.cts). O contrato dos assets está no [RCF de doações](../RCFs/doacoes.md).
+
+O workflow tem agendamento para o dia 1 às 06h17 UTC e execução manual pelo GitHub Actions. Ele executa somente no ramo padrão, com permissão de leitura do repositório. Relatórios e candidatos ficam no artefato identificado pela execução e tentativa, com retenção de 14 dias. A manutenção ocorre no checkout efêmero do runner. O agendamento fica disponível após incorporação ao ramo padrão. A persistência automática de reparos por commit e push aguarda autorização específica.
+
+Para executar localmente, abra um terminal na raiz do repositório, com Node.js 22 ou superior e Git disponíveis.
+
+```sh
+node scripts/donations-assets-maintenance-cli.cjs --help
+node scripts/donations-assets-maintenance-cli.cjs "$PWD"
+```
+
+A segunda chamada consulta as fontes HTTPS canônicas e pode restaurar arquivos locais cujos bytes diferem do hash fixado no catálogo. Cada asset usa no máximo uma tentativa por fonte, primeiro a origem principal e depois jsDelivr. A inspeção verifica identidade, MIME, assinatura, integridade e estabilidade do manifesto antes de liberar os bytes. O catálogo permanece a fonte do hash esperado.
+
+O CLI emite JSON com schema `donation-assets-maintenance/v1`. O código de saída 0 indica conclusão completa, 1 indica esgotamento ou bloqueio e 2 indica argumentos inválidos. Quando o catálogo pode ser processado, o relatório inclui resultado, tentativas e publicação de cada asset. Uma falha fatal produz resultado bloqueado com código sanitizado.
+
+Bytes idênticos retornam `unchanged` e preservam a data de modificação. A substituição usa lock exclusivo e arquivo temporário no mesmo diretório, com sincronização antes do rename. Um lock existente bloqueia a escrita e permanece para diagnóstico após interrupção. A durabilidade diante de queda de energia continua sem comprovação pelos testes locais.
+
+O fluxo mensal vigente preserva os recibos também quando o CLI falha. O asset anterior permanece publicado após falha da fonte. Alteração do manifesto interrompe as operações seguintes. Mudanças no catálogo e nos hashes esperados dependem de revisão própria.
