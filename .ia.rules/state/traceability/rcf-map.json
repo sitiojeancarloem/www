@@ -8257,6 +8257,32 @@
       "sentenceSha256": "99bf881c8e341268766c8410affd7ab5cb8dd15a7c002b1e6be254651a583aec",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md"
+      ],
+      "commit": "dd21428697dcee9203a26cf5733a495bd8f7a06c",
+      "ft": "FT-117",
+      "id": "e4cddaff5b034f5bcdef0d1e",
+      "line": 31,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "d418de7387d7aa926b751c2b3f7a00049e9fb05b6e392a65146a66aeef6aa43f",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md"
+      ],
+      "commit": "dd21428697dcee9203a26cf5733a495bd8f7a06c",
+      "ft": "FT-117",
+      "id": "8e4cb8150faa764d5d88e027",
+      "line": 32,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "5dbefcf06821468bab006ed9486a6742a9923782cc943af357b4bd743010d86d",
+      "state": "synchronized",
+      "syncCommit": ""
     }
   ]
 }

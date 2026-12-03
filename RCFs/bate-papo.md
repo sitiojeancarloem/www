@@ -28,8 +28,8 @@ Dependências: [Namespaces editoriais](./namespaces-editoriais.md), [Citações]
 - Todas as citações e referências preexistentes devem ser preservadas integralmente. A vedação a menções processuais não autoriza abreviar, parafrasear, deslocar ou suprimir conteúdo já integrante de citação ou referência; eventual menção dessa natureza dentro de referência preservada constitui a exceção estritamente necessária. [871093f]
 - Quando a fonte disponível conservar apenas um excerto, a edição deve identificá-lo como parcial e nunca completar por memória, hipótese ou texto não documentado. [871093f]
 - Quando participante fizer referência inequívoca a fonte ou citação omitida, cortada ou não localizada, a recomposição integral prevista acima é obrigatória, identificada como intervenção editorial rastreável e sem expansão livre do argumento. [871093f]
-- Referências devem obedecer integralmente ao `RCF-JCEM-FOOTNOTES-001`; sistema numérico manual ou paralelo é proibido.
-- Títulos, subtítulos, atribuições, blockquotes, subcitações, intervenções editoriais e separação entre original e complemento DEVEM usar os contratos comuns, sem ornamentação por preferência estética.
+- Referências devem obedecer integralmente ao `RCF-JCEM-FOOTNOTES-001`; sistema numérico manual ou paralelo é proibido. [8f7a06c]
+- Títulos, subtítulos, atribuições, blockquotes, subcitações, intervenções editoriais e separação entre original e complemento DEVEM usar os contratos comuns, sem ornamentação por preferência estética. [8f7a06c]
 
 ## Namespace e roteamento
 
