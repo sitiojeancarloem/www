@@ -289,3 +289,7 @@ FT109: fechamento técnico registrado pelo state-manager oficial; evidências, l
 ## FT-110 — implementação local validada
 
 CLI, inspeção, fallback e publicação local implementados. Workflow mensal/manual com permissão de leitura e recibos. Check e build produtivo isolado aprovados. Integração e execução remotas pendentes. Persistência automática de reparos por push aguarda autorização específica. Retomada e evidências em [FT-110](../FT-110/retomada.md).
+
+## FT-111 — integração local validada, remota pendente
+
+Paginação corrigida em1631dea2d0; build, controle negativo e matriz local registrados em [retomada FT-111](../FT-111/retomada.md). FT ativa, com incorporação/execução remotas e aceite humano pendentes. Q8S251ea359 pendente por recibo indisponível; U8 falhou por capacidade contextual e teve Q8S8 registrado. U8A usa sequência documental determinística, sem repetir exploração ou provas.
