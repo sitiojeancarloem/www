@@ -57,3 +57,73 @@ export async function prepareDonationAssetPublication(root: string, assetId: str
   const existingSha256: string | null = existing === null ? null : createHash('sha256').update(existing).digest('hex');
   return Object.freeze({ asset, targetPath, bytes, manifestSha256, existingSha256, unchanged });
 }
+
+export async function publishDonationAsset(root: string, assetId: string, candidate: Uint8Array, expectedManifestSha256: string) {
+  const first = await prepareDonationAssetPublication(root, assetId, candidate, expectedManifestSha256);
+  const receipt = (status: 'unchanged' | 'published') => ({ status, path: first.asset.path, sha256: first.asset.sha256 });
+  if (first.unchanged) return receipt('unchanged');
+  const boundary = resolveRepositoryBoundary(root);
+  const directory = path.dirname(first.targetPath);
+  const guard = (name: string): string => {
+    const checked: string = assertRepositoryTarget(boundary, name);
+    if (path.dirname(checked) !== directory || path.relative(directory, fs.realpathSync(directory)) !== '') {
+      throw new Error('Diretório de publicação mudou.');
+    }
+    return checked;
+  };
+  const lock = guard(first.targetPath + '.donations.lock');
+  const lockFd: number = fs.openSync(lock, 'wx', 0o600);
+  let temporary: string | undefined;
+  let temporaryOwner: { dev: bigint; ino: bigint } | undefined;
+  try {
+    const current = await prepareDonationAssetPublication(root, assetId, first.bytes, expectedManifestSha256);
+    if (current.targetPath !== first.targetPath) throw new Error('Destino de publicação mudou.');
+    if (current.unchanged) return receipt('unchanged');
+    if (current.existingSha256 !== first.existingSha256) throw new Error('Conteúdo do destino mudou.');
+    const nonce: string = require('node:crypto').randomBytes(16).toString('hex');
+    const staging = guard(first.targetPath + '.' + nonce + '.tmp');
+    const fd: number = fs.openSync(staging, 'wx', 0o644);
+    temporary = staging;
+    try {
+      temporaryOwner = fs.fstatSync(fd, { bigint: true });
+      fs.writeFileSync(fd, current.bytes);
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    const staged = readBoundedDonationAssetFile(boundary.root, guard(staging), settings.maxBytes);
+    if (createHash('sha256').update(staged).digest('hex') !== current.asset.sha256) throw new Error('Temporário de publicação inválido.');
+    const previous = fs.lstatSync(guard(first.targetPath), { bigint: true, throwIfNoEntry: false });
+    if (previous === undefined) {
+      if (current.existingSha256 !== null) throw new Error('Destino de publicação desapareceu.');
+    } else {
+      if (!previous.isFile() || previous.nlink !== 1n || path.relative(first.targetPath, fs.realpathSync(first.targetPath)) !== '') {
+        throw new Error('Destino de publicação inválido.');
+      }
+      const existing = readBoundedDonationAssetFile(boundary.root, current.asset.path.slice(1), settings.maxBytes);
+      if (createHash('sha256').update(existing).digest('hex') !== current.existingSha256) throw new Error('Conteúdo do destino mudou.');
+    }
+    assertDonationManifestUnchanged(boundary.root, current.manifestSha256);
+    fs.renameSync(guard(staging), guard(first.targetPath));
+    temporary = undefined;
+    return receipt('published');
+  } finally {
+    try {
+      if (temporary !== undefined) {
+        const stat = fs.lstatSync(guard(temporary), { bigint: true, throwIfNoEntry: false });
+        if (stat !== undefined) {
+          if (!temporaryOwner || !stat.isFile() || stat.dev !== temporaryOwner.dev || stat.ino !== temporaryOwner.ino) {
+            throw new Error('Temporário mudou antes da limpeza.');
+          }
+          fs.unlinkSync(temporary);
+        }
+      }
+    } finally {
+      const owner = fs.fstatSync(lockFd, { bigint: true });
+      fs.closeSync(lockFd);
+      const stat = fs.lstatSync(guard(lock), { bigint: true });
+      if (!stat.isFile() || stat.dev !== owner.dev || stat.ino !== owner.ino) throw new Error('Lock de publicação mudou.');
+      fs.unlinkSync(lock);
+    }
+  }
+}
