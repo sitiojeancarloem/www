@@ -13,7 +13,7 @@
   },
   "scripts": {
     "check:ts": "tsc --noEmit && tsc -p src/jcem-print-ieee/tsconfig.json --noEmit && tsc -p scripts/visual/tsconfig.json --noEmit",
-    "build:ts": "tsc && node scripts/inject-code-headers.mjs assets/jcem/js/site.js",
+    "build:ts": "tsc && node scripts/inject-code-headers.mjs assets/jcem/js/site.js assets/jcem/js/donations-asset-attempt-verification.js assets/jcem/js/donations-asset-candidate.js assets/jcem/js/donations-asset-fetch.js assets/jcem/js/donations-asset-response.js assets/jcem/js/donations-asset-sources.js",
     "build:print": "node scripts/analyze-print-full-width.mjs && tsc -p src/jcem-print-ieee/tsconfig.json && node scripts/build-print-ieee.mjs",
     "check:html": "bundle exec ruby scripts/test_html_compactor.rb",
     "check:footnotes": "bundle exec ruby scripts/test_footnotes.rb",
