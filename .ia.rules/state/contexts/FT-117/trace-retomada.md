@@ -17,3 +17,7 @@ Orientação17/18/19/23 aceita pelo supervisor/Q8S10 em ae12e764; commit funcion
 ## Trace-U6B — três vínculos registrados
 
 Orientação20/21/22 aceita pelo supervisor/Q8S10 em4e488e50; commit funcional a1f33e355415147f22a10fb334a1f1c0404e2a80. APIs oficiais prepare/finalize registraram três vínculos em mapa isolado e merge preservador. Restam17 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U6B e commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
+
+## Trace-U7B — seis vínculos registrados
+
+Orientação25–30 aceita pelo supervisor/Q8S10 no job6301c7b8; commit funcional 090f9b421ebab00daf062c1070d1bddb8871093f. APIs oficiais prepare/finalize registraram seis vínculos em mapa isolado e merge preservador. Restam11 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U7B e commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
