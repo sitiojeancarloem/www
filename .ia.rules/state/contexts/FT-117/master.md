@@ -18,3 +18,7 @@ Este registro inicial não implementa norma nem código e não constitui aprova�
 ## Trace-U5B — checkpoint de rastreabilidade
 
 Cláusula14 vinculada à Skill pelo commit503bd78088; mapa em af20846576. Restam24 cláusulas sem mapa. U5/Q8S2 e U5A/Q8S3 rejeitados por evidência circular/troca de cláusulas. Orientação local17/18/19/23 recebeu delta explícito, preservando a base; validador oficial aprovado, aceite do delta e vínculo causal ainda pendentes. Retomada em [trace-retomada.md](trace-retomada.md). Gate global não executado; FT117 e norma Uber continuam pendentes.
+
+## Trace-U5C — quatro vínculos registrados
+
+Orientação17/18/19/23 aceita pelo supervisor/Q8S10 em ae12e764; commit funcional f72c801698 e checkpoint9f62d69dc1. APIs oficiais prepare/finalize registraram os quatro vínculos em mapa isolado e merge preservador. Restam20 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U5C e commit seletivo ainda pendentes; gate global não executado. FT117/norma Uber permanecem abertas.

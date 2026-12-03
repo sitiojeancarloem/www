@@ -9,3 +9,7 @@ U5/c7676869 recebeuQ8S2: citou requisitos como prova dos próprios requisitos. U
 U5B aplica delta exato na Skill local para as cláusulas17/18/19/23, preservando texto anterior, núcleo gerenciado, RCF, mapa e índice. Validador oficial quick_validate.py aprovado com PyYAML isolado em tmp/FT-117/trace-U4D/python-deps. Delta funcional ainda exige revisão proporcional do supervisor, commit isolado e vínculo causal oficial posterior; sem mapa novo nesta unidade.
 
 Próximo passo: revisar/registrar Q8S U5B; versionar somente delta desta unidade sem absorver alterações herdadas. Depois vincular17/18/19/23 ao commit se a cobertura integral for aceita. O contador24 permanece até esse vínculo. Gate global e continuação normativa Uber pendentes; não inferir autorização das FTs118–120, aceite humano ou árvore Git limpa. Estado terminal anterior: dev ahead20, com alterações herdadas. Compactação nativa indisponível; checkpoint não a substitui.
+
+## Trace-U5C — quatro vínculos registrados
+
+Orientação17/18/19/23 aceita pelo supervisor/Q8S10 em ae12e764; commit funcional f72c801698 e checkpoint9f62d69dc1. APIs oficiais prepare/finalize registraram os quatro vínculos em mapa isolado e merge preservador. Restam20 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U5C e commit seletivo ainda pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
