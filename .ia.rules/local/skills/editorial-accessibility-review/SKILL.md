@@ -25,6 +25,8 @@ Explique o tema e seu desenvolvimento argumentativo, preservando integralmente i
 
 Organize a síntese conversacional por temas e argumentos, sem produzir transcrição, ata ou reconstrução cronológica. Preserve a ordem cronológica dos fatos quando material à compreensão, conforme `RCFs/bate-papo.md`.
 
+Na síntese, omita referências a áudio, software ou processo de transcrição e posições temporais, salvo quando estritamente indispensáveis à compreensão de ponto material; preserve citações e referências preexistentes conforme a exceção documental do RCF. Identifique participantes por nomes fictícios ou identificadores funcionais, respeitando indicação humana inequívoca em contrário ou identificador já definido que deva prevalecer. Para quem conduza ou norteie predominantemente a discussão, use identificação funcional em vez do nome real; não atribua título ou autoridade sem demonstração. Não trate silêncio como concordância. Mencione consenso, aceitação, rejeição, aprovação, conclusão ou ausência de conclusão do grupo apenas quando explícitos na fonte e materiais ao tema; não repita ressalvas já cobertas pelo aviso editorial.
+
 No texto autoral, preserve vocabulário, sintaxe, pontuação, cadência, intensidade, oralidade, formalidade, construção idiomática, intenção e personalidade. Clareza é obtida dentro dessa voz, não por homogeneização.
 
 ## Rigor acessível
