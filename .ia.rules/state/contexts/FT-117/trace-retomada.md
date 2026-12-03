@@ -13,3 +13,7 @@ Próximo passo: revisar/registrar Q8S U5B; versionar somente delta desta unidade
 ## Trace-U5C — quatro vínculos registrados
 
 Orientação17/18/19/23 aceita pelo supervisor/Q8S10 em ae12e764; commit funcional f72c801698 e checkpoint9f62d69dc1. APIs oficiais prepare/finalize registraram os quatro vínculos em mapa isolado e merge preservador. Restam20 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U5C e commit seletivo ainda pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
+
+## Trace-U6B — três vínculos registrados
+
+Orientação20/21/22 aceita pelo supervisor/Q8S10 em4e488e50; commit funcional a1f33e355415147f22a10fb334a1f1c0404e2a80. APIs oficiais prepare/finalize registraram três vínculos em mapa isolado e merge preservador. Restam17 cláusulas sem mapa; pendências globais antigas preservadas. Revisão do resultado U6B e commit seletivo pendentes; gate global não executado. FT117/norma Uber permanecem abertas.
