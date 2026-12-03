@@ -35,6 +35,8 @@ Aplique `RCFs/citacoes.md` e `RCFs/referencias-e-footnotes.md`. Na primeira ocor
 
 Quando a fala ou transcrição cortar, entrecortar, corromper ou omitir parte do trecho, localize fonte confiável, recomponha a íntegra material e identifique a intervenção editorial e sua fonte. Faça o mesmo diante de referência inequívoca do participante a fonte ou citação omitida, cortada ou não localizada. Não amplie o argumento além da passagem efetivamente indicada. Se a fonte disponível conservar apenas um excerto, declare-o parcial; não complete por memória, hipótese ou texto não documentado. Sem localização segura da passagem exata, registre a pendência explicitamente e bloqueie a publicação até resolvê-la, sem preenchimento conjectural.
 
+Use integralmente o contrato `RCF-JCEM-FOOTNOTES-001` de `RCFs/referencias-e-footnotes.md`; não crie numeração manual nem sistema paralelo para referências. Antes da entrega, confronte títulos, subtítulos, atribuições, blockquotes, subcitações, intervenções editoriais e a separação entre original e complemento com os contratos comuns aplicáveis. Não introduza ornamentação por preferência estética.
+
 ## Rigor acessível
 
 Prefira a formulação mais simples que mantenha exatamente força, nuance e precisão. Reduza período excessivo, subordinação acumulada, múltipla negação, abstração encadeada e referência ambígua apenas quando não houver perda material.
