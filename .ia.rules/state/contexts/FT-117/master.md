@@ -44,3 +44,9 @@ Configuração36 comprovada pela coleta5890acd1/Q8S10 e consumo pelo plugin; com
 Job67b548ca: prepare/merge/verify aprovados, seis validações42–47 registradas pending, sem aceite fictício. Q8S10 após revisão de recibos íntegros; commit parcial7e486997d452422bbe8bf180ef10867620c08231. Bate-papo:0 cláusulas sem mapa e9 pendências materiais;62 pendências globais, incluindo56 antigas preservadas. O gate agent:rcf falhou em RCFs/citacoes.md:53; checkpoint de sucesso não executado. Levantamento determinístico posterior identificou27 lacunas em citacoes(1),operacao-da-ia(18),referencias-e-footnotes(8), preservado em cache/FT-117/trace-U10C/gap-plan.json. Nenhum gate global aprovado.
 
 Próximo: conferir causalidade da cláusula de thematic-rail; reconciliar os outros dois grupos por unidades delimitadas. Não repetir prepare/merge de bate-papo. A futura leitura do gate deve aceitar envelope JSONL e exigir payload code=RCF_OK; saída0 não comprova aceite semântico. Depois retomar norma Uber pela fonte preservada. FT116/117 e validações materiais permanecem abertas.
+
+## Trace-U11C — vínculo preservado e guarda do staging corrigida
+
+U11B aplicou prepare/finalize/merge e restaurou o RCF byte a byte; verify parou na comparação física do índice, antes do checkpoint. Revisão confirmou staging vazio e HEAD inalterado, Q8S10. Entrada causal de citacoes:53 preservada no commit 0b5599d659c4171fe3c5d8e214f158618ad9868a. Nova verificação compara conteúdo/flags do staging e fixa HEAD, sem depender dos bytes físicos de .git/index. Não repete prepare/finalize/merge.
+
+Cláusula thematic-rail vinculada ao commit0e492a822aa3f24f41ce6ca7caf458887b182de6. Permanecem26 lacunas conhecidas em operacao-da-ia(18) e referencias-e-footnotes(8);62 pendências globais preservadas. Gate e testes não reexecutados, sem aprovação global. Revisão U11C/commit do checkpoint pendentes. Cache canônico: .ia.rules/cache/FT-117/trace-U11C/.
