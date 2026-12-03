@@ -63,3 +63,25 @@ export function readDonationAttemptReport(root: string, attemptId: string): unkn
 export function readDonationAttemptCandidate(root: string, attemptId: string): Uint8Array | null {
   return readAttemptFile(root, attemptId, 'candidate.bin');
 }
+
+export async function inspectDonationAssetAttempt(
+  root: string,
+  prepared: import('./donations-asset-process.cjs').PreparedDonationAssetProcess
+) {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  if (!path.isAbsolute(root) || path.relative(fs.realpathSync(root), fs.realpathSync(path.join(__dirname, '..'))) !== '') {
+    throw new Error('Raiz da tentativa divergente.');
+  }
+  const { asset, attemptId, sourceId, manifestSha256 } = prepared;
+  assertDonationManifestUnchanged(root, manifestSha256);
+  const report = readDonationAttemptReport(root, attemptId);
+  const bytes = readDonationAttemptCandidate(root, attemptId);
+  const verifierPath: string = '../assets/jcem/js/donations-asset-attempt-verification.js';
+  const { verifyDonationAssetAttempt } = await import(verifierPath) as typeof import('../assets/jcem/ts/donations-asset-attempt-verification.js', { with: { 'resolution-mode': 'import' } });
+  const assessment = await verifyDonationAssetAttempt(asset, sourceId, attemptId, report, bytes, settings.maxBytes);
+  assertDonationManifestUnchanged(root, manifestSha256);
+  if (assessment.kind !== 'verified') return assessment;
+  if (bytes === null) throw new Error('Tentativa verificada sem candidato.');
+  return { kind: 'verified' as const, bytes };
+}
