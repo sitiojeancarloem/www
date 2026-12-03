@@ -8075,6 +8075,19 @@
       "sentenceSha256": "ea161ba218c9b1cceab8aaf1c86ad708e05f8dd546b77ba2b6952cf6c93a635f",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md"
+      ],
+      "commit": "503bd780880f3e255b6c1ded0883e55944786aba",
+      "ft": "FT-117",
+      "id": "69d5d41a6ebafd4b6bd02961",
+      "line": 14,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "6e472753ff72055e6e11a6cc93a5e38edf232e4e32960c75991c3e043691506d",
+      "state": "synchronized",
+      "syncCommit": ""
     }
   ]
 }
