@@ -29,6 +29,12 @@ Na síntese, omita referências a áudio, software ou processo de transcrição 
 
 No texto autoral, preserve vocabulário, sintaxe, pontuação, cadência, intensidade, oralidade, formalidade, construção idiomática, intenção e personalidade. Clareza é obtida dentro dessa voz, não por homogeneização.
 
+## Citações na síntese conversacional
+
+Aplique `RCFs/citacoes.md` e `RCFs/referencias-e-footnotes.md`. Na primeira ocorrência explícita de citação textual ou referência inequívoca da conversa, apresente integralmente o trecho citado com referência nomeada `[^id]`. Título, bibliografia isolada, resumo ou paráfrase não substituem esse trecho. Preserve integralmente citações e referências preexistentes, sem abreviar, parafrasear, deslocar ou suprimir seu conteúdo para eliminar menções processuais; menções desse tipo dentro de referência preservada seguem a exceção documental.
+
+Quando a fala ou transcrição cortar, entrecortar, corromper ou omitir parte do trecho, localize fonte confiável, recomponha a íntegra material e identifique a intervenção editorial e sua fonte. Faça o mesmo diante de referência inequívoca do participante a fonte ou citação omitida, cortada ou não localizada. Não amplie o argumento além da passagem efetivamente indicada. Se a fonte disponível conservar apenas um excerto, declare-o parcial; não complete por memória, hipótese ou texto não documentado. Sem localização segura da passagem exata, registre a pendência explicitamente e bloqueie a publicação até resolvê-la, sem preenchimento conjectural.
+
 ## Rigor acessível
 
 Prefira a formulação mais simples que mantenha exatamente força, nuance e precisão. Reduza período excessivo, subordinação acumulada, múltipla negação, abstração encadeada e referência ambígua apenas quando não houver perda material.
