@@ -11,12 +11,12 @@ Escopo: notas de rodapé, referências e bibliografia renderizadas por Jekyll/Kr
 - O identificador da nota nunca define a numeração exibida ao leitor.
 - A numeração exibida é automática e determinada exclusivamente pela ordem da primeira ocorrência da chamada no documento.
 - Reutilizações posteriores da mesma referência mantêm exatamente o mesmo número da primeira ocorrência.
-- O marcador `[^*]` representa referência descartável e deve ser convertido antes do processamento Markdown principal para um identificador alfanumérico único.
+- O marcador `[^*]` representa referência descartável e deve ser convertido antes do processamento Markdown principal para um identificador alfanumérico único. [PENDENTE-CODIGO]
 - Definições descartáveis `[^*]:` são pareadas com chamadas descartáveis pela ordem de ocorrência.
-- A lista final de definições deve aparecer em ordem numérica crescente, sem alterar as chamadas existentes no texto.
-- Referências reutilizadas devem usar o padrão visual da Wikipédia: identificadores alfabéticos `a`, `b`, `c`, ... apontando para cada ocorrência da chamada no documento.
-- O modelo de múltiplas setas de retorno não deve ser exibido ao leitor.
-- Em impressão, as seções `Referências` e `Bibliografia` devem permanecer semanticamente expandidas com atributo `open` ativo.
+- A lista final de definições deve aparecer em ordem numérica crescente, sem alterar as chamadas existentes no texto. [PENDENTE-CODIGO]
+- Referências reutilizadas devem usar o padrão visual da Wikipédia: identificadores alfabéticos `a`, `b`, `c`, ... apontando para cada ocorrência da chamada no documento. [PENDENTE-CODIGO]
+- O modelo de múltiplas setas de retorno não deve ser exibido ao leitor. [PENDENTE-CODIGO]
+- Em impressão, as seções `Referências` e `Bibliografia` devem permanecer semanticamente expandidas com atributo `open` ativo. [PENDENTE-CODIGO]
 - Toda chamada ordinária renderizada DEVE possuir no próprio DOM a gramática textual `<sup>[N]</sup>`, com identificador numérico automático preservado; colchetes NÃO PODEM depender de pseudo-elemento, chamada sem colchetes é proibida e ocorrências contíguas DEVEM permanecer semanticamente distintas como `[4][5][6]`. [PENDENTE-CODIGO]
 - A chamada de footnote já renderizada é uma referência semântica final: preparação, lista de URLs ou transformação de impressão NÃO DEVE reprocessá-la, renumerá-la, duplicá-la nem inserir outro `<sup>` em seu interior; número, ordem, `href`, `id`, destino e backlinks DEVEM permanecer em correspondência 1:1. [PENDENTE-CODIGO]
 - Em tela e impressão, a caixa de um `<sup>` editorial NÃO DEVE alterar o ritmo vertical do bloco textual; o sobrescrito DEVE permanecer legível, elevado e sem clipping ou colisão, enquanto a altura de linha continua determinada pelo bloco, inclusive em chamadas isoladas, consecutivas e usos semânticos não ligados a footnotes. [PENDENTE-CODIGO]
@@ -32,6 +32,6 @@ Escopo: notas de rodapé, referências e bibliografia renderizadas por Jekyll/Kr
 
 ## Validação
 
-- `npm run check` deve incluir regressão específica para `[^*]`, pareamento de definições, preservação de blocos de código e comportamento Kramdown com referências reutilizadas.
-- `npm run build:prod` deve confirmar integração Jekyll completa.
-- Alterações visíveis em footnotes devem ser validadas em página renderizada com post que possua reutilização de nota.
+- `npm run check` deve incluir regressão específica para `[^*]`, pareamento de definições, preservação de blocos de código e comportamento Kramdown com referências reutilizadas. [PENDENTE-CODIGO]
+- `npm run build:prod` deve confirmar integração Jekyll completa. [PENDENTE-CODIGO]
+- Alterações visíveis em footnotes devem ser validadas em página renderizada com post que possua reutilização de nota. [PENDENTE-CODIGO]
