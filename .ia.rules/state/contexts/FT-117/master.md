@@ -60,3 +60,8 @@ U12A registrou26 pendências, commit4f33e414; mapa formal sem lacunas e88 pendê
 ## Norma-U15 — condições comerciais literais 868–892
 
 U14 revisada/Q8S10 e versionada em9050b4ca51. Esta unidade incorpora somente868–892, conferidas no blob canônico, sem reformulação ou novas condições. Preserva o esclarecimento humano de50%do valor orçado, mínimoR$50 e ausência de fórmula adicional de abatimento diário. Minuta não vigente;893–972,evidências,materiais e revisão integral continuam pendentes. Gate segue bloqueado conforme gate-rcf-U13.md; nenhuma autorização de código.
+
+
+## norma-U16 — fonte literal 893–917
+
+U15 revisada/Q8S10 e versionada em7edc483f28. Esta unidade preserva os requisitos originais de PIX, WhatsApp e instrumento contratual. Não fornece dados bancários, telefone, cláusulas novas ou parecer jurídico. Minuta não vigente; revisão jurídica apropriada, evidências e demais validações permanecem pendentes. Gate segue bloqueado e código não autorizado. Fonte conferida contra blob canônico; trechos anteriores preservados. Restam918–972/evidências e revisão integral.

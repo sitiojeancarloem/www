@@ -3,7 +3,7 @@
 
 Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
 
-Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–892. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–917. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
 ## Escopo, experiência, elegibilidade e modelos
 
@@ -83,6 +83,34 @@ Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publi
   - Não presumir a base de cálculo dos 50% antecipados ou criar regras de compensação do valor mínimo que não tenham sido definidas. Caso essas questões não estejam esclarecidas nas informações do projeto, identificá-las como pendências antes de formalizar o cálculo e o contrato.
 
 
+## PIX, contato e exigências contratuais — fonte literal 893–917
+
+- **PIX: QR Code e cópia da chave**
+  - Reservar local visualmente apropriado para apresentação do QR Code de pagamento.
+  - O QR Code deverá ser funcional e corresponder aos dados reais de recebimento disponibilizados pelo projeto.
+  - Permitir que o usuário clique na área correspondente e copie o código/chave PIX para pagamento.
+  - Apresentar indicação visual clara da ação de copiar e feedback de sucesso ou falha, conforme os padrões existentes no projeto.
+  - Não inventar chave PIX, beneficiário ou dados bancários. Utilizar exclusivamente informações efetivamente fornecidas ou já configuradas no projeto; sinalizar sua ausência como pendência.
+
+- **Contato e contratação**
+  - Disponibilizar local apropriado para contato telefônico, exclusivamente pelo WhatsApp.
+  - O acesso deve abrir uma conversa no WhatsApp, sem oferecer ligação telefônica convencional como canal de atendimento.
+  - Exibir o contato de forma clara e acessível.
+  - Não inventar número de telefone. Localizar o contato comercial já configurado no projeto ou registrar sua ausência como pendência.
+
+- **Informações jurídicas, disclaimers e contrato**
+  - Incluir disclaimers jurídicos adequados às situações efetivamente envolvidas na contratação, sem excesso de texto, ambiguidades ou afirmações jurídicas infundadas.
+  - Considerar, entre outros pontos pertinentes, a natureza publicitária do serviço, as responsabilidades das partes, a autorização para afixação e utilização do material, a comprovação das corridas, a apuração dos valores, os pagamentos, o prazo contratado e eventuais limitações de responsabilidade.
+  - Não presumir vínculo, parceria, autorização ou endosso do Uber ou de qualquer outra plataforma de transporte. A utilização do nome Uber para identificar o contexto do serviço não deverá sugerir associação comercial ou institucional inexistente.
+  - Avaliar os aspectos jurídicos relativos à publicidade em veículos, ao uso de marcas, à proteção de dados e às responsabilidades envolvidas. Não apresentar parecer jurídico definitivo sem validação apropriada.
+  - Ao final da página, disponibilizar um contrato curto, claro, explícito, coeso e juridicamente adequado ao contexto brasileiro, com redação direta, sem rodeios, redundâncias ou disposições supérfluas.
+  - O contrato deverá ser suficientemente completo para identificar inequivocamente o objeto, as partes, a área escolhida, os preços, o prazo, a comprovação, as condições de pagamento e as obrigações e responsabilidades aplicáveis.
+  - Não sacrificar a precisão jurídica em nome da brevidade. Não inventar dados cadastrais, qualificações, multas, penalidades, foro, obrigações ou condições não definidas.
+  - Se o contrato ficar médio ou extenso, criar uma subpágina específica em `/anuncie/uber/contrato`, com link explícito, claro e inequívoco na página principal.
+  - A página principal deverá manter acesso fácil ao contrato e deixar claro quando sua leitura e aceitação forem necessárias à contratação.
+  - Identificar como pendentes quaisquer dados ou decisões indispensáveis à validade e à precisão do instrumento. Submeter a redação à revisão jurídica apropriada antes de considerá-la definitiva.
+
+
 ## Cobertura ainda pendente
 
-Trechos 893–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
+Trechos 918–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.

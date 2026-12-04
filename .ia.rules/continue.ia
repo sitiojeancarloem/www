@@ -287,7 +287,7 @@ objetivo=Consolidar requisitos completos, inspecionar fontes e estabelecer RCF v
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=
-pendencias=Rastreabilidade formal sem lacunas;88 pendências materiais (9 de bate-papo). Gate RCF_DEGRADED e convergência oficial pendentes; ver gate-rcf-U13.md. Minuta literal824–892 sem vigência; incorporar893–972/evidências e validar materiais. Respostas humanas preservadas:50%do orçamento,mínimoR$50,WhatsAppprovisório/configJSON; definitivo depois. Sem conclusão normativa ou autorização fictícia de código.
+pendencias=Rastreabilidade formal sem lacunas;88 pendências materiais (9 de bate-papo). Gate RCF_DEGRADED e convergência oficial pendentes; ver gate-rcf-U13.md. Minuta literal824–917 sem vigência; incorporar918–972/evidências e validar materiais. Respostas humanas preservadas:50%do orçamento,mínimoR$50,WhatsAppprovisório/configJSON; definitivo depois. Sem conclusão normativa ou autorização fictícia de código.
 
 FT-118|nome=Dados e arquivos da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=registrada_bloqueada_por_dependencia|autorizacao=pendente_pos_norma|criado_em=2026-11-16T18:32:22.235Z
 objetivo=Implementar dados reais, arquivos/modelos e integrações reutilizáveis de pagamento conforme norma concluída.
