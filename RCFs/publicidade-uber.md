@@ -1,0 +1,60 @@
+<!-- AI-PROCESSED -->
+# RCF-JCEM-PUBLICIDADE-UBER-001
+
+Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
+
+Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–867. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+
+## Escopo, experiência, elegibilidade e modelos
+
+Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publicidade em placas afixadas nos bancos de veículos utilizados em corridas por aplicativo
+- **Objetivo e integração visual**
+  - Criar uma página comercial completa, preservando a identidade visual, o tema, a estilização, os componentes e os padrões de UX/UI já utilizados no blog/site.
+  - A página deve ser bonita, elegante, profissional, atraente, responsiva e persuasiva, com informações bem organizadas, hierarquia visual clara, boa diagramação, iconização apropriada e leitura facilitada em dispositivos móveis e desktops.
+  - Comunicar claramente o funcionamento do serviço, as opções de publicidade, os preços, as condições de contratação, a comprovação das corridas, os pagamentos e os meios de contato.
+  - Não criar uma página genérica ou desconectada da identidade visual existente. Antes de implementar, inspecionar o projeto e reutilizar seus padrões e componentes quando apropriado.
+
+- **Política de anúncios aceitos e não aceitos**
+  - A página DEVE apresentar, de maneira explícita, clara e visualmente bem diagramada, os tipos de anúncios que NÃO são aceitos. Essa informação não pode ficar implícita, diluída em um disclaimer genérico ou disponível apenas no contrato.
+  - Incluir expressamente, entre os anúncios não aceitos, no mínimo:
+    - Anúncios de produtos, serviços ou atividades ilícitos;
+    - Horóscopos, cartomantes e similares;
+    - Bebidas alcoólicas;
+    - anuncios e venda de artigos espiritualistas, políticos e/ou religiosos.
+  - A relação deve ser apresentada de forma facilmente localizável e compreensível, com destaque visual adequado e sem linguagem ambígua. Não omitir, agrupar de modo a tornar irreconhecíveis ou substituir as categorias expressamente indicadas por uma formulação genérica.
+  - A expressão "entre eles" estabelece que a relação não precisa ser considerada exaustiva; contudo, NÃO inventar ou acrescentar outras categorias de proibição por suposição. Outras restrições somente poderão ser incluídas se já estiverem expressamente definidas em regras ou documentos do projeto, ou forem posteriormente aprovadas.
+
+- **Modelos de publicidade e arquivos para download**
+  - Utilizar como referência os arquivos disponíveis em `assets/data/anexos/anuncios/uber`.
+  - Inspecionar os arquivos existentes, identificando seus formatos, dimensões, características visuais e finalidade.
+  - Disponibilizar os dois modelos existentes para consulta e download, com links funcionais e especificações curtas e objetivas de cada modelo.
+  - A área publicitária disponível é de **18,3 × 5 cm**.
+  - O contratante poderá escolher entre:
+    - Ocupação de 100% da área;
+    - Ocupação de 60% da área.
+  - Preservar a proporção e as características dos modelos ao apresentar as duas opções. Não presumir a orientação ou a distribuição geométrica da ocupação de 60% sem verificar os arquivos e a definição visual correspondente.
+  - Os modelos DEVEM ser impressos em material adesivo, adequado à aplicação pretendida.
+
+
+## Impressão e materiais adesivos — fonte literal 852–867
+
+- **Orientações de impressão**
+  - Incluir orientações objetivas sobre impressão, dimensões, sangria, margem de segurança e legibilidade.
+  - Para impressão profissional direta, considerar a sangria de **3 mm**, conforme informado para serviços como Printi.com, verificando também as especificações particulares do fornecedor escolhido.
+  - Independentemente do método de impressão, recomendar margem de segurança de **5 mm em relação às sangrias**, para preservar a legibilidade e evitar problemas de corte. Não alterar essa orientação sem justificativa técnica.
+  - Recomendar impressão profissional para obter melhor qualidade, acabamento e previsibilidade, citando Printi.com e outras alternativas pertinentes apenas como exemplos.
+  - A recomendação NÃO DEVE possuir caráter propagandístico, publicitário ou de endosso a qualquer fornecedor.
+  - Não restringir o contratante à impressão profissional: apresentar também alternativas acessíveis de impressão doméstica ou em papelarias.
+
+- **Materiais adesivos compatíveis com impressão doméstica**
+  - Apresentar pelo menos **dois tipos de materiais/folhas adesivas** comumente encontrados e acessíveis em papelarias brasileiras, adequados às dimensões e à finalidade dos anúncios.
+  - Os materiais recomendados DEVEM ser compatíveis tanto com impressoras laser quanto com impressoras inkjet domésticas.
+  - Verificar essa compatibilidade nas especificações dos produtos ou fabricantes. Não presumir que todo papel adesivo seja compatível com ambas as tecnologias.
+  - Para cada opção, apresentar descrição curta, características relevantes, compatibilidade de impressão e orientações essenciais de utilização.
+  - Priorizar alternativas acessíveis, facilmente encontradas no mercado brasileiro, sem transformar a página em catálogo comercial ou promover marcas específicas.
+  - Não inventar modelos, fabricantes, características ou disponibilidade comercial.
+
+
+## Cobertura ainda pendente
+
+Trechos 868–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.

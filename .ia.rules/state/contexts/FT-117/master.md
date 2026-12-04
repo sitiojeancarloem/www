@@ -50,3 +50,8 @@ Próximo: conferir causalidade da cláusula de thematic-rail; reconciliar os out
 U11B aplicou prepare/finalize/merge e restaurou o RCF byte a byte; verify parou na comparação física do índice, antes do checkpoint. Revisão confirmou staging vazio e HEAD inalterado, Q8S10. Entrada causal de citacoes:53 preservada no commit 0b5599d659c4171fe3c5d8e214f158618ad9868a. Nova verificação compara conteúdo/flags do staging e fixa HEAD, sem depender dos bytes físicos de .git/index. Não repete prepare/finalize/merge.
 
 Cláusula thematic-rail vinculada ao commit0e492a822aa3f24f41ce6ca7caf458887b182de6. Permanecem26 lacunas conhecidas em operacao-da-ia(18) e referencias-e-footnotes(8);62 pendências globais preservadas. Gate e testes não reexecutados, sem aprovação global. Revisão U11C/commit do checkpoint pendentes. Cache canônico: .ia.rules/cache/FT-117/trace-U11C/.
+
+
+## Norma-U14 — fonte literal 852–867 e impedimento do gate
+
+U12A registrou26 pendências, commit4f33e414; mapa formal sem lacunas e88 pendências materiais. Diagnóstico oficial U13B revisado/Q8S10: releasev0.1.14-rc5 propõe somente package.json; nenhuma atualização aplicada e Git preservado. Detalhes: gate-rcf-U13.md. Aceite global permanece bloqueado. Esta unidade transpõe apenas852–867, verificadas contra o blob canônico, preservando824–851 e a minuta sem vigência. Pesquisa de materiais/fornecedores,868–972,evidências e revisão normativa continuam pendentes. Não há autorização de código.
