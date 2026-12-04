@@ -172,6 +172,10 @@ Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publi
   - Experiência responsiva, elegante, profissional e consistente com o restante do site.
 
 
+## Evidências dos modelos — U1/U2
+
+As prévias existentes declaram 11 × 5 cm e 18,3 × 5 cm, ambas a 300 dpi, em orientação horizontal. Fontes AI conferidas por hash e prévias revisadas; isso não certifica corte/sangria nem resolve ocupação parcial50%/60%. Dimensões declaradas, MediaBox e limites: [registro de evidências](../.ia.rules/state/contexts/FT-117/evidencias-modelos-U19.md). Não reutilizar PIX de doações como recebimento comercial por inferência.
+
 ## Cobertura ainda pendente
 
 Transposição literal das linhas 824–972 concluída; evidências e revisão integral ainda pendentes. A fonte contém divergência de ocupação parcial: 60% nos modelos/preços e 50% no aceite. Não harmonizar por inferência; definição pendente antes da publicação e validação final. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.

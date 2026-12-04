@@ -75,3 +75,8 @@ U16 revisada/Q8S10 e versionada em57e0644bd9. Esta unidade transpõe somente os 
 ## norma-U18 — fonte literal 943–972
 
 U17 revisada/Q8S10 e versionada em706ed8787a. Último trecho literal943–972 incorporado sem harmonizar a divergência de ocupação parcial: modelos/preços60%, aceite50%; definição pendente antes de publicação/validação final. Minuta não vigente; transposição não comprova evidências, implementação, revisão jurídica ou aceite. Gate bloqueado e código não autorizado. Fonte conferida contra blob canônico; trechos anteriores preservados. Transposição literal integral não aprova norma nem implementação; evidências e revisão integral pendentes.
+
+
+## Norma-U19 — evidências existentes U1/U2 incorporadas
+
+U18 revisada/Q8S10 e transposição literal824–972 versionada emce5e817f69. Reaproveitados inventário e renderização existentes; hashes AI atuais conferidos, sem re-renderização. Supervisor revisou visualmente duas prévias. Registro: evidencias-modelos-U19.md. Dimensões declaradas11×5 e18,3×5; nenhum aceite fictício de impressão ou ocupação contratada. Definição50%/60% solicitada ao humano e pendente; PIX de doação não autorizado para cobrança comercial. Materiais, geometria, revisão jurídica, gate, norma e código continuam pendentes.
