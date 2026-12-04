@@ -65,3 +65,8 @@ U14 revisada/Q8S10 e versionada em9050b4ca51. Esta unidade incorpora somente868�
 ## norma-U16 — fonte literal 893–917
 
 U15 revisada/Q8S10 e versionada em7edc483f28. Esta unidade preserva os requisitos originais de PIX, WhatsApp e instrumento contratual. Não fornece dados bancários, telefone, cláusulas novas ou parecer jurídico. Minuta não vigente; revisão jurídica apropriada, evidências e demais validações permanecem pendentes. Gate segue bloqueado e código não autorizado. Fonte conferida contra blob canônico; trechos anteriores preservados. Restam918–972/evidências e revisão integral.
+
+
+## norma-U17 — fonte literal 918–942
+
+U16 revisada/Q8S10 e versionada em57e0644bd9. Esta unidade transpõe somente os requisitos originais de organização visual, densidade informacional, responsividade, destaque comercial e chamadas para ação. Não implementa interface ou novos fluxos. Minuta não vigente; revisão integral, evidências, gate e autorização de código permanecem pendentes. Fonte conferida contra blob canônico; trechos anteriores preservados. Restam943–972/evidências e revisão integral.

@@ -3,7 +3,7 @@
 
 Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
 
-Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–917. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–942. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
 ## Escopo, experiência, elegibilidade e modelos
 
@@ -111,6 +111,34 @@ Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publi
   - Identificar como pendentes quaisquer dados ou decisões indispensáveis à validade e à precisão do instrumento. Submeter a redação à revisão jurídica apropriada antes de considerá-la definitiva.
 
 
+## UX, organização e apresentação comercial — fonte literal 918–942
+
+- **UX, organização e apresentação comercial**
+  - Estruturar a página em seções bem delimitadas, com progressão lógica e leitura escaneável.
+  - A página DEVE apresentar as informações com diagramação visual deliberada, clara, fluida e responsiva, facilitando a compreensão, a leitura e a localização rápida de cada informação por pessoas. Esse requisito se aplica à página como um todo, não apenas à sua adaptação técnica a diferentes tamanhos de tela.
+  - Priorizar **alta densidade informacional com baixo volume de texto**: comunicar o máximo de informação útil com o mínimo de conteúdo textual necessário, por meio de hierarquia visual, agrupamento lógico, títulos objetivos, rótulos, destaques, iconização e recursos de apresentação adequados ao conteúdo.
+  - Evitar prolixidade, parágrafos longos, repetição, explicações redundantes, excesso de elementos decorativos, blocos visualmente pesados e poluição visual. A página NÃO DEVE ser excessivamente textual nem exigir leitura extensa para que o visitante encontre preços, condições, restrições, modelos, orientações ou meios de contratação.
+  - A concisão visual e textual NÃO pode eliminar, ocultar, enfraquecer ou tornar ambíguas informações relevantes, condições comerciais, restrições de anúncios, disclaimers ou disposições contratuais. Reduzir texto sem reduzir conteúdo essencial; organizar informações sem escondê-las ou dificultar seu acesso.
+  - A composição deve manter fluxo de leitura natural e hierarquia consistente em desktop, tablet e dispositivos móveis; não basta reduzir ou empilhar elementos sem reavaliar sua disposição, prioridade e legibilidade em cada contexto.
+  - Destacar visualmente, sem poluição:
+    - O que é o serviço;
+    - Onde a publicidade será exibida;
+    - Dimensões e opções de ocupação;
+    - Modelos disponíveis;
+    - Preço por passageiro;
+    - Valor mínimo de contratação;
+    - Prazo mínimo;
+    - Forma de comprovação;
+    - Forma e condições de pagamento;
+    - Orientações de impressão;
+    - Contrato e disclaimers;
+    - Contato pelo WhatsApp.
+  - Utilizar iconização coerente e semanticamente apropriada, sem substituir textos necessários à compreensão.
+  - Apresentar os valores e as condições comerciais com destaque suficiente para evitar interpretações equivocadas.
+  - Incluir chamadas para ação claras, especialmente para consultar os modelos, iniciar a contratação e realizar o pagamento.
+  - Não criar formulários, etapas, funcionalidades ou fluxos de contratação que não estejam definidos ou que dependam de dados inexistentes.
+
+
 ## Cobertura ainda pendente
 
-Trechos 918–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
+Trechos 943–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
