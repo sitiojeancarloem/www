@@ -55,3 +55,8 @@ Cláusula thematic-rail vinculada ao commit0e492a822aa3f24f41ce6ca7caf458887b182
 ## Norma-U14 — fonte literal 852–867 e impedimento do gate
 
 U12A registrou26 pendências, commit4f33e414; mapa formal sem lacunas e88 pendências materiais. Diagnóstico oficial U13B revisado/Q8S10: releasev0.1.14-rc5 propõe somente package.json; nenhuma atualização aplicada e Git preservado. Detalhes: gate-rcf-U13.md. Aceite global permanece bloqueado. Esta unidade transpõe apenas852–867, verificadas contra o blob canônico, preservando824–851 e a minuta sem vigência. Pesquisa de materiais/fornecedores,868–972,evidências e revisão normativa continuam pendentes. Não há autorização de código.
+
+
+## Norma-U15 — condições comerciais literais 868–892
+
+U14 revisada/Q8S10 e versionada em9050b4ca51. Esta unidade incorpora somente868–892, conferidas no blob canônico, sem reformulação ou novas condições. Preserva o esclarecimento humano de50%do valor orçado, mínimoR$50 e ausência de fórmula adicional de abatimento diário. Minuta não vigente;893–972,evidências,materiais e revisão integral continuam pendentes. Gate segue bloqueado conforme gate-rcf-U13.md; nenhuma autorização de código.

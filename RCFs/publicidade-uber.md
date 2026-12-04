@@ -3,7 +3,7 @@
 
 Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
 
-Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–867. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–892. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
 ## Escopo, experiência, elegibilidade e modelos
 
@@ -55,6 +55,34 @@ Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publi
   - Não inventar modelos, fabricantes, características ou disponibilidade comercial.
 
 
+## Condições comerciais, comprovação e pagamento — fonte literal 868–892
+
+- **Preços e condições comerciais**
+  - A cobrança será calculada por passageiro efetivamente transportado durante o prazo contratado, independentemente da duração ou da distância do percurso.
+  - Aplicar os seguintes valores por passageiro:
+    - **100% da área publicitária:** R$ 0,50 por passageiro;
+    - **60% da área publicitária horizontal:** R$ 0,40 por passageiro.
+  - Estabelecer valor mínimo de **R$ 50,00 por contratação**, independentemente da quantidade de passageiros transportados no período. Mesmo que a quantidade de passageiros não alcance o valor correspondente ao mínimo, o contratante deverá pagar R$ 50,00.
+  - O cálculo deverá considerar o valor por passageiro conforme a área escolhida, respeitando o mínimo contratual.
+  - **Prazo mínimo de contratação: uma semana.**
+  - Não confundir valor por passageiro, valor mínimo, valor antecipado e saldo diário. Apresentar essas condições de maneira explícita e compreensível.
+  - Não inventar faixas, descontos, pacotes, prazos ou condições comerciais adicionais.
+
+- **Comprovação da quantidade de passageiros**
+  - A quantidade de passageiros deverá ser comprovada mediante envio de captura de tela (_*print*_) da tela do Uber.
+  - O comprovante deverá ser enviado pelo menos uma vez ao término da jornada ou do dia em que ocorreram as corridas.
+  - Quando a jornada ultrapassar a meia-noite, o envio deverá ocorrer ao término da jornada, e não obrigatoriamente à meia-noite.
+  - Explicar esse procedimento de maneira simples e objetiva na página e nas condições contratuais.
+  - Não inventar outros meios de comprovação, periodicidades ou critérios de contabilização.
+
+- **Forma de pagamento**
+  - Aceitar exclusivamente PIX.
+  - Exigir **50% antecipadamente, à vista**.
+  - O saldo deverá ser pago diariamente, conforme a quantidade de passageiros transportados e comprovados.
+  - Explicar a dinâmica de pagamento sem ambiguidades.
+  - Não presumir a base de cálculo dos 50% antecipados ou criar regras de compensação do valor mínimo que não tenham sido definidas. Caso essas questões não estejam esclarecidas nas informações do projeto, identificá-las como pendências antes de formalizar o cálculo e o contrato.
+
+
 ## Cobertura ainda pendente
 
-Trechos 868–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
+Trechos 893–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
