@@ -70,3 +70,8 @@ U15 revisada/Q8S10 e versionada em7edc483f28. Esta unidade preserva os requisito
 ## norma-U17 — fonte literal 918–942
 
 U16 revisada/Q8S10 e versionada em57e0644bd9. Esta unidade transpõe somente os requisitos originais de organização visual, densidade informacional, responsividade, destaque comercial e chamadas para ação. Não implementa interface ou novos fluxos. Minuta não vigente; revisão integral, evidências, gate e autorização de código permanecem pendentes. Fonte conferida contra blob canônico; trechos anteriores preservados. Restam943–972/evidências e revisão integral.
+
+
+## norma-U18 — fonte literal 943–972
+
+U17 revisada/Q8S10 e versionada em706ed8787a. Último trecho literal943–972 incorporado sem harmonizar a divergência de ocupação parcial: modelos/preços60%, aceite50%; definição pendente antes de publicação/validação final. Minuta não vigente; transposição não comprova evidências, implementação, revisão jurídica ou aceite. Gate bloqueado e código não autorizado. Fonte conferida contra blob canônico; trechos anteriores preservados. Transposição literal integral não aprova norma nem implementação; evidências e revisão integral pendentes.

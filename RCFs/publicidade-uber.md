@@ -3,7 +3,7 @@
 
 Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
 
-Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–942. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–972. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
 ## Escopo, experiência, elegibilidade e modelos
 
@@ -139,6 +139,39 @@ Escopo: Criar página `/anuncie/uber` para divulgação e contratação de publi
   - Não criar formulários, etapas, funcionalidades ou fluxos de contratação que não estejam definidos ou que dependam de dados inexistentes.
 
 
+## Implementação, validação e critérios de aceitação — fonte literal 943–972
+
+- **Implementação e validação**
+  - Antes de alterar arquivos, inspecionar a estrutura, os padrões visuais, os componentes, as configurações, os mecanismos de roteamento e os recursos de contato/pagamento existentes no projeto.
+  - Preservar as convenções arquiteturais e de nomenclatura já adotadas.
+  - Criar a rota pública `/anuncie/uber` ou `/anuncie:uber`.
+  - Se necessária, criar a subpágina `/anuncie/uber/contrato` ou `/anuncie:uber/contrato`.
+  - Garantir que os anexos e seus links de download sejam acessíveis publicamente pela página, sem expor caminhos internos do sistema de arquivos.
+  - Verificar responsividade, acessibilidade, legibilidade, funcionamento dos links, downloads, WhatsApp, cópia do PIX e QR Code.
+  - Validar os cálculos para as duas opções de área, incluindo o valor mínimo de R$ 50,00 e a contabilização por passageiro.
+  - Verificar se o conteúdo apresentado na página corresponde integralmente às condições contratuais.
+  - Não publicar valores, dados de contato, chave PIX ou termos contratuais fictícios.
+  - Não considerar concluída a tarefa enquanto houver dados essenciais ausentes ou divergências entre a página, os cálculos e o contrato. Registrar objetivamente as pendências e sua repercussão.
+  - Preservar e resolver explicitamente, antes da publicação e da validação final, a divergência já existente nesta TODO quanto à ocupação parcial: a especificação dos modelos e a precificação descrevem 60% da área, enquanto o critério de aceitação menciona 50%. NÃO escolher, corrigir ou harmonizar um dos percentuais por inferência; registrar a pendência e obter a definição correspondente. Até sua resolução, não tratar a opção parcial como requisito inequívoco.
+
+- **Critérios de aceitação**
+  - Rota `/anuncie/uber` ou `/anuncie:uber` pública, funcional e integrada à identidade visual do site.
+  - Dois modelos existentes apresentados com especificações e downloads funcionais.
+  - Informações apresentadas em fluxo visual claro, fluido e responsivo, com alta densidade informacional e baixo volume textual; conteúdo fácil de compreender e localizar, sem prolixidade ou poluição visual e sem omitir informações essenciais.
+  - Tipos de anúncios não aceitos apresentados expressamente, incluindo anúncios ilícitos; horóscopos, cartomantes e similares; bebidas alcoólicas; e venda de artigos espiritualistas, políticos e/ou religiosos. A relação deve ser clara, facilmente localizável e visualmente bem diagramada.
+  - Duas opções de ocupação da área de 18,3 × 5 cm claramente apresentadas.
+  - Preços de R$ 0,50 por passageiro para 100% da área e R$ 0,40 por passageiro para 50%, com mínimo contratual de R$ 50,00 e prazo mínimo de uma semana.
+  - Procedimento de comprovação por print e suas regras de envio claramente documentados.
+  - Pagamento exclusivamente por PIX, com 50% antecipação e saldo diário apresentados sem contradições.
+  - QR Code funcional e recurso de cópia do código/chave PIX, desde que os dados reais estejam disponíveis.
+  - Contato exclusivamente pelo WhatsApp.
+  - Pelo menos dois tipos de materiais adesivos domésticos efetivamente verificados como compatíveis com laser e inkjet.
+  - Orientações de impressão, sangria de 3 mm e margem de segurança de 5 mm apresentadas corretamente.
+  - Recomendação de impressão profissional informativa, sem propaganda ou endosso.
+  - Disclaimers e contrato coerentes com o serviço, sem dados ou obrigações inventados.
+  - Experiência responsiva, elegante, profissional e consistente com o restante do site.
+
+
 ## Cobertura ainda pendente
 
-Trechos 943–972 ainda não incorporados. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
+Transposição literal das linhas 824–972 concluída; evidências e revisão integral ainda pendentes. A fonte contém divergência de ocupação parcial: 60% nos modelos/preços e 50% no aceite. Não harmonizar por inferência; definição pendente antes da publicação e validação final. Integração das evidências dos modelos, impressão/materiais, preços, comprovação, pagamentos, PIX, WhatsApp, minuta contratual, interface, implementação e aceite seguem pendentes nas unidades aplicáveis. Esclarecimento humano posterior define antecipação de 50% do valor orçado e mínimo de contrato de R$50,00. WhatsApp definitivo será fornecido depois; configurações comerciais devem ser centralizadas, separadas e facilmente identificáveis, preferencialmente em JSON. Na implementação futura, o provisório será demonstrativo, identificado e sem encaminhamento a terceiros; não tratar como número definitivo. Não criar fórmula de abatimento diário que a resposta não declarou. Fonte literal: [esclarecimentos humanos](../.ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md). Norma integral e autorização de código permanecem pendentes.
