@@ -148,6 +148,7 @@ Thumbs.db
 !/.ia.rules/core/formats/
 !/.ia.rules/core/runtime/
 !/.ia.rules/core/update/
+!/.ia.rules/resources/execution-role/
 !/.ia.rules/scenarios/application-update/
 !/.ia.rules/scenarios/content-publication/
 !/.ia.rules/scenarios/governance/
@@ -163,6 +164,7 @@ Thumbs.db
 !/.ia.rules/core/update/formats/
 !/.ia.rules/core/update/migrations/
 !/.ia.rules/scenarios/application-update/scripts/
+!/.ia.rules/scenarios/governance/normative-editing/
 !/.ia.rules/scenarios/governance/scripts/
 !/.ia.rules/scenarios/governance/upstream-sharing/
 !/.ia.rules/scenarios/release/capabilities/
@@ -251,6 +253,7 @@ Thumbs.db
 !/.ia.rules/core/update/scenario.md
 !/.ia.rules/core/update/upstream.json
 !/.ia.rules/distribution/source-manifest.json
+!/.ia.rules/generated/discovery.json
 !/.ia.rules/generated/normative-map.md
 !/.ia.rules/meta/build.md
 !/.ia.rules/meta/cli.md
@@ -264,8 +267,19 @@ Thumbs.db
 !/.ia.rules/meta/validation.md
 !/.ia.rules/normative-index.json
 !/.ia.rules/package.json
+!/.ia.rules/package.release.json
+!/.ia.rules/release-manifest.json
+!/.ia.rules/release-version
 !/.ia.rules/resources/context-cost-audit.md
 !/.ia.rules/resources/editorial-authoring.md
+!/.ia.rules/resources/editorial-review.md
+!/.ia.rules/resources/execution-role/operations.js
+!/.ia.rules/resources/execution-role/operations.ts
+!/.ia.rules/resources/execution-role/route.js
+!/.ia.rules/resources/execution-role/route.ts
+!/.ia.rules/resources/execution-role/shared.md
+!/.ia.rules/resources/execution-role/supervisor.md
+!/.ia.rules/resources/execution-role/worker.md
 !/.ia.rules/resources/external-tools.md
 !/.ia.rules/resources/long-running.md
 !/.ia.rules/resources/scripts.md
@@ -283,6 +297,7 @@ Thumbs.db
 !/.ia.rules/scenarios/content-publication/scenario.md
 !/.ia.rules/scenarios/governance/constructor-operation.md
 !/.ia.rules/scenarios/governance/issue-lifecycle.md
+!/.ia.rules/scenarios/governance/normative-editing/scenario.md
 !/.ia.rules/scenarios/governance/official-gap.md
 !/.ia.rules/scenarios/governance/refused-decisions.md
 !/.ia.rules/scenarios/governance/request-lifecycle.md

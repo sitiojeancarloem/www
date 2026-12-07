@@ -14,13 +14,13 @@ const path = require("path");
 const { createZipFromDirectory } = require("./archive");
 const { loadConfiguration } = require("./configuration");
 const { deliverSessionContext } = require("./context-session-cache");
-const { buildDistributionMap, distributionMapFileName, distributionMapRelativePath, validateDistributionMap } = require("./distribution-map");
+const { RELEASE_METADATA, buildDistributionMap, createReleaseMetadata, readReleaseMetadata, distributionMapFileName, distributionMapRelativePath, validateDistributionMap } = require("./distribution-map");
 const { validateRefusedDecisions } = require("./refused-decisions");
 const { resolveExistingReleaseTrigger } = require("./release-trigger-policy");
 const { filterOutput } = require("./to-ia");
 const { runPackageRegistryLifecycle } = require("../../../scenarios/release/scripts/package-registry");
 const { runReleaseHook } = require("../../../scenarios/release/scripts/release-hooks");
-const { assertRepositoryGit, assertRepositoryTarget, resolveRepositoryBoundary } = require("./repository-boundary");
+const { assertRepositoryGit, assertRepositoryTarget, replaceRepositoryFile, resolveRepositoryBoundary } = require("./repository-boundary");
 const { loadCatalog, sha256, validateDescriptor } = require("./unit-manager");
 
 const RUNTIME_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
@@ -659,6 +659,10 @@ function buildDist(options = {}) {
   writeJsonMinified(DISTRIBUTION_PACKAGE_PATH, buildDistributionPackage());
   const effectiveVersion = releaseVersion || readPackageVersion();
   const distributionMapPath = distributionMapRelativePath(effectiveVersion);
+  const generatedMetadata = [RELEASE_METADATA.version, RELEASE_METADATA.package, RELEASE_METADATA.manifest]
+    .map((relativePath) => ({ name: path.posix.basename(relativePath), path: relativePath, profile: "generated-release" }));
+  fs.writeFileSync(path.join(DIST_DIR, RELEASE_METADATA.version), `${effectiveVersion}\n`, "utf8");
+  fs.copyFileSync(DISTRIBUTION_PACKAGE_PATH, path.join(DIST_DIR, RELEASE_METADATA.package));
 
   const releaseIndex = {
     files: [...files.map(({ condition, name, path: releasePath, profile, sourcePath }) => ({
@@ -679,7 +683,8 @@ function buildDist(options = {}) {
       name: distributionMapFileName(effectiveVersion),
       path: distributionMapPath,
       profile: "generated-release",
-    }],
+    }, ...generatedMetadata],
+    releaseMetadata: { format: RELEASE_METADATA.format, manifest: RELEASE_METADATA.manifest, version: effectiveVersion },
     distributionMap: {
       format: "agents-distribution-map/v1",
       path: distributionMapPath,
@@ -711,6 +716,12 @@ function buildDist(options = {}) {
       version: releaseVersion,
     };
   }
+  const metadataInventory = createGovernanceManifest(
+    releaseIndex.files.filter((entry) => !["release.json", "release-note.txt", distributionMapPath, RELEASE_METADATA.manifest].includes(entry.path)),
+    (entry) => fs.readFileSync(path.join(DIST_DIR, entry.path)),
+    { installedSource: true },
+  );
+  writeJsonMinified(path.join(DIST_DIR, RELEASE_METADATA.manifest), createReleaseMetadata(metadataInventory, effectiveVersion));
   releaseIndex.canonicalUpdate = createGovernanceManifest(
     releaseIndex.files.filter((entry) => !["release.json", "release-note.txt", distributionMapPath].includes(entry.path)),
     (entry) => fs.readFileSync(path.join(DIST_DIR, entry.path)),
@@ -840,10 +851,10 @@ function syncActiveRuntime() {
     const targetPath = path.join(ROOT_DIR, entry.artifact.destination);
     guardTarget(targetPath, { allowHardlink: true });
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.writeFileSync(targetPath, transpileTypeScript(sourcePath, {
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, transpileTypeScript(sourcePath, {
       minify: true,
       sourceLabel: toPosix(path.join("src", entry.path)),
-    }), "utf8");
+    }));
     generated += 1;
   }
   for (const entry of manifest.entries.filter((item) => item.unit && !item.artifact)) {
@@ -851,7 +862,7 @@ function syncActiveRuntime() {
     const targetPath = path.join(ROOT_DIR, entry.destination);
     guardTarget(targetPath, { allowHardlink: true });
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.copyFileSync(sourcePath, targetPath);
+    replaceRepositoryFile(REPOSITORY_BOUNDARY, targetPath, fs.readFileSync(sourcePath));
     generated += 1;
   }
   return generated;
@@ -1265,6 +1276,8 @@ function validateDist() {
   assertFile(DISTRIBUTION_PACKAGE_PATH, "dist/package.json ausente.");
   assertFile(RELEASE_PATH, "dist/release.json ausente.");
   const release = JSON.parse(fs.readFileSync(RELEASE_PATH, "utf8"));
+  if (!release.releaseMetadata) throw new Error("RELEASE_METADATA_DESCRITOR_AUSENTE");
+  readReleaseMetadata(DIST_DIR, release);
   if (release.root !== "." || !Array.isArray(release.files)) {
     throw new Error("dist/release.json invalido.");
   }
