@@ -330,7 +330,12 @@
 				"mediaType": "image/jpeg",
 				"width": 1200,
 				"height": 630,
-				"generatedAtUtc": "2026-12-07T17:08:23.378Z"
+				"generatedAtUtc": "2026-12-07T17:08:23.378Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:05:35.865Z"
 			},
 			"square": {
 				"source": "assets/images/doacoes/agradecimento-original.png",
@@ -345,6 +350,79 @@
 				"width": 400,
 				"height": 400,
 				"generatedAtUtc": "2026-12-07T17:08:23.954Z"
+			},
+			"portrait": {
+				"source": "assets/images/doacoes/agradecimento-original.png",
+				"sourceSha256": "a45ff4137f7ef5c2e5384c40c0a5010300713cb5f559e64f5732d0b692f035eb",
+				"sourceBytes": 1646971,
+				"sourceMtimeUtc": "2026-12-07T17:05:35.869Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/agradecimento-doacoes-og-portrait.jpg",
+				"targetSha256": "7ee9e48355d14c4173d48a09f021a0c9e9836051231d2e45dfce0f472632e7bb",
+				"targetBytes": 74832,
+				"mediaType": "image/jpeg",
+				"width": 1080,
+				"height": 1350,
+				"generatedAtUtc": "2026-12-07T17:21:34.196Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:05:35.865Z"
+			}
+		},
+		"/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp": {
+			"wide": {
+				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
+				"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+				"sourceBytes": 1762455,
+				"sourceMtimeUtc": "2026-12-07T17:21:01.184Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/anuncie-uber-og-wide.jpg",
+				"targetSha256": "94545caa147e781616975780e506d937999a4917f47deb02384308f9424efa82",
+				"targetBytes": 56103,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-12-07T17:21:36.469Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:19:29.420Z"
+			},
+			"square": {
+				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
+				"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+				"sourceBytes": 1762455,
+				"sourceMtimeUtc": "2026-12-07T17:21:01.184Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/anuncie-uber-og-square.jpg",
+				"targetSha256": "4c4d9af0137e876fe64d3636883a24a60b311cbbdc02a9603a4ad564538da991",
+				"targetBytes": 14389,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-12-07T17:21:37.012Z"
+			},
+			"portrait": {
+				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
+				"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+				"sourceBytes": 1762455,
+				"sourceMtimeUtc": "2026-12-07T17:21:01.184Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/anuncie-uber-og-portrait.jpg",
+				"targetSha256": "bbc1ae42bde630299a9a3ec488e411ccd332423094416c075a5afcd6eb597523",
+				"targetBytes": 78261,
+				"mediaType": "image/jpeg",
+				"width": 1080,
+				"height": 1350,
+				"generatedAtUtc": "2026-12-07T17:21:40.086Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:19:29.420Z"
 			}
 		},
 		"/assets/images/fixtures/covers/triptych-central.svg": {
