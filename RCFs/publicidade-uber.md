@@ -3,7 +3,11 @@
 
 Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
 
+Evidência parcial de materiais: [A4267 — fatos e limites](../.ia.rules/state/contexts/FT-117/materiais-a4267-U22.md). Composição, acabamento e dois materiais distintos permanecem pendentes; o registro não altera os requisitos literais abaixo.
+
 Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–972. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
+
+Adendo de fonte em revisão: o TODO de trabalho também admite `/anuncie:uber` e `/anuncie:uber/contrato` como alternativas. A transposição do blob acima permanece íntegra; a rota definitiva não foi escolhida nem implementada por inferência.
 
 ## Escopo, experiência, elegibilidade e modelos
 

@@ -44,6 +44,7 @@ Escopo: autoridade arquitetural superior, precedência e roteamento dos contrato
 | Localização e confirmação de fontes de Ellen G. White | [Verificação de fontes EGW](./RCFs/verificacao-fontes-egw.md) |
 | Falhas contornáveis, alternativas e preservação do último estado válido | [Resiliência operacional](./RCFs/resiliencia-operacional.md) |
 | Página `/doe`, meios de doação, QR e retorno de agradecimento | [Doações](./RCFs/doacoes.md) |
+| Publicidade em veículos por aplicativo — minuta parcial sem vigência | [Publicidade Uber em elaboração](./RCFs/publicidade-uber.md) |
 
 ## Validação do roteamento
 

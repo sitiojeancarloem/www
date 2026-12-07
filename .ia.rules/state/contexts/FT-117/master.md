@@ -15,6 +15,21 @@ Catálogo literal derivado: .ia.rules/cache/FT-116/uber-init-20261116/requiremen
 
 Este registro inicial não implementa norma nem código e não constitui aprovação humana fictícia da fase seguinte. Preservar Equalizer e cabeçalho; usar syncCanonicalProjections após triagem autoral do TODO. Nenhuma publicação, push, merge, staging ou commit nesta unidade; supervisor revisa e versiona o registro em commit exclusivo.
 
+
+## U3A — incorporação literal parcial em revisão
+
+Jobc3d9cb44 abortou antes de gravações: guarda do supervisor rejeitava arquivo na raiz; novo job corrige igualdade da raiz e verifica limites antes dos efeitos, preservando veto externo. Proposta7a5b24da foi parcial/Q8S5: omitiuUX/comunicação e destaque das proibições fora do contrato, com citações fora da fonte. Preservada no cacheU3A/partial-proposal.json, sem adoção integral. Estratégia mudou para transposição determinística literal da origem versionada824–851: RCFs/publicidade-uber.md, explicitamente sem vigência, roteada no índice. Comparação reversa de todas as linhas da unidade comprovada; demais FTs e TODO preservados. Isso não comprova norma integral nem implementação funcional. Trechos852–972, evidênciasU1/U2, decisões50%/WhatsApp e validações normativas globais ainda pendem; revisar resultado do agent:rcf sem confundir exit0 com verificação efetiva.
+
+
+## U3B — esclarecimentos e gate de rastreabilidade
+
+Fonte literal nova: .ia.rules/state/requests/FT-117/esclarecimentos-2026-11-16.md. Humano definiu50% do valor orçado, mínimo contratualR$50, númeroWhatsApp depois e configuração centralizada/fácil de localizar, sugerindoJSON. Provisório será demonstrativo, explicitamente marcado e sem encaminhamento real; não inventar abatimento diário não declarado. Trecho literal824–851 já aplicado permanece preservado. Job71a2c6a5 passou transposição e preservação, mas agent:rcf falhou em bate-papo:12; sem commit/aceite integral. Diagnóstico91bd78bf/Q8S10 localizou mapa .ia.rules/state/traceability/rcf-map.json e prepare/finalize/validate oficiais; próxima correção deve usar evidência causal sem fabricar assinatura de implementação. Não repetir transposição nem alterar runtime externo.
+
+
+## Dependência trace-U3 — duas sentenças reconciliadas
+
+73347f70 aprovou teste namespaces; verificador suplementar confundiu comentário AI invisível, corrigido em eac57492/Q8S10 com negativos para texto/HTML visível. Aviso integral e dois artigos conferidos contra RCF e commits e9f67f8b/548195e9, sem reexecutar teste aprovado. APIs oficiais prepare/finalize compuseram só entradas12/13 em mapa temporário pelo parâmetro mapPath suportado; união das duas saídas no mapa canônico preservou cada entrada anterior e três pendências antigas. Apenas marcadores foram anexados às duas frases, sem mudar seu texto ou conteúdo editorial. Restam25 cláusulas de bate-papo sem mapa, primeira14; gate global não reexecutado nem aprovado. Minuta Uber segue parcial/semvigência, demais frentes e validações pendentes.
+
 ## Trace-U5B — checkpoint de rastreabilidade
 
 Cláusula14 vinculada à Skill pelo commit503bd78088; mapa em af20846576. Restam24 cláusulas sem mapa. U5/Q8S2 e U5A/Q8S3 rejeitados por evidência circular/troca de cláusulas. Orientação local17/18/19/23 recebeu delta explícito, preservando a base; validador oficial aprovado, aceite do delta e vínculo causal ainda pendentes. Retomada em [trace-retomada.md](trace-retomada.md). Gate global não executado; FT117 e norma Uber continuam pendentes.
@@ -80,3 +95,7 @@ U17 revisada/Q8S10 e versionada em706ed8787a. Último trecho literal943–972 in
 ## Norma-U19 — evidências existentes U1/U2 incorporadas
 
 U18 revisada/Q8S10 e transposição literal824–972 versionada emce5e817f69. Reaproveitados inventário e renderização existentes; hashes AI atuais conferidos, sem re-renderização. Supervisor revisou visualmente duas prévias. Registro: evidencias-modelos-U19.md. Dimensões declaradas11×5 e18,3×5; nenhum aceite fictício de impressão ou ocupação contratada. Definição50%/60% solicitada ao humano e pendente; PIX de doação não autorizado para cobrança comercial. Materiais, geometria, revisão jurídica, gate, norma e código continuam pendentes.
+
+## U22 — incorporação da evidência de material e continuação direta
+
+Pedido direto em requests/continuacao-direta-2026-12-07.md autoriza seguir sem localWorker, commitar e enviar ao remoto. U20/Q8S10 coletou fontes; U21/Q8S3 repetiu leituras sem concluir; U21A/fad1d0cb foi recebida e revisada uma vez, Q8S7 registrada. Classificação “Papel” sem fonte rejeitada. Fatos aceitos e limites em materiais-a4267-U22.md, vinculados ao snapshot SHA-256 conferido; nenhum novo download, inferência local ou repetição de resultado. Dois tipos de material, área útil, uso veicular, ocupação50%/60% e revisão jurídica continuam pendentes. Minuta não vigente; FTs118–120 seguem sem autorização de código.

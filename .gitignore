@@ -422,3 +422,7 @@ Thumbs.db
 /.ia.rules/state/requests/FT-106/*
 !/.ia.rules/state/requests/FT-106/prompt.md
 !/.ia.rules/state/requests/FT-106/agradecimento-imagegen.json
+
+# Continuação direta: somente solicitação e evidência revisada; cache permanece privado.
+!/.ia.rules/state/requests/continuacao-direta-2026-12-07.md
+!/.ia.rules/state/contexts/FT-117/materiais-a4267-U22.md

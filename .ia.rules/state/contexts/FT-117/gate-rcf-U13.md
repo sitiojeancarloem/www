@@ -10,3 +10,7 @@ Estado: impedimento registrado; candidato a lacuna oficial, sem aprovação glob
 - Convergência não aplicada: worktree possui alterações herdadas; atualizador aplica, commita e publica. Não sobrescrever nem incluir trabalho alheio. Sem convergência segura, não declarar a lacuna integralmente comprovada.
 - Impacto: aceite global e conclusão normativa dependentes do gate permanecem bloqueados; transposição literal parcial sem vigência é independente e pode prosseguir. FTs 118–120 seguem sem autorização de código.
 - Retomada: reconciliar a atualização oficial com preservação do estado, confirmar contrato do gate e obter solução oficial aderente. Não inventar títulos, modificar núcleo gerenciado, neutralizar gate ou enviar issue sem autorização.
+
+## Revalidação na continuação direta — 2026-12-07
+
+Base atualizada `0bf9bb57fe`, posterior ao diagnóstico U13: `agent:rcf` novamente emitiu payload `RCF_DEGRADED` para o índice modular (4.681 bytes), com rastreabilidade de 588 entradas e 529 linhas materiais. O envelope registra saída 0, mas o requisito semântico continua não aprovado. O retorno do processo orquestrador não foi confirmado; não confundir seu envelope com encerramento observado. Nenhum título artificial ou alteração no núcleo foi aplicado. `npm run check` e build produtivo isolado passaram independentemente; não substituem este gate. O estado Git do diagnóstico anterior é histórico; a continuação atual preserva alterações e realiza commits/push autorizados, conforme registro `../../requests/continuacao-direta-2026-12-07.md`.
