@@ -33,7 +33,15 @@
     </div>
 
     <noscript>
-      {%- include jcem/noscript-content.html -%}
+      {% if page.url == '/anuncie/uber/' %}
+        <div class="main_jcem_wrapper jcem-noscript-page">
+          {% include masthead.html reduced=true class='jcem-noscript-masthead' static_fragment=true %}
+          <main>{% include jcem/uber-campaign.html %}</main>
+          {% include jcem/footer-shell.html %}
+        </div>
+      {% else %}
+        {%- include jcem/noscript-content.html -%}
+      {% endif %}
     </noscript>
   </body>
 </html>
