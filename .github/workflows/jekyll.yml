@@ -22,6 +22,10 @@ on:
         description: 'Branch temporário já preparado para publicação'
         required: false
         type: string
+      pages_only:
+        description: 'Publicar páginas sem distribuir artigos nas redes sociais'
+        default: false
+        type: boolean
       run_pagespeed:
         description: 'Executar auditoria PageSpeed quando houver necessidade estrita'
         required: false
@@ -251,7 +255,7 @@ jobs:
 
       - name: Detect published posts
         id: posts
-        if: needs.prepare.outputs.should_publish == 'true'
+        if: needs.prepare.outputs.should_publish == 'true' && inputs.pages_only != true
         run: |
           if [ -f "${{ needs.prepare.outputs.changed_posts_file }}" ]; then
             ruby scripts/ci_timed_step.rb "Detect published posts" 45 -- ruby scripts/collect_published_posts.rb \
@@ -337,7 +341,7 @@ jobs:
           done
 
       - name: Start external distribution
-        if: needs.jekyll.outputs.has_posts == 'true'
+        if: needs.jekyll.outputs.has_posts == 'true' && inputs.pages_only != true
         uses: actions/github-script@v8
         env:
           POSTS_JSON: ${{ needs.jekyll.outputs.posts_json }}
