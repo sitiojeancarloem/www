@@ -371,6 +371,60 @@
 				"creationDate": "2026-12-07T17:05:35.865Z"
 			}
 		},
+		"/assets/images/doacoes/doacao-que-aquece-coracoes.webp": {
+			"wide": {
+				"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png",
+				"sourceSha256": "717f6cceb350c8049078448c1d5afce785bb199f930764f3375b7fefd3844530",
+				"sourceBytes": 1679070,
+				"sourceMtimeUtc": "2026-12-07T17:30:52.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/doacao-que-aquece-coracoes-og-wide.jpg",
+				"targetSha256": "55ae79ef8539b381f3366d65d8c1f6e1403f3096a03354103ae2a0cb1f05ff82",
+				"targetBytes": 40993,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-12-07T17:32:50.788Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:32:09.430Z"
+			},
+			"square": {
+				"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png",
+				"sourceSha256": "717f6cceb350c8049078448c1d5afce785bb199f930764f3375b7fefd3844530",
+				"sourceBytes": 1679070,
+				"sourceMtimeUtc": "2026-12-07T17:30:52.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/doacao-que-aquece-coracoes-og-square.jpg",
+				"targetSha256": "7b0391700d5fd91b7be0927e3d367f68343ec15c2cb0a74e60862c319ff02569",
+				"targetBytes": 11566,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-12-07T17:32:51.507Z"
+			},
+			"portrait": {
+				"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png",
+				"sourceSha256": "717f6cceb350c8049078448c1d5afce785bb199f930764f3375b7fefd3844530",
+				"sourceBytes": 1679070,
+				"sourceMtimeUtc": "2026-12-07T17:30:52.000Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/doacao-que-aquece-coracoes-og-portrait.jpg",
+				"targetSha256": "41042425f606f224e80bb3aa71cb75879e5b6ce20c315de2bf8b7408d2e4bdda",
+				"targetBytes": 67004,
+				"mediaType": "image/jpeg",
+				"width": 1080,
+				"height": 1350,
+				"generatedAtUtc": "2026-12-07T17:32:54.779Z",
+				"creator": "Jean Carlo EM",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"publicationSite": "https://www.jeancarloem.com",
+				"creationDate": "2026-12-07T17:32:09.430Z"
+			}
+		},
 		"/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp": {
 			"wide": {
 				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
