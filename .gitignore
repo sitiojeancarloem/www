@@ -426,3 +426,8 @@ Thumbs.db
 # Continuação direta: somente solicitação e evidência revisada; cache permanece privado.
 !/.ia.rules/state/requests/continuacao-direta-2026-12-07.md
 !/.ia.rules/state/contexts/FT-117/materiais-a4267-U22.md
+
+# FT-117: pedido e original imutável do hero Uber; demais arquivos continuam ignorados.
+!/.ia.rules/state/requests/FT-117/hero-2026-12-07.md
+!/.ia.rules/state/requests/FT-117/Anuncie no meu Uber.png
+!/.ia.rules/state/contexts/FT-117/hero-2026-12-07.md
