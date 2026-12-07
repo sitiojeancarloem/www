@@ -1,0 +1,12 @@
+{% comment %}JeanCarloEM · MPL-2.0 · RCFs/publicidade-uber.md. Mesmo conteúdo com e sem JavaScript.{% endcomment %}
+{% assign hero_path = '/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp' %}
+{% assign variants = site.data.jcem_responsive_images.assets[hero_path].variants %}
+{% capture candidates %}{% for variant in variants %}{{ variant.path | relative_url }} {{ variant.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+<div class="uber-horizon">
+  <img src="{{ hero_path | relative_url }}" srcset="{{ candidates | strip }}" sizes="(max-width: 40rem) 154vw, (max-width: 68rem) 100vw, 68rem"
+       width="2011" height="782" fetchpriority="high" decoding="async" alt="Carro com placas de publicidade nos encostos dos bancos.">
+</div>
+<header class="uber-intro">
+  <h1 id="uber-title">Anuncie no meu Uber</h1>
+  <p>Apresente sua marca aos passageiros com anúncios nos encostos dos bancos durante as viagens por aplicativo.</p>
+</header>
