@@ -599,6 +599,70 @@
         }
       ]
     },
+    "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp": {
+      "source": ".ia.rules/state/requests/FT-117/Anuncie no meu Uber.png",
+      "source_sha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+      "source_bytes": 1762455,
+      "source_commit": "c635b3575b31739a7b68595751c25b4e638234e8",
+      "variants": [
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-320w.webp",
+          "width": 320,
+          "height": 124,
+          "byte_size": 4624,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-480w.webp",
+          "width": 480,
+          "height": 187,
+          "byte_size": 8458,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-640w.webp",
+          "width": 640,
+          "height": 249,
+          "byte_size": 12788,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-800w.webp",
+          "width": 800,
+          "height": 311,
+          "byte_size": 17680,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-960w.webp",
+          "width": 960,
+          "height": 373,
+          "byte_size": 22716,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-1200w.webp",
+          "width": 1200,
+          "height": 467,
+          "byte_size": 31612,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-1280w.webp",
+          "width": 1280,
+          "height": 498,
+          "byte_size": 34630,
+          "media_type": "image/webp"
+        },
+        {
+          "path": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
+          "width": 1920,
+          "height": 747,
+          "byte_size": 60028,
+          "media_type": "image/webp"
+        }
+      ]
+    },
     "/assets/jcem/img/e-o-fim-da-rosca-ccbysanc-jcem.png": {
       "source": "assets/jcem/img/e-o-fim-da-rosca-ccbysanc-jcem.png",
       "source_sha256": "06c8b22342cc5b4680e738ea904a7fc2aa761cf04300d7b088767fe4c2c070f7",
