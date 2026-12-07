@@ -6687,6 +6687,20 @@
       "sentenceSha256": "24b34d1d47d244fc718ef0336239ff737bbcb889be7d43252523b51398a41cb0",
       "state": "synchronized",
       "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "_sass/minimal-mistakes/skins/_variables-custom.scss",
+        "scripts/test_quote_runtime.mjs"
+      ],
+      "commit": "89cf5147a14e04fa381270ef5eceaf584d104afe",
+      "ft": "FT-076",
+      "id": "20d6934ccea98db76204011e",
+      "line": 53,
+      "rcf": "RCFs/citacoes.md",
+      "sentenceSha256": "0e130b516b67baf8421219a08af2221457da858fef9519455f8492eec5ec91d3",
+      "state": "synchronized",
+      "syncCommit": ""
     }
   ]
 }

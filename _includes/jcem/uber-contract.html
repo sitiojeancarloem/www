@@ -1,0 +1,18 @@
+{% assign campaign = site.data.uber_campaign %}
+<div class="uber-body uber-contract">
+  <a href="{{ '/anuncie/uber/' | relative_url }}">← Voltar à campanha</a>
+  <h1 id="{{ include.prefix }}uber-title">Contrato de publicidade no veículo</h1>
+  <p>Minuta para revisão jurídica. Antes do aceite pelo WhatsApp, o prestador e o anunciante identificam-se no instrumento individual e registram a arte, a opção de área, o orçamento e as datas de início e término.</p>
+  <h2>Objeto e período</h2>
+  <p>O prestador exibe a arte em placa no encosto do banco durante viagens por aplicativo, por pelo menos {{ campaign.minimum_days }} dias. O serviço é independente da Uber.</p>
+  <h2>Área e remuneração</h2>
+  <ul>{% for model in campaign.models %}<li>{{ model.name }} de {{ model.width_cm }} × 5 cm ({{ model.share }}% da área horizontal), a {{ model.rate_cents | uber_brl }} por passageiro.</li>{% endfor %}</ul>
+  <p>O total é calculado pelos passageiros efetivamente transportados, independentemente da duração e da distância, com mínimo de {{ campaign.minimum_cents | uber_brl }} por contratação.</p>
+  <h2>Arte e instalação</h2>
+  <p>O anunciante autoriza a exibição e responde pelos direitos de uso das marcas, imagens e textos da arte. O prestador verifica a autorização para afixar a placa e sua instalação segura. Aplicam-se as restrições de conteúdo apresentadas na página da campanha.</p>
+  <h2>Comprovação e pagamento</h2>
+  <p>O prestador envia pelo WhatsApp um print da tela do Uber ao menos ao fim de cada jornada ou dia de corridas, ocultando dados pessoais desnecessários. Quando a jornada atravessa a meia-noite, a comprovação ocorre ao término dela.</p>
+  <p>O anunciante adianta {{ campaign.advance_percent }}% do orçamento por Pix, único meio de pagamento. O adiantamento é creditado na apuração. A diferença entre o consumo acumulado e os pagamentos já recebidos é cobrada diariamente quando positiva. Se o pagamento comunicado não for imediato, o prestador fica desobrigado de continuar a exibição.</p>
+  <p>No encerramento, o consumo abaixo do mínimo mantém devido o mínimo integral. Após o período do anúncio, o prestador devolve o que tiver recebido acima do total devido.</p>
+  <a class="uber-primary" href="https://wa.me/{{ campaign.whatsapp | remove: '+' | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">Acertar a contratação pelo WhatsApp</a>
+</div>

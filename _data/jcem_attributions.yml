@@ -1,3 +1,17 @@
+- id: qrcode-generator
+  name: QR Code Generator for JavaScript
+  resource: Geração local do QR Pix da campanha de publicidade no veículo
+  version: 2.0.4
+  author: Kazuhiko Arase
+  origin: https://github.com/kazuhikoarase/qrcode-generator
+  license: MIT
+  license_url: https://github.com/kazuhikoarase/qrcode-generator/blob/js2.0.4/LICENSE
+  copyright: Copyright (c) 2009 Kazuhiko Arase
+  notice_ref: mit
+  evidence:
+    - assets/jcem/lib/qrcode-generator/2.0.4/qrcode.mjs
+    - assets/jcem/lib/qrcode-generator/2.0.4/LICENSE.txt
+
 - id: minimal-mistakes
   name: Minimal Mistakes Jekyll Theme
   resource: Tema, layouts e estilos incorporados ao site
