@@ -1,0 +1,39 @@
+/* JeanCarloEM · MPL-2.0 · RCFs/publicidade-uber.md */
+.uber-campaign #main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.uber-horizon {
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  background: linear-gradient(#0b1726, #0b1a2b 50%, #091320);
+}
+
+.uber-horizon img {
+  display: block;
+  width: min(100%, 68rem);
+  max-width: none;
+  height: auto;
+  margin: 0;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@media (max-width: 40rem) {
+  .uber-horizon img {
+    /* O recorte remove apenas fundo vazio nas laterais da arte. */
+    width: 154vw;
+    grid-area: 1 / 1;
+  }
+  .uber-horizon { grid-template-columns: minmax(0, 1fr); }
+}
+
+.uber-intro {
+  width: min(90%, 42rem);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+}
+
+.uber-intro h1 { margin: 0 0 .5em; }
+.uber-intro p { max-width: 52ch; }

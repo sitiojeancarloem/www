@@ -93,6 +93,14 @@
 			"sourceCommit": "16d55c4eb274bb1d6ef6a8c78b703ae3bc336d5f"
 		},
 		{
+			"id": "anuncie-uber",
+			"source": ".ia.rules/state/requests/FT-117/Anuncie no meu Uber.png",
+			"canonical": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
+			"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+			"sourceBytes": 1762455,
+			"sourceCommit": "c635b3575b31739a7b68595751c25b4e638234e8"
+		},
+		{
 			"id": "pagina-404",
 			"source": "assets/jcem/img/e-o-fim-da-rosca-ccbysanc-jcem.png",
 			"canonical": "/assets/jcem/img/e-o-fim-da-rosca-ccbysanc-jcem.png",
