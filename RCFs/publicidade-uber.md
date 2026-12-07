@@ -1,9 +1,9 @@
 <!-- AI-PROCESSED -->
 # RCF-JCEM-PUBLICIDADE-UBER-001
 
-Status: em elaboração; não vigente. FT-117 permanece em andamento. Esta minuta não autoriza código das FTs 118–120.
+Status: vigente para a página e o serviço. As decisões comerciais posteriores prevalecem sobre divergências históricas da transposição. O instrumento individual continua sujeito a identificação das partes e revisão jurídica.
 
-Evidência parcial de materiais: [A4267 — fatos e limites](../.ia.rules/state/contexts/FT-117/materiais-a4267-U22.md). Composição, acabamento e dois materiais distintos permanecem pendentes; o registro não altera os requisitos literais abaixo.
+Evidência inicial de materiais: [A4267 — fatos e limites](../.ia.rules/state/contexts/FT-117/materiais-a4267-U22.md). As fichas das duas opções confirmadas constam no fim deste documento.
 
 Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–972. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
@@ -205,4 +205,4 @@ O adiantamento é crédito do contratante. Durante a campanha, a cobrança diár
 
 Os modelos em AI de 18,3 × 5 cm e 11 × 5 cm correspondem às modalidades integral e parcial. Manter as dimensões dos arquivos. A folha comporta o corte integral com sangria de 3 mm (189 × 56 mm) e o parcial (116 × 56 mm). Conferir a área imprimível da máquina e as marcas de corte do fornecedor. Duas opções domésticas documentadas são o papel branco fosco autoadesivo A4267 e o kraft fosco autoadesivo A4 da Fortini. Para cada referência, as fichas indicam impressão a laser e a jato de tinta. No kraft, verificar gramatura suportada e contraste da arte sobre o fundo marrom. [Catálogo Pimaco, p. 12](https://s3.amazonaws.com/lepok.w/imagens-pimaco/catalogo/catalogo_pimaco.pdf#page=12) · [Ficha do kraft A4](https://www.fortinipaper.com.br/produtos/papel-kraft-adesivo-a4-impressao-jato-de-tinta-e-laser-100-folhas/)
 
-O WhatsApp comercial requer número com DDI e DDD. Seu valor, os dados de recebimento comercial e a identificação pública do prestador dependem de fornecimento. A campanha utiliza configuração segregada das doações. O contrato definitivo requer revisão jurídica. [Pedido de implementação integral](../.ia.rules/state/requests/FT-117/pagina-integral-2026-12-07.md)
+A campanha utiliza os dados do [pedido de ativação comercial](../.ia.rules/state/requests/FT-117/publicacao-comercial.md) em configuração segregada das doações. O WhatsApp abre conversa com DDI 55. O QR Pix estático permite informar o valor acordado no banco e a chave permanece selecionável. A minuta identifica a campanha pelo nome público do site e as partes completam sua qualificação antes do aceite. O contrato definitivo requer revisão jurídica.

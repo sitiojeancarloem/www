@@ -5,7 +5,9 @@ Status: vigente.
 
 Escopo: autoridade arquitetural superior, precedência e roteamento dos contratos especializados deste produto.
 
-## Autoridade e precedência
+## 13. Autoridade operacional, mecanismos oficiais e solicitações
+
+As solicitações ficam vinculadas à FT em [estado canônico](./.ia.rules/continue.ia). A [Norma Operacional](./AGENTS.md) rege sua captura, autorização e rastreabilidade. A tabela de roteamento abaixo identifica o contrato do produto que governa cada entrega.
 
 - Este arquivo é a SSOT superior do produto e governa requisitos, negócio, arquitetura, contratos e critérios verificáveis, ressalvado o domínio operacional de `AGENTS.md` e associados.
 - A ordem aplicável é `AGENTS.md` → este índice RCF → sub-RCF roteada → configuração e implementação → README e demais documentos subordinados.
@@ -44,9 +46,15 @@ Escopo: autoridade arquitetural superior, precedência e roteamento dos contrato
 | Localização e confirmação de fontes de Ellen G. White | [Verificação de fontes EGW](./RCFs/verificacao-fontes-egw.md) |
 | Falhas contornáveis, alternativas e preservação do último estado válido | [Resiliência operacional](./RCFs/resiliencia-operacional.md) |
 | Página `/doe`, meios de doação, QR e retorno de agradecimento | [Doações](./RCFs/doacoes.md) |
-| Publicidade em veículos por aplicativo — minuta parcial sem vigência | [Publicidade Uber em elaboração](./RCFs/publicidade-uber.md) |
+| Publicidade em veículos por aplicativo, contratação e pagamento | [Publicidade Uber](./RCFs/publicidade-uber.md) |
 
-## Validação do roteamento
+## 20. Matriz de reconstrução e gates de conclusão
+
+| Origem | Contrato e artefato verificável | Critério de conclusão |
+|---|---|---|
+| Solicitação registrada em FT | Sub-RCF indicada na tabela e fontes no Git | Comparar o escopo e as decisões humanas com a entrega |
+| Fontes e dados da página | HTML e assets do build produtivo | Validar conteúdo, ações e downloads no artefato renderizado |
+| Publicação autorizada | Execução do GitHub Pages e URL canônica | Conferir a versão servida e preservar o conteúdo fora do escopo |
 
 - Todo link da tabela deve existir e resolver localmente.
 - Cada identificador RCF deve ocorrer em uma única sub-RCF.
