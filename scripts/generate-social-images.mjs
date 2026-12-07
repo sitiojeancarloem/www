@@ -79,16 +79,18 @@ const discoverCoverOverrides = async () => {
 };
 
 const config = JSON.parse(await readFile(configPath, 'utf8'));
+const publicationDomain = (await readFile(path.join(root, 'CNAME'), 'utf8')).trim();
 if (
 	config.schema !== 2 ||
 	config.wide?.width !== 1200 || config.wide?.height !== 630 ||
-	config.square?.width !== 400 || config.square?.height !== 400
+	config.square?.width !== 400 || config.square?.height !== 400 ||
+	config.portrait?.width !== 1080 || config.portrait?.height !== 1350
 ) throw new Error('SOCIAL_IMAGE_CONFIG_INVALIDA');
 
 let previous = { schema: 2, parameters: {}, assets: {} };
 let previousRaw = '';
 try {
-	previousRaw = await readFile(manifestPath, 'utf8');
+	previousRaw = (await readFile(manifestPath, 'utf8')).replace(/\r\n/g, '\n');
 	previous = JSON.parse(previousRaw);
 } catch (error) {
 	if (error.code !== 'ENOENT') throw error;
@@ -212,16 +214,28 @@ for (const definition of definitions) {
 		wide: await buildVariant('wide', wideDefinition, wideSourceBytes, wideSourceStat, wideSourceSha256, config.wide, current?.wide),
 		square: await buildVariant('square', squareDefinition, squareSourceBytes, squareSourceStat, squareSourceSha256, config.square, current?.square),
 	};
+	if (definition.portrait) {
+		const record = next.assets[definition.canonical];
+		record.portrait = await buildVariant('portrait', wideDefinition, wideSourceBytes, wideSourceStat, wideSourceSha256, config.portrait, current?.portrait);
+		for (const variant of [record.wide, record.portrait]) {
+			variant.creator = config.creator;
+			variant.license = config.license;
+			variant.licenseUrl = config.licenseUrl;
+			variant.publicationSite = `https://${publicationDomain}`;
+			variant.creationDate ||= (wideSourceStat.birthtimeMs > 0 ? wideSourceStat.birthtime : wideSourceStat.mtime).toISOString();
+		}
+	}
 }
 
 if (Object.keys(next.assets).length !== definitions.length) throw new Error('SOCIAL_IMAGE_CARDINALIDADE_INVALIDA');
-const expectedTargets = new Set(Object.values(next.assets).flatMap((record) => [record.wide?.target, record.square?.target]).filter(Boolean).map((target) => path.basename(target)));
+const expectedTargets = new Set(Object.values(next.assets).flatMap(record => Object.values(record)).map(variant => path.basename(variant.target)));
 for (const entry of await readdir(outputDirectory)) {
-	if (!/-og(?:-(?:wide|square))?\.(?:jpe?g|png)$/i.test(entry) || expectedTargets.has(entry)) continue;
+	if (!/-og(?:-(?:wide|square|portrait))?\.(?:jpe?g|png)$/i.test(entry) || expectedTargets.has(entry)) continue;
 	if (checkOnly) throw new Error(`SOCIAL_IMAGE_LEGADA:${entry}`);
 	await unlink(path.join(outputDirectory, entry));
 	changed += 1;
 }
 const nextRaw = stableJson(next);
 if (!checkOnly && nextRaw !== previousRaw) await writeFile(manifestPath, nextRaw, 'utf8');
-process.stdout.write(`social_images=ok assets=${Object.keys(next.assets).length} variants=${Object.keys(next.assets).length * 2} changed=${changed}\n`);
+if (checkOnly && nextRaw !== previousRaw) throw new Error('SOCIAL_IMAGE_MANIFESTO_DESATUALIZADO');
+process.stdout.write(`social_images=ok assets=${Object.keys(next.assets).length} variants=${expectedTargets.size} changed=${changed}\n`);

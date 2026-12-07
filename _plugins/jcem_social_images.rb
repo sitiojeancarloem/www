@@ -38,7 +38,8 @@ module Jcem
 
       {
         "wide" => wide_record && wide_record["wide"],
-        "square" => square_record && square_record["square"]
+        "square" => square_record && square_record["square"],
+        "portrait" => square_record && square_record["portrait"]
       }
     end
 
@@ -52,6 +53,7 @@ module Jcem
       square = record["square"]
       header["og_image"] ||= wide["target"] if wide.is_a?(Hash)
       header["og_image_square"] ||= square["target"] if square.is_a?(Hash)
+      header["og_image_portrait"] ||= record["portrait"]["target"] if record["portrait"].is_a?(Hash)
       header["twitter_card"] ||= "summary_large_image"
     end
 
@@ -91,13 +93,13 @@ module Jcem
 
       head.css('meta[property^="og:image"], meta[name="twitter:card"], meta[name="twitter:image"], meta[name="twitter:image:alt"]').remove
       wide = record["wide"]
-      square = record["square"]
+      secondary = record["portrait"] || record["square"]
       card = document.data.dig("header", "twitter_card") == "summary" ? "summary" : "summary_large_image"
-      twitter_variant = card == "summary" && square.is_a?(Hash) ? square : wide
+      twitter_variant = card == "summary" && secondary.is_a?(Hash) ? secondary : wide
       alt = document.data.dig("header", "image_description") || document.data["title"]
       tags = [
         *image_tags(document, wide),
-        *image_tags(document, square),
+        *image_tags(document, secondary),
         meta(document, "twitter:card", card, kind: "name"),
         meta(document, "twitter:image", absolute_url(document.site, twitter_variant["target"]), kind: "name"),
         meta(document, "twitter:image:alt", alt, kind: "name")
