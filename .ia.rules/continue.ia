@@ -303,9 +303,9 @@ contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=FT-117,FT-118
 resultado=Página comercial e minuta renderizadas com e sem JavaScript. Oferta, comprovantes, condições, modelos, preparo da arte, contato e Pix integrados em c635319ecf.
 
-FT-120|nome=Integração e validação da publicidade Uber|escopo=tecnico|tipo=tecnico|status=em_andamento|autorizacao=humana|criado_em=2026-11-16T18:32:22.237Z
+FT-120|nome=Integração e validação da publicidade Uber|escopo=tecnico|tipo=tecnico|status=concluida|autorizacao=humana|criado_em=2026-11-16T18:32:22.237Z
 objetivo=Validar requisitos, rotas, contratos, downloads, QR/cópia, temas, responsividade, acessibilidade, build e regressões.
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=FT-118,FT-119
-resultado=Build e testes locais de navegador aprovados. Merge da main em 573c4bd3f9. Publicação acompanhada na execução 47868207615.
+resultado=Merge 573c4bd3f9 e correção dos anexos 9a9cb6fd75 na main. Deploy 47871495176 validado em produção nas larguras 360, 390 e 1440 px. Seis downloads íntegros, hero, Pix, WhatsApp e minuta conferidos.
