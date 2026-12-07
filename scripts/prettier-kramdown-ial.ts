@@ -1,4 +1,4 @@
-// Extensão local Prettier: associação IAL de tabelas e títulos raiz.
+// Extensão local Prettier: associação IAL de blocos raiz e aninhados.
 // Demais categorias e integração do editor ainda não ativadas.
 
 export function createPlugin(markdownPlugin: any, builders: any): any {
@@ -29,7 +29,7 @@ export function createPlugin(markdownPlugin: any, builders: any): any {
         }
         const pairs = collectBlockIals(ast, source);
         const processed = await basePrinter.preprocess!(ast, options);
-        return wrapBlockIals(processed, pairs);
+        return wrapNestedBlockIals(wrapBlockIals(processed, pairs), source);
       }
     : async function preprocess(ast: any, options: any): Promise<any> {
         const source = sourceMap.get(ast);
@@ -37,7 +37,7 @@ export function createPlugin(markdownPlugin: any, builders: any): any {
           return ast;
         }
         const pairs = collectBlockIals(ast, source);
-        return wrapBlockIals(ast, pairs);
+        return wrapNestedBlockIals(wrapBlockIals(ast, pairs), source);
       };
 
   const print = function print(path: any, options: any, print: any): any[] {
@@ -72,6 +72,18 @@ export function createPlugin(markdownPlugin: any, builders: any): any {
 }
 
 export default createPlugin;
+
+/** Associa IALs dentro de citações/listas sem modificar a AST original.
+ * Usa os offsets do texto original; wrappers já associados não são reprocessados.
+ */
+function wrapNestedBlockIals(node: any, source: string): any {
+  if (!Array.isArray(node?.children)) return node;
+  const children = node.children.map((child: any) => wrapNestedBlockIals(child, source));
+  const prepared = { ...node, children };
+  return ['blockquote', 'listItem'].includes(node.type)
+    ? wrapBlockIals(prepared, collectBlockIals(prepared, source))
+    : prepared;
+}
 
 function wrapBlockIals(ast: any, pairs: Array<{ blockIndex: number; ialIndex: number; raw: string }>): any {
   if (pairs.length === 0) return ast;
