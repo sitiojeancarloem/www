@@ -30,10 +30,64 @@
   .uber-horizon { grid-template-columns: minmax(0, 1fr); }
 }
 
-.uber-intro {
-  width: min(90%, 42rem);
+.uber-body {
+  width: min(90%, 58rem);
   margin: clamp(2rem, 5vw, 4rem) auto;
+  line-height: 1.55;
 }
-
-.uber-intro h1 { margin: 0 0 .5em; }
-.uber-intro p { max-width: 52ch; }
+.uber-body h1 { margin: 0 0 .4em; font-size: clamp(1.9rem, 4.4vw, 3.3rem); }
+.uber-body h2 { margin: 0 0 .55em; line-height: 1.2; }
+.uber-body h3 { margin: 0 0 .4em; }
+.uber-intro > p, .uber-contract { max-width: 62ch; }
+.uber-body > section, .uber-guides { margin-top: clamp(2rem, 5vw, 4rem); }
+.uber-actions, .uber-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.3rem; }
+.uber-actions a, .uber-downloads a, .uber-copy { padding-block: .55rem; }
+.uber-body .uber-primary, .uber-copy {
+  display: inline-block;
+  padding: .65rem 1.1rem;
+  border-radius: .45rem;
+  border: 1px solid #b58223;
+  background: #ffd16a;
+  color: #19202a;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.uber-body .uber-primary:hover, .uber-copy:hover { background: #ffdf9b; color: #111923; }
+.uber-body :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.uber-body [hidden] { display: none; }
+.uber-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,3vw,2rem); }
+.uber-model, .uber-payment, .uber-policy {
+  padding: clamp(1rem,3vw,2rem);
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb,currentColor 24%,transparent);
+  border-radius: .75rem;
+}
+.uber-model { border-top: 3px solid #bf8a2d; }
+.uber-price strong { font-size: 1.65em; }
+.uber-footprint { height: .4rem; background: color-mix(in srgb,currentColor 18%,transparent); border-radius: 1rem; overflow: hidden; }
+.uber-footprint span { display: block; height: 100%; background: #bf8a2d; }
+.uber-formats { margin: 1rem 0 0; font-weight: 700; }
+.uber-formats span { font-weight: 400; }
+.uber-downloads a { font-weight: 700; }
+.uber-steps { display: grid; grid-template-columns: minmax(8rem,1fr) 4fr; gap: 1rem; margin: 0; }
+.uber-steps dt { font-weight: 700; }
+.uber-steps dd { margin: 0; }
+.uber-guides { align-items: start; }
+.uber-guides ul { padding-left: 1.3em; }
+.uber-guides li + li { margin-top: .5em; }
+.uber-policy { background: color-mix(in srgb,#ba882a 8%,transparent); }
+.uber-payment { display: grid; grid-template-columns: minmax(7rem,10rem) minmax(0,1fr); align-items: center; gap: 1.5rem; }
+.uber-payment img { width: 100%; height: auto; aspect-ratio: 1; }
+.uber-payment code { display: block; overflow-wrap: anywhere; user-select: all; }
+.uber-copy { margin: .8rem .6rem 0 0; }
+.uber-contact { margin-top: .8rem; }
+.uber-contract h1 { margin-top: .65em; }
+.uber-contract h2 { margin-top: 1.5em; }
+@media (max-width: 43rem) {
+  .uber-grid, .uber-payment, .uber-steps { grid-template-columns: minmax(0,1fr); }
+  .uber-payment img { max-width: 11rem; }
+  .uber-steps { gap: .2rem; }
+  .uber-steps dd + dt { margin-top: .7rem; }
+}

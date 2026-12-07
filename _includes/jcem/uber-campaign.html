@@ -6,7 +6,80 @@
   <img src="{{ hero_path | relative_url }}" srcset="{{ candidates | strip }}" sizes="(max-width: 40rem) 154vw, (max-width: 68rem) 100vw, 68rem"
        width="2011" height="782" fetchpriority="high" decoding="async" alt="Carro com placas de publicidade nos encostos dos bancos.">
 </div>
-<header class="uber-intro">
-  <h1 id="uber-title">Anuncie no meu Uber</h1>
-  <p>Apresente sua marca aos passageiros com anúncios nos encostos dos bancos durante as viagens por aplicativo.</p>
-</header>
+{% assign campaign = site.data.uber_campaign %}
+{% assign phone = campaign.whatsapp | remove: '+' | remove: ' ' | remove: '(' | remove: ')' | remove: '-' %}
+<div class="uber-body">
+  <header class="uber-intro">
+    <h1 id="{{ include.prefix }}uber-title">Anuncie no meu Uber</h1>
+    <p>Sua marca acompanha os passageiros em placas nos encostos dos bancos. Escolha o espaço para sua arte e pague pelo público transportado durante a campanha.</p>
+    <nav aria-label="Ações da campanha" class="uber-actions">
+      <a class="uber-primary" href="https://wa.me/{{ phone }}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir orçamento</a>
+      <a href="#{{ include.prefix }}modelos">Ver modelos e preços</a>
+    </nav>
+  </header>
+  <section id="{{ include.prefix }}modelos">
+    <h2>Escolha o espaço do anúncio</h2>
+    <p>Mínimo de <strong>{{ campaign.minimum_cents | uber_brl }} por contratação</strong>, por um período de pelo menos <strong>{{ campaign.minimum_days }} dias</strong>. A tarifa vale por passageiro, qualquer que seja a distância ou a duração da viagem.</p>
+    <div class="uber-grid">
+      {% for model in campaign.models %}
+      <article class="uber-model">
+        <h3>{{ model.name }}</h3>
+        <p class="uber-price"><strong>{{ model.rate_cents | uber_brl }}</strong> por passageiro</p>
+        <p>{{ model.share }}% da área horizontal · {{ model.width_cm }} × 5 cm</p>
+        <div class="uber-footprint" aria-hidden="true"><span style="width:{{ model.share }}%"></span></div>
+        <p class="uber-example">Com 150 passageiros, o total é {{ model.rate_cents | times: 150 | at_least: campaign.minimum_cents | uber_brl }}.</p>
+        <p class="uber-formats">Baixar modelo <span>· arte horizontal, 300 dpi</span></p>
+        <div class="uber-downloads">{% assign formats = 'ai,cdr,psd' | split: ',' %}{% for ext in formats %}
+          {% capture path %}/assets/data/anexos/anuncios/uber/{{ model.file }}.{{ ext }}{% endcapture %}
+          <a download href="{{ path | relative_url }}" aria-label="Baixar {{ model.name }} em {{ ext | upcase }}">{{ ext | upcase }}</a>
+        {% endfor %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>Como funciona a cobrança</h2>
+    <dl class="uber-steps">
+      <dt>Reserva</dt><dd>Após combinar a arte, o período e o orçamento pelo WhatsApp, você adianta {{ campaign.advance_percent }}% do valor orçado por Pix. Esse valor entra como crédito na campanha.</dd>
+      <dt>Comprovação</dt><dd>Ao fim de cada jornada ou dia de corridas, você recebe um print da tela do Uber com a apuração. Se a jornada passar da meia-noite, o envio ocorre quando ela terminar.</dd>
+      <dt>Saldo diário</dt><dd>Multiplicamos os passageiros transportados pela tarifa escolhida. Quando o acumulado supera o total já pago, a diferença é cobrada no dia. Sem o pagamento imediato comunicado pelo WhatsApp, o prestador pode suspender a veiculação.</dd>
+      <dt>Encerramento</dt><dd>Vale o maior valor entre o consumo e o mínimo de {{ campaign.minimum_cents | uber_brl }}. O mínimo permanece devido mesmo com poucas viagens. Qualquer pagamento acima do total devido é devolvido após o término do anúncio.</dd>
+    </dl>
+  </section>
+  <div class="uber-grid uber-guides">
+    <section>
+      <h2>Prepare a arte</h2>
+      <p>Imprima em material adesivo no tamanho do modelo, em escala de 100%. Em gráfica, confirme a sangria com o fornecedor. A referência é <strong>3 mm por lado</strong>. Mantenha textos e logotipos a pelo menos <strong>5 mm das bordas da sangria</strong>.</p>
+      <p>Uma gráfica local ou um serviço como a Printi pode oferecer maior previsibilidade de corte e acabamento. Para imprimir em casa ou na papelaria, estas duas folhas aceitam laser e jato de tinta.</p>
+      <ul>
+        <li><strong>Papel branco fosco autoadesivo.</strong> A etiqueta Pimaco A4267 tem 200 × 288,5 mm e adesivo permanente. Confira a área imprimível e recorte após imprimir. <a href="https://s3.amazonaws.com/lepok.w/imagens-pimaco/catalogo/catalogo_pimaco.pdf#page=12">Catálogo Pimaco</a></li>
+        <li><strong>Kraft fosco autoadesivo A4.</strong> O fundo marrom favorece arte de alto contraste. Confira se a impressora aceita a folha com o liner e faça uma prova antes da tiragem. <a href="https://www.fortinipaper.com.br/produtos/papel-kraft-adesivo-a4-impressao-jato-de-tinta-e-laser-100-folhas/">Ficha da Fortini</a></li>
+      </ul>
+    </section>
+    <section class="uber-policy">
+      <h2>Anúncios não aceitos</h2>
+      <ul>
+        <li>Produtos, serviços ou atividades ilícitos.</li>
+        <li>Horóscopos, cartomantes e similares.</li>
+        <li>Bebidas alcoólicas.</li>
+        <li>Anúncios e venda de artigos espiritualistas, políticos ou religiosos.</li>
+      </ul>
+    </section>
+  </div>
+  <section class="uber-payment" data-uber-pix>
+    <img alt="QR Code Pix da publicidade no veículo" width="200" height="200" loading="lazy" src="{{ '/assets/images/anuncie-uber/pix.svg' | relative_url }}">
+    <div><h2>Pagamento por Pix</h2>
+      <p>Após acertar a campanha pelo WhatsApp, escaneie o código ou use a chave. Confira o recebedor no aplicativo do seu banco e informe o valor combinado.</p>
+      <code>{{ campaign.pix.key | escape }}</code>
+      <button type="button" class="uber-copy" hidden>Copiar chave Pix</button>
+      <span role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <section>
+    <h2>Contrato e atendimento</h2>
+    <p>Leia as condições antes de contratar. A identificação das partes, a arte escolhida, o período e o orçamento constarão do instrumento individual. O serviço é oferecido de forma independente da plataforma Uber.</p>
+    <div class="uber-actions"><a class="uber-primary" href="https://wa.me/{{ phone }}">Conversar pelo WhatsApp</a>
+    <a href="{{ '/anuncie/uber/contrato/' | relative_url }}">Ler a minuta do contrato</a></div>
+    <p class="uber-contact">WhatsApp comercial · {{ campaign.whatsapp }}</p>
+  </section>
+</div>

@@ -1,0 +1,15 @@
+{
+  "whatsapp": "+55 (19) 3091-6710",
+  "pix": {
+    "key": "1ed2798f-86dc-41a3-b863-30e890d60e10",
+    "name": "Jean Carlo EM",
+    "city": "Pirassununga"
+  },
+  "minimum_cents": 5000,
+  "minimum_days": 7,
+  "advance_percent": 50,
+  "models": [
+    {"name": "Área integral", "share": 100, "width_cm": "18,3", "rate_cents": 50, "file": "modelo-adesivo-18x5"},
+    {"name": "Faixa parcial", "share": 60, "width_cm": "11", "rate_cents": 40, "file": "modelo-adesivo-11x5"}
+  ]
+}
