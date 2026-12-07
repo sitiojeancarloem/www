@@ -2,6 +2,10 @@
 	"schema": 2,
 	"wide": { "width": 1200, "height": 630 },
 	"square": { "width": 400, "height": 400 },
+	"portrait": { "width": 1080, "height": 1350 },
+	"creator": "Jean Carlo EM",
+	"license": "CC-BY-NC-SA-4.0",
+	"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 	"jpegQuality": 88,
 	"pngCompressionLevel": 9,
 	"peripheralBlur": 18,
@@ -58,8 +62,15 @@
 		},
 		{
 			"id": "agradecimento-doacoes",
+			"portrait": true,
 			"canonical": "/assets/images/doacoes/agradecimento-cover.webp",
 			"source": "assets/images/doacoes/agradecimento-original.png"
+		},
+		{
+			"id": "anuncie-uber",
+			"portrait": true,
+			"canonical": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
+			"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png"
 		}
 	]
 }
