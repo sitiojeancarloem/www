@@ -1,7 +1,8 @@
 <meta name="apple-mobile-web-app-title" content="JeanCarloEM" />
-{% if page.url == '/anuncie/uber/' %}
+{% if page.classes contains 'uber-campaign' %}
 <link rel="stylesheet" href="{{ '/assets/css/uber-campaign.css' | relative_url }}" />
 {% endif %}
+{% if page.url == '/anuncie/uber/' %}<script defer src="{{ '/assets/js/uber-campaign.js' | relative_url }}"></script>{% endif %}
 
 <link
 	rel="icon"
