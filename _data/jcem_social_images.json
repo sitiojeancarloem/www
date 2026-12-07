@@ -730,6 +730,51 @@
 				"generatedAtUtc": "2026-09-25T02:01:41.837Z"
 			},
 			"contexts": {}
+		},
+		"/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp": {
+			"wide": {
+				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
+				"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+				"sourceBytes": 1762455,
+				"parametersSha256": "ab3f049ab6017b9d45c984d64a03695a00c594808ca0a8ac5a4fc57ae14a1669",
+				"overlaySource": "",
+				"overlaySha256": "",
+				"width": 1200,
+				"height": 630,
+				"sourceMtimeUtc": "2026-12-07T15:17:21.934Z",
+				"creationDate": "2026-12-07T17:19:29.420Z",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"creator": "Jean Carlo EM",
+				"publicationSite": "https://www.jeancarloem.com",
+				"target": "/assets/images/social/anuncie-uber-og-wide.jpg",
+				"targetSha256": "94545caa147e781616975780e506d937999a4917f47deb02384308f9424efa82",
+				"targetBytes": 56103,
+				"mediaType": "image/jpeg",
+				"generatedAtUtc": "2026-12-07T17:19:33.290Z"
+			},
+			"portrait": {
+				"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png",
+				"sourceSha256": "fa48e7c05dfe04331143ecd1f5e0215edbae5160a3ba834e2449f40e462848f4",
+				"sourceBytes": 1762455,
+				"parametersSha256": "ab3f049ab6017b9d45c984d64a03695a00c594808ca0a8ac5a4fc57ae14a1669",
+				"overlaySource": "",
+				"overlaySha256": "",
+				"width": 1080,
+				"height": 1350,
+				"sourceMtimeUtc": "2026-12-07T15:17:21.934Z",
+				"creationDate": "2026-12-07T17:19:29.420Z",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"creator": "Jean Carlo EM",
+				"publicationSite": "https://www.jeancarloem.com",
+				"target": "/assets/images/social/anuncie-uber-og-portrait.jpg",
+				"targetSha256": "bbc1ae42bde630299a9a3ec488e411ccd332423094416c075a5afcd6eb597523",
+				"targetBytes": 78261,
+				"mediaType": "image/jpeg",
+				"generatedAtUtc": "2026-12-07T17:19:36.535Z"
+			},
+			"contexts": {}
 		}
 	}
 }

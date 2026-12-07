@@ -12,6 +12,11 @@
 	"creator": "Jean Carlo EM",
 	"assets": [
 		{
+			"id": "anuncie-uber",
+			"canonical": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
+			"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png"
+		},
+		{
 			"id": "devaneios-grande",
 			"canonical": "/assets/images/posts/devaneios/devaneios-grande.png",
 			"source": "assets/images/posts/devaneios/devaneios-grande.png"
