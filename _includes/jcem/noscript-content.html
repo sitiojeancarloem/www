@@ -4,7 +4,9 @@
 	{% include footer/after_footer.html %}
 	{% include masthead.html logo=logo_path reduced=true class='jcem-noscript-masthead' nav_label='Navegação sem JavaScript' static_fragment=true %}
 
-	{% unless page.url == '/doe/' %}
+	{% if page.url == '/doe/' %}
+	{% include jcem/post-featured-image.html style='wide' %}
+	{% else %}
 	<figure
 		class="jcem-featured-image jcem-featured-image--wide jcem-noscript-featured"
 		aria-label="Imagem destacada da página sem JavaScript"
@@ -16,7 +18,7 @@
 			decoding="async"
 		/>
 	</figure>
-	{% endunless %}
+	{% endif %}
 
 	<div class="initial-content jcem-noscript-initial">
 		<main class="jcem-noscript-content">

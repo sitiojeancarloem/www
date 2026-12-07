@@ -12,6 +12,11 @@
 	"creator": "Jean Carlo EM",
 	"assets": [
 		{
+			"id": "doacao-que-aquece-coracoes",
+			"canonical": "/assets/images/doacoes/doacao-que-aquece-coracoes.webp",
+			"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png"
+		},
+		{
 			"id": "anuncie-uber",
 			"canonical": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
 			"source": "assets/images/anuncie-uber/anuncie-no-meu-uber.png"

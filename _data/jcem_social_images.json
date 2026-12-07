@@ -74,6 +74,51 @@
 			},
 			"contexts": {}
 		},
+		"/assets/images/doacoes/doacao-que-aquece-coracoes.webp": {
+			"wide": {
+				"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png",
+				"sourceSha256": "717f6cceb350c8049078448c1d5afce785bb199f930764f3375b7fefd3844530",
+				"sourceBytes": 1679070,
+				"parametersSha256": "ab3f049ab6017b9d45c984d64a03695a00c594808ca0a8ac5a4fc57ae14a1669",
+				"overlaySource": "",
+				"overlaySha256": "",
+				"width": 1200,
+				"height": 630,
+				"sourceMtimeUtc": "2026-12-07T17:36:19.620Z",
+				"creationDate": "2026-12-07T17:32:09.430Z",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"creator": "Jean Carlo EM",
+				"publicationSite": "https://www.jeancarloem.com",
+				"target": "/assets/images/social/doacao-que-aquece-coracoes-og-wide.jpg",
+				"targetSha256": "55ae79ef8539b381f3366d65d8c1f6e1403f3096a03354103ae2a0cb1f05ff82",
+				"targetBytes": 40993,
+				"mediaType": "image/jpeg",
+				"generatedAtUtc": "2026-12-07T17:36:24.302Z"
+			},
+			"portrait": {
+				"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png",
+				"sourceSha256": "717f6cceb350c8049078448c1d5afce785bb199f930764f3375b7fefd3844530",
+				"sourceBytes": 1679070,
+				"parametersSha256": "ab3f049ab6017b9d45c984d64a03695a00c594808ca0a8ac5a4fc57ae14a1669",
+				"overlaySource": "",
+				"overlaySha256": "",
+				"width": 1080,
+				"height": 1350,
+				"sourceMtimeUtc": "2026-12-07T17:36:19.620Z",
+				"creationDate": "2026-12-07T17:32:09.430Z",
+				"license": "CC-BY-NC-SA-4.0",
+				"licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"creator": "Jean Carlo EM",
+				"publicationSite": "https://www.jeancarloem.com",
+				"target": "/assets/images/social/doacao-que-aquece-coracoes-og-portrait.jpg",
+				"targetSha256": "41042425f606f224e80bb3aa71cb75879e5b6ce20c315de2bf8b7408d2e4bdda",
+				"targetBytes": 67004,
+				"mediaType": "image/jpeg",
+				"generatedAtUtc": "2026-12-07T17:36:27.538Z"
+			},
+			"contexts": {}
+		},
 		"/assets/images/fixtures/covers/triptych-central.svg": {
 			"wide": {
 				"source": "assets/images/fixtures/covers/triptych-central.svg",
