@@ -246,23 +246,23 @@ verificacoes=Fixtures reais2baseurls/paridade/paginação/idempotência/colisõe
 pendencias=Aceite humano externo. Logo/fontes externos bloqueados no teste isolado; NoJS preserva aviso genérico, sem agradecimento. Workflow e cadeia global nasFT110/111; sem publish/push nem mutação remota PayPal.
 historico=.ia.rules/state/history/FT-109.ia|sha256=ff36a563b255249f63f66274220a8779f0966ea7ecd4137c35999c5338a59223
 
-FT-110|nome=Automação de assets de doação|escopo=tecnico|status=em_andamento|autorizacao=humana
+FT-110|nome=Automação de assets de doação|escopo=tecnico|status=concluida|autorizacao=humana
 objetivo=Implementar workflow mensal único para validar ícones oficiais, MIME, integridade, identidade e fallback.
 origem=.ia.rules/state/requests/FT-106/prompt.md
 contexto=.ia.rules/state/contexts/FT-110/retomada.md
 dependencias=FT-107
 resultado=CLI, fallback finito, inspeção, publicação local e workflow mensal read-only implementados.
 verificacoes=Catálogo de8assets com filhos reais offline; check:documentation e check aprovados; build:prod isolado aprovado; cabeçalhos preservados por build:ts.
-pendencias=Incorporação ao ramo padrão e execução remota do workflow. Push automático de reparos aguarda autorização específica.
+resultado_remoto=Workflow executado na main com sucesso em 47875293732. Modo de operação preservado com permissões de leitura.
 
-FT-111|nome=Integração e validação da experiência de doações|escopo=tecnico|status=em_andamento|autorizacao=humana
+FT-111|nome=Integração e validação da experiência de doações|escopo=tecnico|status=concluida|autorizacao=humana
 objetivo=Validar JSON→UI, QR, payloads, temas, responsividade, teclado, retorno PayPal, assets, workflow e build.
 origem=.ia.rules/state/requests/FT-106/prompt.md
 contexto=.ia.rules/state/contexts/FT-111/retomada.md
 dependencias=FT-108,FT-109,FT-110
 resultado=Integração local exercitada; contraste da paginação corrigido em1631dea2d0.
 verificacoes=Build produtivo isolado aprovado; controle negativo U5-negative e matriz U5-positive/U6-desktop/U7-{ultrawide,wide,reduced,side,mobile} aprovados nas rotas e temas registrados.
-pendencias=Incorporação no ramo padrão e execução remota do workflow FT110; push automático aguarda autorização específica; aceite humano externo. Q8S251ea359 pendente por recibo indisponível após interrupção.
+resultado_remoto=Publicação 47875703496 conferida em 1440, 390 e 360 px. Seis meios, cópias, cinco QRs baixáveis e retorno verificados. Aceite humano externo e Q8S251ea359 histórico permanecem pendentes.
 
 FT-112|nome=Revisão integral da carta aberta|escopo=negocio|status=concluida|autorizacao=humana|retomada=2026-10-17|conclusao=2026-10-18T07:53:08.652Z|validacao=pendente_desenvolvedor
 contexto=.ia.rules/state/contexts/FT-112/M13-recuperacao/checkpoint.md
