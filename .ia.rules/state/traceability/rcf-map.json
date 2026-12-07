@@ -4,6 +4,33 @@
   "entries": [
     {
       "artifacts": [
+        "_config.yml"
+      ],
+      "commit": "e9f67f8b2b20fe78a3d270cb47976b562b3e3e17",
+      "ft": "FT-116",
+      "id": "5c92fff731f9db9fad757443",
+      "line": 12,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "af6af6232e00e73ae261b22e7d53bd549141d9dde2d71c644b9cca61b9bbef29",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "_posts/2026-08-11-bate-papo-eventos-finais-a-heranca-dos-santos.md",
+        "_posts/2026-08-11-bate-papo-eventos-finais-rumo-ao-lar-viagem-dos-remidos-coroas-e-recompensa-celestial.md"
+      ],
+      "commit": "548195e913150027898de55ae9cf81af9a664ec3",
+      "ft": "FT-116",
+      "id": "9774efd510e9f470dc3b5bc7",
+      "line": 13,
+      "rcf": "RCFs/bate-papo.md",
+      "sentenceSha256": "47321c33e2fb7a6b6de84ab5f6e62456facffa1cadef663ae5384ac520779710",
+      "state": "synchronized",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         ".ia.rules/local/skills/editorial-accessibility-review/SKILL.md",
         ".ia.rules/local/skills/editorial-accessibility-review/descriptor.json",
         "scripts/test_editorial_accessibility_policy.rb"
