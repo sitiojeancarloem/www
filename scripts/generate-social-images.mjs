@@ -90,7 +90,7 @@ if (
 let previous = { schema: 2, parameters: {}, assets: {} };
 let previousRaw = '';
 try {
-	previousRaw = await readFile(manifestPath, 'utf8');
+	previousRaw = (await readFile(manifestPath, 'utf8')).replace(/\r\n/g, '\n');
 	previous = JSON.parse(previousRaw);
 } catch (error) {
 	if (error.code !== 'ENOENT') throw error;
