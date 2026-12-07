@@ -282,30 +282,30 @@ resultado_parcial=Integrações preservadoras commitadas em 5d4254371f e 4e23e3a
 pendencias=Concluir validações globais e preservar alterações locais remanescentes. Estado de rastreamento registrado no checkpoint; demais FTs e página Uber continuam pendentes.
 historico_impedimentos=Rejeição inicial de staging/commit herdado e R5 CONTEXT_CAPACITY foram reconciliados por escopo fechado e evidências reaproveitadas; não constituem bloqueio atual do merge.
 
-FT-117|nome=Normatização da página de anúncio Uber|escopo=tecnico|tipo=implementacao_normativa|status=em_andamento|autorizacao=humana|criado_em=2026-11-16T18:32:22.234Z
+FT-117|nome=Normatização da página de anúncio Uber|escopo=tecnico|tipo=implementacao_normativa|status=concluida|autorizacao=humana|criado_em=2026-11-16T18:32:22.234Z
 objetivo=Consolidar requisitos completos, inspecionar fontes e estabelecer RCF verificável sem inventar dados ou decisões comerciais.
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=
-pendencias=Gate global RCF_DEGRADED; ver gate-rcf-U13.md. Hero publicado. Ocupação parcial de 60%, devolução do excedente, cobrança diária, mínimo e dois materiais documentados. Conferir identificação/contato e PIX comercial, obter revisão jurídica da minuta e validar entrega comercial. Ver contextos/FT-117/master.md e requests/FT-117/condicoes-2026-12-07.md.
+resultado=RCF_OK em dev e no recorte da main; dados comerciais fornecidos no pedido publicacao-comercial.md. Revisão jurídica do instrumento individual permanece humana.
 
-FT-118|nome=Dados e arquivos da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=registrada_bloqueada_por_dependencia|autorizacao=pendente_pos_norma|criado_em=2026-11-16T18:32:22.235Z
+FT-118|nome=Dados e arquivos da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=concluida|autorizacao=humana|criado_em=2026-11-16T18:32:22.235Z
 objetivo=Implementar dados reais, arquivos/modelos e integrações reutilizáveis de pagamento conforme norma concluída.
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=FT-117
-pendencias=Preparar configuração comercial segregada e os seis downloads AI/CDR/PSD na fonte da publicação após FT-117. Adiantamento de 50% do orçamento definido; devolução após o encerramento. Não confundir os dados comerciais com os de doação.
+resultado=Configuração comercial separada em _data/uber_campaign.json; seis originais e biblioteca de QR integrados em 22f4cef341.
 
-FT-119|nome=Página e contrato da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=registrada_bloqueada_por_dependencia|autorizacao=pendente_pos_norma|criado_em=2026-11-16T18:32:22.236Z
+FT-119|nome=Página e contrato da publicidade Uber|escopo=tecnico|tipo=implementacao_codigo|status=concluida|autorizacao=humana|criado_em=2026-11-16T18:32:22.236Z
 objetivo=Implementar página integrada ao tema, publicidade, downloads, contato e minuta contratual aderente à fonte.
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=FT-117,FT-118
-pendencias=Aguardar dependências; não inventar condições nem afirmar validade jurídica definitiva.
+resultado=Página comercial e minuta renderizadas com e sem JavaScript. Oferta, comprovantes, condições, modelos, preparo da arte, contato e Pix integrados em c635319ecf.
 
-FT-120|nome=Integração e validação da publicidade Uber|escopo=tecnico|tipo=tecnico|status=registrada_bloqueada_por_dependencia|autorizacao=pendente_pos_norma|criado_em=2026-11-16T18:32:22.237Z
+FT-120|nome=Integração e validação da publicidade Uber|escopo=tecnico|tipo=tecnico|status=em_andamento|autorizacao=humana|criado_em=2026-11-16T18:32:22.237Z
 objetivo=Validar requisitos, rotas, contratos, downloads, QR/cópia, temas, responsividade, acessibilidade, build e regressões.
 origem=TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd
 contexto=.ia.rules/state/contexts/FT-117/master.md
 dependencias=FT-118,FT-119
-pendencias=Aguardar implementação e manter gates não executados/falhos explicitamente pendentes.
+resultado=Build e testes locais de navegador aprovados. Merge da main em 573c4bd3f9. Publicação acompanhada na execução 47868207615.

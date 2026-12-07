@@ -5,7 +5,7 @@
   "integrity": "sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==",
   "license": "MIT",
   "licenseSource": "https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/js2.0.4/LICENSE",
-  "purpose": "Local QR required by RCFs/doacoes.md; use only on donation feature",
+  "purpose": "Local QR encoding for explicitly configured site payments, including vehicle advertising",
   "files": [
     {
       "file": "qrcode.mjs",
