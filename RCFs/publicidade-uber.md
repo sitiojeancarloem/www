@@ -7,7 +7,7 @@ Evidência parcial de materiais: [A4267 — fatos e limites](../.ia.rules/state/
 
 Fonte: TODO.ia.md@812f6270fb2c5470bd222464cb938669b767d2dd, linhas 824–972. Transposição literal com remoção apenas do marcador de tarefa e dois espaços de aninhamento; sem síntese ou novas condições.
 
-Adendo de fonte em revisão: o TODO de trabalho também admite `/anuncie:uber` e `/anuncie:uber/contrato` como alternativas. A transposição do blob acima permanece íntegra; a rota definitiva não foi escolhida nem implementada por inferência.
+A página tem URL canônica [https://www.jeancarloem.com/anuncie/uber/](https://www.jeancarloem.com/anuncie/uber/), confirmada pelo permalink e pelo HTML publicado. As alternativas de rota e a divergência de percentuais abaixo pertencem à transposição histórica. Para a oferta atual, prevalecem as decisões de 7 de dezembro ao final deste documento.
 
 ## Escopo, experiência, elegibilidade e modelos
 
@@ -196,3 +196,13 @@ Fonte humana: [UBER-HERO-20261207](../.ia.rules/state/requests/FT-117/hero-2026-
 - A validação DEVE inspecionar render real em claro/escuro, mobile/tablet/desktop/tela ampla, orientações, DPR1/2, resize e zoom200%, comprovando preservação da composição, continuidade lateral, ausência de overflow/reflow indevido e ausência de regressão na 404; capturas e ledger DEVEM distinguir observação de expectativa. [df47789]
 
 Implementação: FT118 deriva assets; FT119 integra o hero à página; FT120 valida. Plano, regiões e limites em [contexto visual](../.ia.rules/state/contexts/FT-117/hero-2026-12-07.md). Rotas e contratação continuam subordinadas à norma integral e às dependências existentes; este pedido visual não resolve pendências comerciais ou gate global.
+
+## Decisões posteriores para a oferta comercial
+
+A oferta parcial ocupa **60% da área horizontal** e custa R$ 0,40 por passageiro. A referência a 50% no critério histórico de ocupação foi superada. O adiantamento continua sendo 50% do valor orçado. A apuração usa passageiros efetivamente transportados, independentemente de distância ou duração. O total por período é o maior entre R$ 50 e o produto da tarifa pelo número de passageiros. Abaixo do mínimo, o contrato custa R$ 50 e esse mínimo não tem estorno. O excedente é cobrado diariamente. Se o pagamento comunicado não for imediato, o prestador fica desobrigado de continuar a veiculação. [Decisões comerciais](../.ia.rules/state/requests/FT-117/condicoes-2026-12-07.md)
+
+O adiantamento é crédito do contratante. Durante a campanha, a cobrança diária considera apenas o consumo comprovado que exceder o total já pago. No encerramento, apura-se o total do período com o mínimo contratual. Se o total pago superar o devido, devolve-se a diferença depois de encerrado o período de anúncio. No exemplo confirmado, R$ 100 adiantados e R$ 70 de consumo resultam em R$ 30 de devolução.
+
+Os modelos em AI de 18,3 × 5 cm e 11 × 5 cm correspondem às modalidades integral e parcial. Manter as dimensões dos arquivos. A folha comporta o corte integral com sangria de 3 mm (189 × 56 mm) e o parcial (116 × 56 mm). Conferir a área imprimível da máquina e as marcas de corte do fornecedor. Duas opções domésticas documentadas são o papel branco fosco autoadesivo A4267 e o kraft fosco autoadesivo A4 da Fortini. Para cada referência, as fichas indicam impressão a laser e a jato de tinta. No kraft, verificar gramatura suportada e contraste da arte sobre o fundo marrom. [Catálogo Pimaco, p. 12](https://s3.amazonaws.com/lepok.w/imagens-pimaco/catalogo/catalogo_pimaco.pdf#page=12) · [Ficha do kraft A4](https://www.fortinipaper.com.br/produtos/papel-kraft-adesivo-a4-impressao-jato-de-tinta-e-laser-100-folhas/)
+
+O WhatsApp comercial requer número com DDI e DDD. Seu valor, os dados de recebimento comercial e a identificação pública do prestador dependem de fornecimento. A campanha utiliza configuração segregada das doações. O contrato definitivo requer revisão jurídica. [Pedido de implementação integral](../.ia.rules/state/requests/FT-117/pagina-integral-2026-12-07.md)
