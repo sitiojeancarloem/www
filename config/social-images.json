@@ -67,6 +67,12 @@
 			"source": "assets/images/doacoes/agradecimento-original.png"
 		},
 		{
+			"id": "doacao-que-aquece-coracoes",
+			"portrait": true,
+			"canonical": "/assets/images/doacoes/doacao-que-aquece-coracoes.webp",
+			"source": "assets/images/doacoes/doacao-que-aquece-coracoes.png"
+		},
+		{
 			"id": "anuncie-uber",
 			"portrait": true,
 			"canonical": "/assets/images/responsive/anuncie-uber/anuncie-uber-1920w.webp",
