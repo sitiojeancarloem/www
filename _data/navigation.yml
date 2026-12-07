@@ -3,6 +3,8 @@ main:
     url: /
   - title: 'Sobre'
     url: /Sobre/
+  - title: 'Doe'
+    url: /doe/
   - title: 'Mapa do Site'
     url: /mapa
   - title: 'Feds RSS'

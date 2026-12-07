@@ -41,6 +41,7 @@ As solicitações ficam vinculadas à FT em [estado canônico](./.ia.rules/conti
 | Documentação de uso, exemplos, ilustrações e metadados do projeto | [Documentação e metadados](./RCFs/documentacao-e-metadados.md) |
 | Modus operandi especializado da IA e projeção local | [Operação especializada da IA](./RCFs/operacao-da-ia.md) |
 | Leitura acessível, TTS, pronúncia e gráficos semânticos | [Leitura acessível e TTS](./RCFs/leitura-acessivel-e-tts.md) |
+| Página `/doe`, meios de doação, QR e retorno de agradecimento | [Doações](./RCFs/doacoes.md) |
 | Publicidade em veículos por aplicativo, contratação e pagamento | [Publicidade Uber](./RCFs/publicidade-uber.md) |
 
 ## 20. Matriz de reconstrução e gates de conclusão
