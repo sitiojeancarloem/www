@@ -317,6 +317,36 @@
 				"generatedAtUtc": "2026-08-28T01:19:39.017Z"
 			}
 		},
+		"/assets/images/doacoes/agradecimento-cover.webp": {
+			"wide": {
+				"source": "assets/images/doacoes/agradecimento-original.png",
+				"sourceSha256": "a45ff4137f7ef5c2e5384c40c0a5010300713cb5f559e64f5732d0b692f035eb",
+				"sourceBytes": 1646971,
+				"sourceMtimeUtc": "2026-12-07T17:05:35.869Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/agradecimento-doacoes-og-wide.jpg",
+				"targetSha256": "c5334e823de7979be4bbcb00832ce6d5e0de2cb79bbf5652fabe3f3461460dde",
+				"targetBytes": 52116,
+				"mediaType": "image/jpeg",
+				"width": 1200,
+				"height": 630,
+				"generatedAtUtc": "2026-12-07T17:08:23.378Z"
+			},
+			"square": {
+				"source": "assets/images/doacoes/agradecimento-original.png",
+				"sourceSha256": "a45ff4137f7ef5c2e5384c40c0a5010300713cb5f559e64f5732d0b692f035eb",
+				"sourceBytes": 1646971,
+				"sourceMtimeUtc": "2026-12-07T17:05:35.869Z",
+				"parametersSha256": "b627e73e90e5065f785e716921aa7e2332ccdb6da4d75be32eed0212ad1fb264",
+				"target": "/assets/images/social/agradecimento-doacoes-og-square.jpg",
+				"targetSha256": "86b89e7db5af40850fdaba31617b3b5670da8a03c9f220e7e3dd228eb967b07f",
+				"targetBytes": 14612,
+				"mediaType": "image/jpeg",
+				"width": 400,
+				"height": 400,
+				"generatedAtUtc": "2026-12-07T17:08:23.954Z"
+			}
+		},
 		"/assets/images/fixtures/covers/triptych-central.svg": {
 			"wide": {
 				"source": "assets/images/fixtures/covers/triptych-central.svg",
