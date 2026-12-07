@@ -752,28 +752,29 @@ Este arquivo preserva demandas do desenvolvedor. Estados operacionais seguem a g
   - CTA DEVE ser claro, cordial, seguro e abrir o fluxo oficial do PayPal sem intermediários indevidos.
 
 ✅ **Criar `/doe/obrigado` como retorno/agradecimento do PayPal**
-  - Criar URI pública exata `/doe/obrigado`.
-  - A página DEVE **espelhar continuamente a página inicial do domínio**, inclusive após futuras alterações na home; É PROIBIDO manter uma cópia estática sujeita a divergência tanto quanto tecnicamente possível, viável e eficiente, caso conrário, implemente em tempo de build replica já alterada e adaptada.
-  - A implementação DEVE reutilizar/derivar a estrutura, conteúdo e componentes canônicos da home conforme a arquitetura real, evitando duplicação e drift.
-  - Única especialização estrutural:
-    - substituir o destaque/hero atual da home — inclusive eventual imagem, slider ou carrossel presente ou futuro — por um bloco de agradecimento;
-    - remover nesse contexto o título principal próprio do hero/slider/carrossel substituído;
-    - após o bloco de agradecimento, o restante da home DEVE seguir normalmente e permanecer equivalente à raiz.
 
-  - O bloco superior DEVE conter, nesta ordem:
-    1. imagem **edge-to-edge**, em estilo visual “infinito”;
-    2. título, como título normal de artigo: **`Obrigado`**;
-    3. mensagem de agradecimento **cordial, simples, direta, clara, objetiva e sucinta**.
+- Criar URI pública exata `/doe/obrigado`.
+- A página DEVE **espelhar continuamente a página inicial do domínio**, inclusive após futuras alterações na home; É PROIBIDO manter uma cópia estática sujeita a divergência tanto quanto tecnicamente possível, viável e eficiente, caso conrário, implemente em tempo de build replica já alterada e adaptada.
+- A implementação DEVE reutilizar/derivar a estrutura, conteúdo e componentes canônicos da home conforme a arquitetura real, evitando duplicação e drift.
+- Única especialização estrutural:
+  - substituir o destaque/hero atual da home — inclusive eventual imagem, slider ou carrossel presente ou futuro — por um bloco de agradecimento;
+  - remover nesse contexto o título principal próprio do hero/slider/carrossel substituído;
+  - após o bloco de agradecimento, o restante da home DEVE seguir normalmente e permanecer equivalente à raiz.
 
-  - A imagem:
-    - DEVE ser atraente, bonita, profissional, elegante, amistosa e acolhedora, **sem parecer fria ou distante**;
-    - DEVE ser predominantemente ilustrativa/simbólica de agradecimento e **evitar texto embutido**;
-    - DEVE obedecer às normas vigentes de proporção, composição e adequação ao efeito infinito;
-    - PODE usar composição central + `pattern-left` + `pattern-right`, inclusive patterns predominantemente cromáticos, se tecnicamente mais adequado;
-    - imagem central e patterns DEVEM possuir **casamento visual perfeito, continuidade e fluidez**, sem emendas perceptíveis, cortes abruptos ou diferenças incompatíveis de cor, luz, textura, escala ou perspectiva;
-    - a geração/derivação dos três segmentos DEVE considerar conjuntamente o resultado final, não tratá-los como imagens independentes desconectadas.
+- O bloco superior DEVE conter, nesta ordem:
+  1. imagem **edge-to-edge**, em estilo visual “infinito”;
+  2. título, como título normal de artigo: **`Obrigado`**;
+  3. mensagem de agradecimento **cordial, simples, direta, clara, objetiva e sucinta**.
 
-  - Se a integração do PayPal permitir configurar o retorno no próprio repositório/fluxo existente, apontá-lo para `/doe/obrigado` (nota: já está configurado diretamente no paypal o retorno); se depender de configuração externa não disponível no estado real, NÃO presumir alteração e deixar o destino inequivocamente preparado/documentado.
+- A imagem:
+  - DEVE ser atraente, bonita, profissional, elegante, amistosa e acolhedora, **sem parecer fria ou distante**;
+  - DEVE ser predominantemente ilustrativa/simbólica de agradecimento e **evitar texto embutido**;
+  - DEVE obedecer às normas vigentes de proporção, composição e adequação ao efeito infinito;
+  - PODE usar composição central + `pattern-left` + `pattern-right`, inclusive patterns predominantemente cromáticos, se tecnicamente mais adequado;
+  - imagem central e patterns DEVEM possuir **casamento visual perfeito, continuidade e fluidez**, sem emendas perceptíveis, cortes abruptos ou diferenças incompatíveis de cor, luz, textura, escala ou perspectiva;
+  - a geração/derivação dos três segmentos DEVE considerar conjuntamente o resultado final, não tratá-los como imagens independentes desconectadas.
+
+- Se a integração do PayPal permitir configurar o retorno no próprio repositório/fluxo existente, apontá-lo para `/doe/obrigado` (nota: já está configurado diretamente no paypal o retorno); se depender de configuração externa não disponível no estado real, NÃO presumir alteração e deixar o destino inequivocamente preparado/documentado.
 
 - [ ] **Automatizar iconização confiável e verificação periódica**
   - Moedas, **redes e provedores/meios de pagamento**, incluindo PayPal, DEVEM compartilhar o mesmo sistema de resolução/validação de ícones quando aplicável.
@@ -821,7 +822,7 @@ Este arquivo preserva demandas do desenvolvedor. Estados operacionais seguem a g
   - Cobrir EPUB, PDF, normalização de variante, contexto, paginação, divergência, ausência, limite e dependência indisponível.
   - Validar uma obra real da biblioteca em modo somente leitura e provar que o draft e a biblioteca externa permaneceram inalterados.
 
-- [ ] Criar página `/anuncie/uber` para divulgação e contratação de publicidade em placas afixadas nos bancos de veículos utilizados em corridas por aplicativo
+- [ ] Criar página `/anuncie/uber` ou `/anuncie:uber` para divulgação e contratação de publicidade em placas afixadas nos bancos de veículos utilizados em corridas por aplicativo
   - **Objetivo e integração visual**
     - Criar uma página comercial completa, preservando a identidade visual, o tema, a estilização, os componentes e os padrões de UX/UI já utilizados no blog/site.
     - A página deve ser bonita, elegante, profissional, atraente, responsiva e persuasiva, com informações bem organizadas, hierarquia visual clara, boa diagramação, iconização apropriada e leitura facilitada em dispositivos móveis e desktops.
@@ -911,7 +912,7 @@ Este arquivo preserva demandas do desenvolvedor. Estados operacionais seguem a g
     - Ao final da página, disponibilizar um contrato curto, claro, explícito, coeso e juridicamente adequado ao contexto brasileiro, com redação direta, sem rodeios, redundâncias ou disposições supérfluas.
     - O contrato deverá ser suficientemente completo para identificar inequivocamente o objeto, as partes, a área escolhida, os preços, o prazo, a comprovação, as condições de pagamento e as obrigações e responsabilidades aplicáveis.
     - Não sacrificar a precisão jurídica em nome da brevidade. Não inventar dados cadastrais, qualificações, multas, penalidades, foro, obrigações ou condições não definidas.
-    - Se o contrato ficar médio ou extenso, criar uma subpágina específica em `/anuncie/uber/contrato`, com link explícito, claro e inequívoco na página principal.
+    - Se o contrato ficar médio ou extenso, criar uma subpágina específica em `/anuncie/uber/contrato` ou `/anuncie:uber/contrato`, com link explícito, claro e inequívoco na página principal.
     - A página principal deverá manter acesso fácil ao contrato e deixar claro quando sua leitura e aceitação forem necessárias à contratação.
     - Identificar como pendentes quaisquer dados ou decisões indispensáveis à validade e à precisão do instrumento. Submeter a redação à revisão jurídica apropriada antes de considerá-la definitiva.
 

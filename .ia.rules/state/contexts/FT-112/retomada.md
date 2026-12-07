@@ -40,3 +40,7 @@ Bloqueio anterior de aprovação/rede foi resolvido; nenhuma limitação técnic
 ## Última unidade: M11 concluída
 
 Pedido de desfazer conversão de afirmações em suposições atendido em 26 intervenções; incluída hipótese teológica Ap12/17 com documentação. Estado anterior foi corrigido por manifestação humana. Recibos aplicacao-M11*.json; histórico detalhado em historico-retomada.md. Não reaplicar scripts M11. Verificações atuais vinculadas ao hash b983cab401e3fcae864d30825214e61b812aeecbfb364277345280b672f4161a. Próximo passo: leitura autoral ou nova correção indicada.
+
+## M12 — front matter próprio da carta
+
+Substituído o modelo de Devaneios por título, descrição PT e abstract EN equivalentes, categoria religião, tags pertinentes e sumário. Data de criação obtida do primeiro commit do draft (2026-09-26T23:27:09-03:00); atualização em 2026-10-11. Fonte e imagem de Devaneios removidas por não pertencerem à carta; nenhum asset inventado. YAML validado no Ruby do projeto; corpo e cabeçalho comentado preservados byte a byte em relação à entrada desta unidade, conforme aplicacao-M12.json. Mudanças humanas preexistentes de itálico no corpo permanecem fora deste commit. Validações lexicais anteriores não foram reapresentadas como execução nova.
