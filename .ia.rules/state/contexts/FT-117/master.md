@@ -99,3 +99,7 @@ U18 revisada/Q8S10 e transposição literal824–972 versionada emce5e817f69. Re
 ## U22 — incorporação da evidência de material e continuação direta
 
 Pedido direto em requests/continuacao-direta-2026-12-07.md autoriza seguir sem localWorker, commitar e enviar ao remoto. U20/Q8S10 coletou fontes; U21/Q8S3 repetiu leituras sem concluir; U21A/fad1d0cb foi recebida e revisada uma vez, Q8S7 registrada. Classificação “Papel” sem fonte rejeitada. Fatos aceitos e limites em materiais-a4267-U22.md, vinculados ao snapshot SHA-256 conferido; nenhum novo download, inferência local ou repetição de resultado. Dois tipos de material, área útil, uso veicular, ocupação50%/60% e revisão jurídica continuam pendentes. Minuta não vigente; FTs118–120 seguem sem autorização de código.
+
+## Hero — UBER-HERO-20261207
+
+Novo pedido visual incorporado como adendo separado em RCFs/publicidade-uber.md. Captura/original íntegro em requests/FT-117/hero-2026-12-07.md, commit c635b3575b; plano, ledger e autorização de integração/publicação após conclusão em hero-2026-12-07.md deste diretório. PNG2011×782 preservado; continuidade lateral da404 com letreiro/carro íntegros também no celular. Fonte da página ainda ausente; FT118 prepara derivados, FT119 integra, FT120 valida após dependências e autorização pós-norma. Nenhuma renderização ou implementação declarada. Norma integral, gate e publicação permanecem pendentes; execução direta sem localWorker.
