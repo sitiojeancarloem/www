@@ -40,6 +40,10 @@ node_modules
 src/__generated__
 *.psd
 *.ai
+!/assets/data/anexos/anuncios/uber/modelo-adesivo-11x5.ai
+!/assets/data/anexos/anuncios/uber/modelo-adesivo-11x5.psd
+!/assets/data/anexos/anuncios/uber/modelo-adesivo-18x5.ai
+!/assets/data/anexos/anuncios/uber/modelo-adesivo-18x5.psd
 *.zip
 *.7z
 tmp/
